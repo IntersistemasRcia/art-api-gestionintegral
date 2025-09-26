@@ -1,13 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
+using APIArt.core.Models.FormulariosRGRL;
 
 namespace APIArt.core.Models;
 
-public partial class Seccione
+public partial class Seccion : BaseModel
 {
-    public int Interno { get; set; }
-
     public int? InternoFormulario { get; set; }
+
+    public Formulario? Formulario { get; set; }
 
     public int? Orden { get; set; }
 
@@ -24,4 +24,6 @@ public partial class Seccione
     public string? Planilla { get; set; }
 
     public bool? BreakPdf { get; set; }
+
+    public List<Cuestionario>? Cuestionarios { get; set; } = new();
 }

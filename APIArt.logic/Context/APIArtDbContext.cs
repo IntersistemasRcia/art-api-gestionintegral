@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using APIArt.core.Models.FormulariosRGRL;
 using Microsoft.EntityFrameworkCore;
 
 namespace APIArt.core.Models;

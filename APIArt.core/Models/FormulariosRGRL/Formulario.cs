@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
-namespace APIArt.core.Models;
+namespace APIArt.core.Models.FormulariosRGRL;
 
-public partial class Formulario
+public partial class Formulario : BaseModel
 {
-    public int Interno { get; set; }
-
     public string? Descripcion { get; set; }
 
     public byte? CantidadGremios { get; set; }
@@ -16,4 +13,6 @@ public partial class Formulario
     public byte? CantidadResponsables { get; set; }
 
     public byte? Decreto { get; set; }
+
+    public List<Seccion>? Secciones { get; set; } = new ();
 }
