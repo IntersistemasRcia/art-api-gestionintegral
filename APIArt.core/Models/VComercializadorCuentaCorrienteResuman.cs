@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace APIArt.core.Models;
+
+public partial class VComercializadorCuentaCorrienteResuman
+{
+    public int? Interno { get; set; }
+
+    public int SrtcomercializadorInterno { get; set; }
+
+    public int? Periodo { get; set; }
+
+    public double? Monto { get; set; }
+
+    public double? Comision { get; set; }
+
+    public double? ServiciosAdicionales { get; set; }
+
+    public double? Iva { get; set; }
+
+    public double? TotalSinIva { get; set; }
+
+    public double? TotalConIva { get; set; }
+}
