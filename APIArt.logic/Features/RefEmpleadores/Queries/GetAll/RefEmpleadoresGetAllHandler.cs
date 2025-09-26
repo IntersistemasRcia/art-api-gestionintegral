@@ -1,6 +1,7 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Exceptions;
 using APIArt.core.Models;
+using APIArt.Vms;
 using AutoMapper;
 using MediatR;
 

@@ -1,5 +1,6 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Models.Common;
+using Microsoft.EntityFrameworkCore;
 
 namespace APIArt.logic.Specification;
 
@@ -7,58 +8,41 @@ public class SpecificationEvaluator<T> where T : BaseModel
 {
     public static IQueryable<T> GetQuery(IQueryable<T> inputQuery, ISpecification<T> spec)
     {
-        //Filtros
         if (spec.Criteria != null)
         {
             inputQuery = inputQuery.Where(spec.Criteria);
         }
 
-        //Ordenamiento            
-        IOrderedQueryable<T>? orderedQuery = null;
         if (spec.Order != null)
         {
-            var count = spec.Order.Count;
-
-            for (int i = 0; i < count; ++i)
+            bool isOrdered = false;
+            foreach (ISpecification<T>.OrderDetails order in spec.Order)
             {
-                if (i == 0)
+                if (isOrdered)
                 {
-                    orderedQuery = spec.Order[i].descending ? inputQuery.OrderByDescending(spec.Order[i].Order) : inputQuery.OrderBy(spec.Order[i].Order);
+                    IOrderedQueryable<T> ordered = inputQuery as IOrderedQueryable<T>;
+                    inputQuery = (order.Descending) ? ordered.ThenByDescending(order.By) : ordered.ThenBy(order.By);
                 }
                 else
                 {
-                    orderedQuery = spec.Order[i].descending ? orderedQuery!.ThenByDescending(spec.Order[i].Order) : orderedQuery!.ThenBy(spec.Order[i].Order);
+                    inputQuery = (order.Descending) ? inputQuery.OrderByDescending(order.By) : inputQuery.OrderBy(order.By);
+                    isOrdered = true;
                 }
-                Console.WriteLine(spec.Order[i]);
             }
-            inputQuery = orderedQuery ?? inputQuery;
         }
 
-        //Paginacion opcional
-        if (spec.IsPagingEnabled)
+        if (spec.Pagination != null)
         {
-            inputQuery = inputQuery.Skip(spec.Skip).Take(spec.Take);
+            inputQuery = inputQuery.Skip(spec.Pagination.Skip).Take(spec.Pagination.Take);
         }
 
-        //Includes
+        // Includes all expression-based includes
         inputQuery = spec.Includes.Aggregate(inputQuery,
                                 (current, include) => include(current));
 
-        //// Include any string-based include statements
-        //inputQuery = spec.IncludeStrings.Aggregate(inputQuery,
-        //                        (current, include) => current.Include(include));
-
-        //Group by
-        if (spec.GroupBy != null)
-        {
-            inputQuery = inputQuery.GroupBy(spec.GroupBy).SelectMany(x => x);
-        }
-
-        //TakeRecords
-        if (spec.TakeRecords.HasValue)
-        {
-            inputQuery = inputQuery.Take(spec.TakeRecords ?? default(int));
-        }
+        // Include any string-based include statements
+        inputQuery = spec.IncludeStrings.Aggregate(inputQuery,
+                                (current, include) => current.Include(include));
 
         return inputQuery;
     }

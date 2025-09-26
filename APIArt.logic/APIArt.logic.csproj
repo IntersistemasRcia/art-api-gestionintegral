@@ -22,4 +22,10 @@
     <ProjectReference Include="..\APIArt.core\APIArt.core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Features\Formularios\Commands\" />
+    <Folder Include="Features\Formularios\Queries\GetById\" />
+    <Folder Include="Features\Secciones\" />
+  </ItemGroup>
+
 </Project>

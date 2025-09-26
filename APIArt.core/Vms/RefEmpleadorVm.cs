@@ -1,6 +1,6 @@
 ﻿using APIArt.core.Models.Common;
 
-namespace APIArt.core.Features.RefEmpleadores;
+namespace APIArt.Vms;
 
 public class RefEmpleadorVm : BaseModel
 {

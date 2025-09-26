@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using APIArt.Vms;
+using MediatR;
 
 namespace APIArt.core.Features.RefEmpleadores.Queries.GetAll;
 
