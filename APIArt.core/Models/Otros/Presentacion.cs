@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
 namespace APIArt.core.Models;
 
-public partial class Presentacione
+public partial class Presentacion : BaseModel
 {
-    public int Interno { get; set; }
-
     public double? Cuit { get; set; }
 
     public string? Nombre { get; set; }

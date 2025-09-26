@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
-namespace APIArt.core.Models;
+namespace APIArt.core.Models.FormulariosRGRL;
 
-public partial class Cuestionario
+public partial class Cuestionario : BaseModel
 {
-    public int Interno { get; set; }
-
     public int? InternoSeccion { get; set; }
 
     public int? Orden { get; set; }

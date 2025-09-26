@@ -230,7 +230,7 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<Pregunta> Preguntas { get; set; }
 
-    public virtual DbSet<Presentacione> Presentaciones { get; set; }
+    public virtual DbSet<Presentacion> Presentaciones { get; set; }
 
     public virtual DbSet<ProvCajaMovimiento> ProvCajaMovimientos { get; set; }
 
@@ -428,19 +428,19 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<RelacionesLaborale> RelacionesLaborales { get; set; }
 
-    public virtual DbSet<RespuestasContratistum> RespuestasContratista { get; set; }
+    public virtual DbSet<RespuestaContratista> RespuestasContratista { get; set; }
 
-    public virtual DbSet<RespuestasCuestionario> RespuestasCuestionarios { get; set; }
+    public virtual DbSet<RespuestaCuestionario> RespuestasCuestionarios { get; set; }
 
-    public virtual DbSet<RespuestasFormulario> RespuestasFormularios { get; set; }
+    public virtual DbSet<RespuestaFormulario> RespuestasFormularios { get; set; }
 
     public virtual DbSet<RespuestasFormularioRel> RespuestasFormularioRels { get; set; }
 
-    public virtual DbSet<RespuestasGremio> RespuestasGremios { get; set; }
+    public virtual DbSet<RespuestaGremio> RespuestasGremios { get; set; }
 
-    public virtual DbSet<RespuestasResponsable> RespuestasResponsables { get; set; }
+    public virtual DbSet<RespuestaResponsable> RespuestasResponsables { get; set; }
 
-    public virtual DbSet<Seccione> Secciones { get; set; }
+    public virtual DbSet<Seccion> Secciones { get; set; }
 
     public virtual DbSet<Sistema> Sistemas { get; set; }
 
@@ -3364,6 +3364,20 @@ public partial class APIArtDbContext : DbContext
             entity.Property(e => e.Descripcion)
                 .HasMaxLength(100)
                 .IsUnicode(false);
+
+            entity.HasMany(d => d.Secciones)
+                .withon(p => p.Formulario)
+                .UsingEntity<Dictionary<string, object>>(
+                    "FormularioSeccione",
+                    l => l.HasOne<Seccione>().WithMany().HasForeignKey("SeccionesInterno").OnDelete(DeleteBehavior.ClientSetNull).HasConstraintName("FK_FormularioSecciones_Secciones"),
+                    r => r.HasOne<Formulario>().WithMany().HasForeignKey("FormulariosInterno").OnDelete(DeleteBehavior.ClientSetNull).HasConstraintName("FK_FormularioSecciones_Formularios"),
+                    j =>
+                    {
+                        j.HasKey("FormulariosInterno", "SeccionesInterno").HasName("PK_FormularioSecciones");
+                        j.ToTable("FormularioSecciones");
+                        j.IndexerProperty<int>("FormulariosInterno").HasColumnName("FormulariosInterno");
+                        j.IndexerProperty<int>("SeccionesInterno").HasColumnName("SeccionesInterno");
+                    });
         });
 
         modelBuilder.Entity<Formularios2>(entity =>
@@ -4137,7 +4151,7 @@ public partial class APIArtDbContext : DbContext
                 .IsFixedLength();
         });
 
-        modelBuilder.Entity<Presentacione>(entity =>
+        modelBuilder.Entity<Presentacion>(entity =>
         {
             entity.HasKey(e => e.Interno).HasName("Present_PorInterno");
 
@@ -6063,7 +6077,7 @@ public partial class APIArtDbContext : DbContext
             entity.Property(e => e.TrabajadorCuil).HasColumnName("TrabajadorCUIL");
         });
 
-        modelBuilder.Entity<RespuestasContratistum>(entity =>
+        modelBuilder.Entity<RespuestaContratista>(entity =>
         {
             entity.HasKey(e => e.Interno);
 
@@ -6081,7 +6095,7 @@ public partial class APIArtDbContext : DbContext
                 .IsFixedLength();
         });
 
-        modelBuilder.Entity<RespuestasCuestionario>(entity =>
+        modelBuilder.Entity<RespuestaCuestionario>(entity =>
         {
             entity.HasKey(e => e.Interno);
 
@@ -6103,7 +6117,7 @@ public partial class APIArtDbContext : DbContext
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<RespuestasFormulario>(entity =>
+        modelBuilder.Entity<RespuestaFormulario>(entity =>
         {
             entity.HasKey(e => e.Interno);
 
@@ -6124,7 +6138,7 @@ public partial class APIArtDbContext : DbContext
             entity.ToTable("RespuestasFormularioRel");
         });
 
-        modelBuilder.Entity<RespuestasGremio>(entity =>
+        modelBuilder.Entity<RespuestaGremio>(entity =>
         {
             entity.HasKey(e => e.Interno);
 
@@ -6143,7 +6157,7 @@ public partial class APIArtDbContext : DbContext
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<RespuestasResponsable>(entity =>
+        modelBuilder.Entity<RespuestaResponsable>(entity =>
         {
             entity.HasKey(e => e.Interno);
 
@@ -6176,7 +6190,7 @@ public partial class APIArtDbContext : DbContext
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<Seccione>(entity =>
+        modelBuilder.Entity<Seccion>(entity =>
         {
             entity.HasKey(e => e.Interno);
 

@@ -1,7 +1,6 @@
 ﻿using APIArt.core.Models.Common;
-using APIArt.core.Models.FormulariosRGRL;
 
-namespace APIArt.core.Models;
+namespace APIArt.core.Models.FormulariosRGRL;
 
 public partial class Seccion : BaseModel
 {

@@ -1,13 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
-namespace APIArt.core.Models;
+namespace APIArt.core.Models.FormulariosRGRL;
 
-public partial class RespuestasGremio
+public partial class RespuestaGremio : BaseModel
 {
-    public int Interno { get; set; }
-
     public int? InternoRespuestaFormulario { get; set; }
+
+    public RespuestaFormulario? RespuestaFormulario { get; set; }
 
     public int? Legajo { get; set; }
 
