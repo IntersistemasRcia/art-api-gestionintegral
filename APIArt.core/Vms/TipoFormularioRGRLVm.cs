@@ -1,8 +1,8 @@
 ﻿using APIArt.core.Models.Common;
 
-namespace APIArt.Vms;
+namespace APIArt.core.Vms;
 
-public class FormularioVm : BaseModel
+public class TipoFormularioRGRLVm : BaseModel
 {
     public string? Descripcion { get; set; }
 

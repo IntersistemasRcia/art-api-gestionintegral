@@ -1,14 +1,10 @@
 ﻿using APIArt.core.Models.Common;
-using System;
-using System.Collections.Generic;
 
 namespace APIArt.core.Models.FormulariosRGRL;
 
 public partial class RespuestaResponsable : BaseModel
 {
     public int? InternoRespuestaFormulario { get; set; }
-
-    public RespuestaFormulario? RespuestaFormulario { get; set; }
 
     public double? Cuit { get; set; }
 

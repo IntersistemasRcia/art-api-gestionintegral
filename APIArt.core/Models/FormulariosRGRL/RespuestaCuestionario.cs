@@ -10,8 +10,6 @@ public partial class RespuestaCuestionario : BaseModel
 
     public int? InternoRespuestaFormulario { get; set; }
 
-    public RespuestaFormulario? RespuestasFormulario { get; set; }
-
     public string? Respuesta { get; set; }
 
     public int? FechaRegularizacion { get; set; }

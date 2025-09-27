@@ -1,13 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
 namespace APIArt.core.Models;
 
-public partial class RefEstablecimiento
+public partial class RefEstablecimiento : BaseModel
 {
-    public int Interno { get; set; }
-
     public double? Cuit { get; set; }
+
+    public ReferenteDato? ReferenteDatos { get; set; }
 
     public short? NroSucursal { get; set; }
 
@@ -77,7 +76,9 @@ public partial class RefEstablecimiento
 
     public string? Telefono { get; set; }
 
-    public int? SrtlocalidadInterno { get; set; }
+    public int? SRTLocalidadInterno { get; set; }
+
+    public SRTLocalidad? SRTocalidad { get; set; }
 
     public string? Vinculado { get; set; }
 }

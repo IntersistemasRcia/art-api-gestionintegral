@@ -27,6 +27,7 @@ public class SeccionCfg : IEntityTypeConfiguration<Seccion>
         builder.HasMany(d => d.Cuestionarios)
             .WithOne()
             .HasPrincipalKey(builder => builder.Interno)
-            .HasForeignKey(builder => builder.InternoSeccion);
+            .HasForeignKey(builder => builder.InternoSeccion)
+            .IsRequired();
     }
 }

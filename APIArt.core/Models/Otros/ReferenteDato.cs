@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
 namespace APIArt.core.Models;
 
-public partial class ReferenteDato
+public partial class ReferenteDato : BaseModel
 {
-    public int Interno { get; set; }
-
     public double? Cuit { get; set; }
 
     public string? TipoDocumento { get; set; }

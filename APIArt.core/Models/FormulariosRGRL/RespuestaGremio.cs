@@ -6,8 +6,6 @@ public partial class RespuestaGremio : BaseModel
 {
     public int? InternoRespuestaFormulario { get; set; }
 
-    public RespuestaFormulario? RespuestaFormulario { get; set; }
-
     public int? Legajo { get; set; }
 
     public string? Nombre { get; set; }

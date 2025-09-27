@@ -1,6 +1,4 @@
 ﻿using APIArt.core.Models.Common;
-using System;
-using System.Collections.Generic;
 
 namespace APIArt.core.Models.FormulariosRGRL;
 
@@ -8,9 +6,11 @@ public partial class RespuestaFormulario : BaseModel
 {
     public int? InternoFormulario { get; set; }
 
-    public Formulario? Formularios { get; set; }
+    public Formulario? Formulario { get; set; }
 
     public int? InternoEstablecimiento { get; set; }
+
+    public RefEstablecimiento? RefEstablecimiento { get; set; }
 
     public DateTime? CreacionFechaHora { get; set; }
 

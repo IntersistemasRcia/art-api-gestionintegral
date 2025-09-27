@@ -1,5 +1,6 @@
 ﻿using APIArt.core.Models.Common;
-namespace APIArt.Vms;
+
+namespace APIArt.core.Vms;
 
 public class SeccionVm : BaseModel
 {
@@ -20,4 +21,6 @@ public class SeccionVm : BaseModel
     public string? Planilla { get; set; }
 
     public bool? BreakPdf { get; set; }
+
+    public List<CuestionarioVm>? Cuestionarios { get; set; }
 }

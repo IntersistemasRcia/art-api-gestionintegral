@@ -1,6 +1,6 @@
 ﻿using APIArt.core.Features.RefEmpleadores;
 using APIArt.core.Features.RefEmpleadores.Queries.GetAll;
-using APIArt.Vms;
+using APIArt.core.Vms;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 

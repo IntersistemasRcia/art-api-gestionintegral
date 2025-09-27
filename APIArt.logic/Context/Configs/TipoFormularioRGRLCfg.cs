@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace APIArt.logic.Context.Configs;
 
-public class FormularioCfg : IEntityTypeConfiguration<Formulario>
+public class TipoFormularioRGRLCfg : IEntityTypeConfiguration<Formulario>
 {
     public void Configure(EntityTypeBuilder<Formulario> builder)
     {

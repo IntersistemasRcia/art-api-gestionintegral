@@ -312,7 +312,7 @@ public partial class APIArtDbContext : DbContext
 
     //public virtual DbSet<RefEspecialidad202411201254> RefEspecialidad202411201254s { get; set; }
 
-    //public virtual DbSet<RefEstablecimiento> RefEstablecimientos { get; set; }
+    public virtual DbSet<RefEstablecimiento> RefEstablecimiento { get; set; }
 
     //public virtual DbSet<RefEstadoCivil> RefEstadoCivils { get; set; }
 
@@ -428,23 +428,23 @@ public partial class APIArtDbContext : DbContext
 
     //public virtual DbSet<RefZonaPreventor> RefZonaPreventors { get; set; }
 
-    //public virtual DbSet<ReferenteDato> ReferenteDatos { get; set; }
+    public virtual DbSet<ReferenteDato> ReferenteDatos { get; set; }
 
     //public virtual DbSet<ReferenteDomicilio> ReferenteDomicilios { get; set; }
 
     //public virtual DbSet<RelacionesLaborale> RelacionesLaborales { get; set; }
 
-    //public virtual DbSet<RespuestaContratista> RespuestasContratista { get; set; }
+    public virtual DbSet<RespuestaContratista> RespuestasContratista { get; set; }
 
-    //public virtual DbSet<RespuestaCuestionario> RespuestasCuestionarios { get; set; }
+    public virtual DbSet<RespuestaCuestionario> RespuestasCuestionario { get; set; }
 
-    //public virtual DbSet<RespuestaFormulario> RespuestasFormularios { get; set; }
+    public virtual DbSet<RespuestaFormulario> RespuestasFormulario { get; set; }
 
-    //public virtual DbSet<RespuestasFormularioRel> RespuestasFormularioRels { get; set; }
+    public virtual DbSet<RespuestasFormularioRel> RespuestasFormularioRel { get; set; }
 
-    //public virtual DbSet<RespuestaGremio> RespuestasGremios { get; set; }
+    public virtual DbSet<RespuestaGremio> RespuestasGremio { get; set; }
 
-    //public virtual DbSet<RespuestaResponsable> RespuestasResponsables { get; set; }
+    public virtual DbSet<RespuestaResponsable> RespuestasResponsable { get; set; }
 
     public virtual DbSet<Seccion> Secciones { get; set; }
 
@@ -512,7 +512,7 @@ public partial class APIArtDbContext : DbContext
 
     //public virtual DbSet<SrtindicesRipte> SrtindicesRiptes { get; set; }
 
-    //public virtual DbSet<Srtlocalidad> Srtlocalidads { get; set; }
+    public virtual DbSet<SRTLocalidad> Srtlocalidad { get; set; }
 
     //public virtual DbSet<SrtlocalidadCodPostal> SrtlocalidadCodPostals { get; set; }
 
