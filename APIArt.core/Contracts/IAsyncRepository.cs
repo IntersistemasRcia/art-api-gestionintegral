@@ -10,8 +10,8 @@ public interface IAsyncRepository<T> where T : BaseModel
     Task<T?> GetFirstOrDefaultAsync(ISpecification<T> spec);
     Task<T> GetFirstOrDefaultAsync(int id);
     Task<T> AddAsync(T Entity);
-    Task<T> UpdateAsync(T Entity);
-    Task DeleteAsync(T Entity);
+    T UpdateAsync(T Entity);
+    void DeleteAsync(T Entity);
     Task<int> CountAsync(ISpecification<T> spec);
     void PatchAsync(T Entity, JsonPatchDocument model);
 }

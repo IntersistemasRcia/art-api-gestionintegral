@@ -24,7 +24,7 @@ public class AsyncRepository<T> : IAsyncRepository<T> where T : BaseModel
         return Entity;
     }
 
-    public async Task<T> UpdateAsync(T Entity)
+    public T UpdateAsync(T Entity)
     {
         context.Set<T>().Attach(Entity);
         context.Entry(Entity).State = EntityState.Modified;
@@ -33,7 +33,7 @@ public class AsyncRepository<T> : IAsyncRepository<T> where T : BaseModel
         return Entity;
     }
 
-    public async Task DeleteAsync(T Entity)
+    public void DeleteAsync(T Entity)
     {
         context.Set<T>().Remove(Entity);
         //await context.SaveChangesAsync();
@@ -41,7 +41,7 @@ public class AsyncRepository<T> : IAsyncRepository<T> where T : BaseModel
 
     public async Task<IReadOnlyList<T>> GetAllAsync()
     {
-        return await context.Set<T>().ToListAsync();
+        return await context.Set<T>().AsNoTracking().ToListAsync();
     }
 
     public async Task<IReadOnlyList<T>> GetAllAsync(ISpecification<T> spec, bool disableTracking = true)

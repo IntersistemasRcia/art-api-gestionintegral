@@ -50,11 +50,7 @@ builder.Services.AddEndpointsApiExplorer();
 // Leer la configuración de Swagger
 var swaggerEnabled = builder.Configuration.GetValue<bool>("Swagger:Enabled");
 
-if (swaggerEnabled)
-{
-    builder.Services.AddSwaggerGen();
-}
-
+builder.Services.AddSwaggerGen();
 
 //CORS
 builder.Services.AddCors(opt =>
@@ -68,12 +64,12 @@ builder.Services.AddCors(opt =>
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+if (swaggerEnabled)
 {
     app.UseSwagger();
     app.UseSwaggerUI(options =>
     {
-        options.SwaggerEndpoint("/swagger/v1/swagger.json", "API Seguridad V1");
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "API ART V1");
     });
 }
 
