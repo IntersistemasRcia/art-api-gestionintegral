@@ -6,7 +6,7 @@ public partial class RespuestaContratista : BaseModel
 {
     public int? InternoRespuestaFormulario { get; set; }
 
-    public double? Cuit { get; set; }
+    public double? CUIT { get; set; }
 
     public string? Contratista { get; set; }
 

@@ -1,10 +1,12 @@
 ﻿using APIArt.core.Vms;
 using MediatR;
+using System.Text.Json.Serialization;
 
-namespace APIArt.logic.Features.FormulariosRGRL.Commands.Create;
+namespace APIArt.logic.Features.FormulariosRGRL.Commands.Update;
 
-public class FormulariosRGRLCreateCommand : IRequest<FormularioRGRLVm>
+public class FormRGRLUpdateCommand : IRequest<FormularioRGRLVm>
 {
+    [JsonIgnore]
     public int Interno { get; set; }
     public int InternoFormulario { get; set; }
     public int InternoEstablecimiento { get; set; }

@@ -3,9 +3,9 @@ using MediatR;
 
 namespace APIArt.logic.Features.FormulariosRGRL.Queries.GetByCUIT;
 
-public class FormulariosRGRLGetByCUITQuery : IRequest<IReadOnlyList<FormularioRGRLVm>>
+public class FormRGRLGetByCUITQuery : IRequest<IReadOnlyList<FormularioRGRLVm>>
 {
-    public FormulariosRGRLGetByCUITQuery(double cuit)
+    public FormRGRLGetByCUITQuery(double cuit)
     {
         CUIT = cuit;
     }

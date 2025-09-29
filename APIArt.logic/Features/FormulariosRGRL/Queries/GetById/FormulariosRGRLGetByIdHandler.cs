@@ -21,7 +21,7 @@ public class FormulariosRGRLGetByIdHandler : IRequestHandler<FormulariosRGRLGetB
 
     public async Task<FormularioRGRLVm> Handle(FormulariosRGRLGetByIdQuery request, CancellationToken cancellationToken)
     {
-        var record = await unitOfWork.Repository<RespuestaFormulario>().GetFirstOrDefaultAsync(new FormulariosRGRLSpec(request));
+        var record = await unitOfWork.Repository<RespuestaFormulario>().GetFirstOrDefaultAsync(new FormRGRLSpec(request));
         if (record == null)
             throw new NotFoundException("No se encontraro Formulario RGRL");
 

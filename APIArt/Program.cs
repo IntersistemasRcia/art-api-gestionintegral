@@ -42,7 +42,7 @@ foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
 //AutoMapper
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MappingProfile>());
 
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddNewtonsoftJson(); ;
 builder.Services.AddEndpointsApiExplorer();
 
 //Swagger
