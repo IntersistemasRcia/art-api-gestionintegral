@@ -4,7 +4,7 @@ namespace APIArt.core.Models;
 
 public partial class Presentacion : BaseModel
 {
-    public double? Cuit { get; set; }
+    public double? CUIT { get; set; }
 
     public string? Nombre { get; set; }
 

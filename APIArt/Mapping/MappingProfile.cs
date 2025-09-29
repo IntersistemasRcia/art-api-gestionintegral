@@ -1,4 +1,5 @@
 ﻿using APIArt.core.Models;
+using APIArt.core.Models.FormulariosRAR;
 using APIArt.core.Models.FormulariosRGRL;
 using APIArt.core.Vms;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Create;
@@ -32,6 +33,13 @@ public class MappingProfile : Profile
             .ForMember(d => d.InternoEstablecimiento, x => x.MapFrom(s => s.RefEstablecimiento.Interno))
             .ForMember(d => d.Estado, x => x.MapFrom(s => s.CompletadoFechaHora.HasValue ? "Confirmado" : "En proceso de carga"));
 
+        CreateMap<FormularioRAR, FormularioRARVm>()
+            .ForMember(d => d.CUIT, x => x.MapFrom(s => s.RefEstablecimiento.Cuit))
+            .ForMember(d => d.Direccion, x => x.MapFrom(s => $"{s.RefEstablecimiento.Numero} - {s.RefEstablecimiento.CodEstabEmpresa} - {s.RefEstablecimiento.DomicilioCalle} - {s.RefEstablecimiento.DomicilioNro} - {s.RefEstablecimiento.SRTocalidad.Nombre ?? "Sin localidad"} - {s.RefEstablecimiento.SRTocalidad.NombreProvincia ?? "Sin provincia"}"))
+            .ForMember(d => d.RazonSocial, x => x.MapFrom(s => s.RefEstablecimiento.ReferenteDatos.RazonSocial))
+            .ForMember(d => d.InternoEstablecimiento, x => x.MapFrom(s => s.RefEstablecimiento.Interno))
+            .ForMember(d => d.Estado, x => x.MapFrom(s => s.FechaPresentacion.HasValue ? "Confirmado" : "En proceso de carga"));
+
         CreateMap<RespuestaContratista, RespuestaContratistaVm>();
 
         CreateMap<RespuestaCuestionario, RespuestaCuestionarioVm>();
@@ -39,6 +47,11 @@ public class MappingProfile : Profile
         CreateMap<RespuestaGremio, RespuestaGremioVm>();
 
         CreateMap<RespuestaResponsable, RespuestaResponsableVm>();
+
+        CreateMap<FormularioRARDetalle, FormularioRARDetalleVm>();
+
+        CreateMap<FormularioRARDetalle, FormularioRARDetalleVm>()
+            .ForMember(d => d.DescripcionAgente, x => x.MapFrom(s => s.RefAgenteCausante!.AgenteCausante));
 
         #endregion
 

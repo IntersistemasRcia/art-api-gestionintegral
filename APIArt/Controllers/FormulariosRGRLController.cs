@@ -42,7 +42,7 @@ public class FormulariosRGRLController : BaseApiController
     [HttpGet("{id}")]
     public async Task<ActionResult<FormularioRGRLVm>> GetByIdAsync(int id)
     {
-        var ret = await _mediator.Send(new FormulariosRGRLGetByIdQuery(id));
+        var ret = await _mediator.Send(new FormRGRLGetByIdQuery(id));
 
         return Ok(ret);
     }
@@ -64,6 +64,13 @@ public class FormulariosRGRLController : BaseApiController
     public async Task<ActionResult<FormularioRGRLVm>> PatchAsync(int id, [FromBody] JsonPatchDocument<RespuestaFormulario> patchDoc)
     {
         var command = new FormRGRLPatchCommand(id, patchDoc);
+        return Ok(await _mediator.Send(command));
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<ActionResult<bool>> DeleteAsync(int id)
+    {
+        var command = new FormRGRLDeleteCommand(id);
         return Ok(await _mediator.Send(command));
     }
 }

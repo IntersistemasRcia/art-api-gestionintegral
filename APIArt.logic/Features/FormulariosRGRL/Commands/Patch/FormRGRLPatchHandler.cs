@@ -23,7 +23,7 @@ public class FormRGRLPatchHandler : IRequestHandler<FormRGRLPatchCommand, Formul
 
     public async Task<FormularioRGRLVm> Handle(FormRGRLPatchCommand request, CancellationToken cancellationToken)
     {
-        var entity = await unitOfWork.Repository<RespuestaFormulario>().GetFirstOrDefaultAsync(new FormRGRLSpec(new FormulariosRGRLGetByIdQuery(request.Interno)));
+        var entity = await unitOfWork.Repository<RespuestaFormulario>().GetFirstOrDefaultAsync(new FormRGRLSpec(new FormRGRLGetByIdQuery(request.Interno)));
 
         if (entity == null)
             throw new NotFoundException("Formulario RGRL no encontrado.");

@@ -1,19 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
+﻿namespace APIArt.core.Vms;
 
-namespace APIArt.core.Models;
-
-public partial class FormulariosRardetalle
+public class FormularioRARDetalleVm
 {
-    public int Interno { get; set; }
-
     public int InternoFormulariosRar { get; set; }
 
-    public double Cuil { get; set; }
+    public double CUIL { get; set; }
 
-    public string Nombre { get; set; } = null!;
+    public string? Nombre { get; set; } = null!;
 
-    public string SectorTarea { get; set; } = null!;
+    public string? SectorTarea { get; set; } = null!;
 
     public DateTime FechaIngreso { get; set; }
 
@@ -22,6 +17,8 @@ public partial class FormulariosRardetalle
     public DateTime? FechaUltimoExamenMedico { get; set; }
 
     public int? CodigoAgente { get; set; }
+
+    public string? DescripcionAgente { get; set; }
 
     public DateTime? FechaInicioExposicion { get; set; }
 

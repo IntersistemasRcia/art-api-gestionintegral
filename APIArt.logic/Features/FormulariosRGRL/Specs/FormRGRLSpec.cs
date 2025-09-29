@@ -23,7 +23,7 @@ public class FormRGRLSpec : BaseSpecification<RespuestaFormulario>
         AddInclude(x => x.Include(x => x.Formulario)!);
     }
 
-    public FormRGRLSpec(FormulariosRGRLGetByIdQuery query) : base(x => x.Interno == query.Interno)
+    public FormRGRLSpec(FormRGRLGetByIdQuery query) : base(x => x.Interno == query.Interno)
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTocalidad)!);

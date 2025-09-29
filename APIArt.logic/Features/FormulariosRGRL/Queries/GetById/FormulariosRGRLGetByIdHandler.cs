@@ -8,7 +8,7 @@ using MediatR;
 
 namespace APIArt.logic.Features.FormulariosRGRL.Queries.GetById;
 
-public class FormulariosRGRLGetByIdHandler : IRequestHandler<FormulariosRGRLGetByIdQuery, FormularioRGRLVm>
+public class FormulariosRGRLGetByIdHandler : IRequestHandler<FormRGRLGetByIdQuery, FormularioRGRLVm>
 {
     private readonly IUnitOfWork unitOfWork;
     private readonly IMapper mapper;
@@ -19,7 +19,7 @@ public class FormulariosRGRLGetByIdHandler : IRequestHandler<FormulariosRGRLGetB
         this.mapper = mapper;
     }
 
-    public async Task<FormularioRGRLVm> Handle(FormulariosRGRLGetByIdQuery request, CancellationToken cancellationToken)
+    public async Task<FormularioRGRLVm> Handle(FormRGRLGetByIdQuery request, CancellationToken cancellationToken)
     {
         var record = await unitOfWork.Repository<RespuestaFormulario>().GetFirstOrDefaultAsync(new FormRGRLSpec(request));
         if (record == null)

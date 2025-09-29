@@ -3,9 +3,9 @@ using MediatR;
 
 namespace APIArt.logic.Features.FormulariosRGRL.Queries.GetById;
 
-public class FormulariosRGRLGetByIdQuery : IRequest<FormularioRGRLVm>
+public class FormRGRLGetByIdQuery : IRequest<FormularioRGRLVm>
 {
-    public FormulariosRGRLGetByIdQuery(int interno)
+    public FormRGRLGetByIdQuery(int interno)
     {
         Interno = interno;
     }

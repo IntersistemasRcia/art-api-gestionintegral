@@ -23,7 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Features\FormulariosRAR\" />
+    <Folder Include="Features\NewFolder\" />
     <Folder Include="Features\TiposFormulariosRGRL\Commands\" />
     <Folder Include="Features\TiposFormulariosRGRL\Queries\GetById\" />
     <Folder Include="Features\Secciones\" />
