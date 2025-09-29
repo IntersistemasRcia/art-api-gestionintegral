@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
 namespace APIArt.core.Models;
 
-public partial class RefAgenteMaterialAsociado
+public partial class RefAgenteMaterialAsociado : BaseModel
 {
-    public int Interno { get; set; }
-
     public int? Codigo { get; set; }
 
     public string? AgenteMaterialAsociado { get; set; }

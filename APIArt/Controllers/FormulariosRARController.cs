@@ -1,0 +1,75 @@
+﻿using APIArt.core.Models.FormulariosRAR;
+using APIArt.core.Vms;
+using APIArt.logic.Features.FormulariosRAR.Commands.Create;
+using APIArt.logic.Features.FormulariosRAR.Commands.Delete;
+using APIArt.logic.Features.FormulariosRAR.Commands.Patch;
+using APIArt.logic.Features.FormulariosRAR.Commands.Update;
+using APIArt.logic.Features.FormulariosRAR.Queries.GetAll;
+using APIArt.logic.Features.FormulariosRAR.Queries.GetByCUIT;
+using APIArt.logic.Features.FormulariosRAR.Queries.GetById;
+using MediatR;
+using Microsoft.AspNetCore.JsonPatch;
+using Microsoft.AspNetCore.Mvc;
+
+namespace APIArt.Controllers;
+
+public class FormulariosRARController : BaseApiController
+{
+    IMediator _mediator;
+
+    public FormulariosRARController(IMediator mediator)
+    {
+        _mediator = mediator;
+    }
+
+    //[HttpGet]
+    //public async Task<ActionResult<IReadOnlyList<FormularioRARVm>>> GetAllAsync()
+    //{
+    //    var ret = await _mediator.Send(new FormRARGetAllQuery());
+
+    //    return Ok(ret);
+    //}
+
+    [HttpGet]
+    public async Task<ActionResult<Pagination<FormularioRARVm>>> GetBySpecsAsync([FromQuery]FormRARGetBySpecsQuery query)
+    {
+        var ret = await _mediator.Send(query);
+
+        return Ok(ret);
+    }
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<FormularioRARVm>> GetByIdAsync(int id)
+    {
+        var ret = await _mediator.Send(new FormRARGetByIdQuery(id));
+
+        return Ok(ret);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<FormularioRARVm>> CreateAsync([FromBody] FormRARCreateCommand command)
+    {
+        return CreatedAtAction(nameof(CreateAsync), await _mediator.Send(command));
+    }
+
+    [HttpPut("{id}")]
+    public async Task<ActionResult<FormularioRARVm>> UpdateAsync(int id, [FromBody] FormRARUpdateCommand command)
+    {
+        command.Interno = id;
+        return Ok(await _mediator.Send(command));
+    }
+
+    [HttpPatch("{id}")]
+    public async Task<ActionResult<FormularioRARVm>> PatchAsync(int id, [FromBody] JsonPatchDocument<FormularioRAR> patchDoc)
+    {
+        var command = new FormRARPatchCommand(id, patchDoc);
+        return Ok(await _mediator.Send(command));
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<ActionResult<bool>> DeleteAsync(int id)
+    {
+        var command = new FormRARDeleteCommand(id);
+        return Ok(await _mediator.Send(command));
+    }
+}

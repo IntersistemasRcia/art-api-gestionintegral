@@ -1,4 +1,5 @@
-﻿using APIArt.core.Models.FormulariosRGRL;
+﻿using APIArt.core.Models.FormulariosRAR;
+using APIArt.core.Models.FormulariosRGRL;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
 
@@ -178,9 +179,9 @@ public partial class APIArtDbContext : DbContext
 
     //public virtual DbSet<Formularios2> Formularios2s { get; set; }
 
-    //public virtual DbSet<FormulariosRar> FormulariosRars { get; set; }
+    public virtual DbSet<FormularioRAR> FormulariosRAR { get; set; }
 
-    //public virtual DbSet<FormulariosRardetalle> FormulariosRardetalles { get; set; }
+    public virtual DbSet<FormularioRARDetalle> FormulariosRARDetalle { get; set; }
 
     //public virtual DbSet<FormulariosRardetalleAgente> FormulariosRardetalleAgentes { get; set; }
 
@@ -236,7 +237,7 @@ public partial class APIArtDbContext : DbContext
 
     //public virtual DbSet<Pregunta> Preguntas { get; set; }
 
-    //public virtual DbSet<Presentacion> Presentaciones { get; set; }
+    public virtual DbSet<Presentacion> Presentaciones { get; set; }
 
     //public virtual DbSet<ProvCajaMovimiento> ProvCajaMovimientos { get; set; }
 
@@ -274,9 +275,9 @@ public partial class APIArtDbContext : DbContext
 
     //public virtual DbSet<ReclamoConsultum> ReclamoConsulta { get; set; }
 
-    //public virtual DbSet<RefAgenteCausante> RefAgenteCausantes { get; set; }
+    public virtual DbSet<RefAgenteCausante> RefAgenteCausante { get; set; }
 
-    //public virtual DbSet<RefAgenteMaterialAsociado> RefAgenteMaterialAsociados { get; set; }
+    public virtual DbSet<RefAgenteMaterialAsociado> RefAgenteMaterialAsociado { get; set; }
 
     //public virtual DbSet<RefCcmmadjuntosTipo> RefCcmmadjuntosTipos { get; set; }
 
