@@ -6,9 +6,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace APIArt.logic.Features.FormulariosRGRL.Specs;
 
-public class FormulariosRGRLSpec : BaseSpecification<RespuestaFormulario>
+public class FormRGRLSpec : BaseSpecification<RespuestaFormulario>
 {
-    public FormulariosRGRLSpec(FormulariosRGRLGetByCUITQuery query) : base (x =>
+    public FormRGRLSpec(FormRGRLGetByCUITQuery query) : base (x =>
         !query.CUIT.HasValue || x.RefEstablecimiento!.ReferenteDatos!.Cuit == query.CUIT)
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
@@ -16,14 +16,14 @@ public class FormulariosRGRLSpec : BaseSpecification<RespuestaFormulario>
         AddInclude(x => x.Include(x => x.Formulario)!);
     }
 
-    public FormulariosRGRLSpec() : base()
+    public FormRGRLSpec() : base()
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTocalidad)!);
         AddInclude(x => x.Include(x => x.Formulario)!);
     }
 
-    public FormulariosRGRLSpec(FormulariosRGRLGetByIdQuery query) : base(x => x.Interno == query.Interno)
+    public FormRGRLSpec(FormulariosRGRLGetByIdQuery query) : base(x => x.Interno == query.Interno)
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTocalidad)!);

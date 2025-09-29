@@ -1,6 +1,9 @@
 ﻿using APIArt.core.Models;
 using APIArt.core.Models.FormulariosRGRL;
 using APIArt.core.Vms;
+using APIArt.logic.Features.FormulariosRGRL.Commands.Create;
+using APIArt.logic.Features.FormulariosRGRL.Commands.Patch;
+using APIArt.logic.Features.FormulariosRGRL.Commands.Update;
 using AutoMapper;
 
 namespace APIArt.Mapping;
@@ -9,6 +12,8 @@ public class MappingProfile : Profile
 {
     public MappingProfile()
     {
+        #region Models to Vms
+
         CreateMap<RefEmpleador, RefEmpleadorVm>()
             .ForMember(dest => dest.Nombre1, opt => opt.MapFrom(src => src.Nombre1.Trim()))
             .ForMember(dest => dest.Nombre2, opt => opt.MapFrom(src => src.Nombre2.Trim()));
@@ -34,5 +39,17 @@ public class MappingProfile : Profile
         CreateMap<RespuestaGremio, RespuestaGremioVm>();
 
         CreateMap<RespuestaResponsable, RespuestaResponsableVm>();
+
+        #endregion
+
+        #region Commands to Models
+
+        CreateMap<FormRGRLCreateCommand, RespuestaFormulario>();
+
+        CreateMap<FormRGRLPatchCommand, RespuestaFormulario>();
+
+        CreateMap<FormRGRLUpdateCommand, RespuestaFormulario>();
+
+        #endregion
     }
 }

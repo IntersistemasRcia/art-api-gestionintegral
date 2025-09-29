@@ -6,23 +6,23 @@ using APIArt.logic.Features.FormulariosRGRL.Specs;
 using AutoMapper;
 using MediatR;
 
-namespace APIArt.logic.Features.FormulariosRGRL.Queries.GetAll;
 
-public class FormulariosRGRLGetAllHandler : IRequestHandler<FormulariosRGRLGetAllQuery, IReadOnlyList<FormularioRGRLVm>>
+namespace APIArt.logic.Features.FormulariosRGRL.Queries.GetByCUIT;
+
+public class FormRGRLGetByCUITHandler : IRequestHandler<FormRGRLGetByCUITQuery, IReadOnlyList<FormularioRGRLVm>>
 {
     private readonly IUnitOfWork unitOfWork;
-    private readonly IMediator mediator;
     private readonly IMapper mapper;
 
-    public FormulariosRGRLGetAllHandler(IMediator mediator, IUnitOfWork unitOfWork, IMapper mapper)
+    public FormRGRLGetByCUITHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
-        this.mediator = mediator;
         this.unitOfWork = unitOfWork;
         this.mapper = mapper;
     }
-    public async Task<IReadOnlyList<FormularioRGRLVm>> Handle(FormulariosRGRLGetAllQuery request, CancellationToken cancellationToken)
+
+    public async Task<IReadOnlyList<FormularioRGRLVm>> Handle(FormRGRLGetByCUITQuery request, CancellationToken cancellationToken)
     {
-        var list = await unitOfWork.Repository<RespuestaFormulario>().GetAllAsync(new FormulariosRGRLSpec());
+        var list = await unitOfWork.Repository<RespuestaFormulario>().GetAllAsync(new FormRGRLSpec(request));
         if (list == null || !list.Any())
             throw new NotFoundException("No se encontraron Formularios RGRL");
 
