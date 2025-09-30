@@ -1,0 +1,27 @@
+﻿using APIArt.core.Vms;
+using APIArt.logic.Features.Establecimientos.Queries.GetByEmpresa;
+using MediatR;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace APIArt.Controllers;
+
+public class EstablecimientosController : BaseApiController
+{
+    private readonly IMediator _mediator;
+
+    public EstablecimientosController(IMediator mediator)
+    {
+        _mediator = mediator;
+    }
+
+    [HttpGet("Empresa/{cuit}")]
+    [ProducesResponseType(typeof(IReadOnlyList<EstablecimientoVm>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetAllAsync(double cuit)
+    {
+        var result = await _mediator.Send(new EstablecimientosGetByEmpresaQuery(cuit));
+
+        return Ok(result);
+    }
+}

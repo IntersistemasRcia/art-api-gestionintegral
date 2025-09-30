@@ -4,6 +4,7 @@ using APIArt.core.Models.Common;
 using APIArt.logic.Specification;
 using Microsoft.AspNetCore.JsonPatch;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace APIArt.logic.Persistence;
 
@@ -50,6 +51,11 @@ public class AsyncRepository<T> : IAsyncRepository<T> where T : BaseModel
             return await ApplySpecification(spec).AsNoTracking().ToListAsync();
 
         return await ApplySpecification(spec).ToListAsync();
+    }
+
+    public async Task<IReadOnlyList<T>> GetAllAsync(Expression<Func<T, bool>> expression)
+    {
+        return await context.Set<T>().AsNoTracking().Where(expression).ToListAsync();
     }
 
     public virtual async Task<T> GetFirstOrDefaultAsync(int id)

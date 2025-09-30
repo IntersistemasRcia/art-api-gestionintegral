@@ -15,9 +15,11 @@ public class MappingProfile : Profile
     {
         #region Models to Vms
 
-        CreateMap<RefEmpleador, RefEmpleadorVm>()
+        CreateMap<RefEmpleador, EmpresaVm>()
             .ForMember(dest => dest.Nombre1, opt => opt.MapFrom(src => src.Nombre1.Trim()))
             .ForMember(dest => dest.Nombre2, opt => opt.MapFrom(src => src.Nombre2.Trim()));
+
+        CreateMap<RefEstablecimiento, EstablecimientoVm>();
 
         CreateMap<Formulario, TipoFormularioRGRLVm>();
 
@@ -26,7 +28,7 @@ public class MappingProfile : Profile
         CreateMap<Cuestionario, CuestionarioVm>();
 
         CreateMap<RespuestaFormulario, FormularioRGRLVm>()
-            .ForMember(d => d.CUIT, x => x.MapFrom(s => s.RefEstablecimiento.Cuit))
+            .ForMember(d => d.CUIT, x => x.MapFrom(s => s.RefEstablecimiento.CUIT))
             .ForMember(d => d.Direccion, x => x.MapFrom(s => $"{s.RefEstablecimiento.Numero} - {s.RefEstablecimiento.CodEstabEmpresa} - {s.RefEstablecimiento.DomicilioCalle} - {s.RefEstablecimiento.DomicilioNro} - {s.RefEstablecimiento.SRTocalidad.Nombre ?? "Sin localidad"} - {s.RefEstablecimiento.SRTocalidad.NombreProvincia ?? "Sin provincia"}"))
             .ForMember(d => d.RazonSocial, x => x.MapFrom(s => s.RefEstablecimiento.ReferenteDatos.RazonSocial))
             .ForMember(d => d.InternoFormulario, x => x.MapFrom(s => s.Formulario.Interno))
@@ -34,7 +36,7 @@ public class MappingProfile : Profile
             .ForMember(d => d.Estado, x => x.MapFrom(s => s.CompletadoFechaHora.HasValue ? "Confirmado" : "En proceso de carga"));
 
         CreateMap<FormularioRAR, FormularioRARVm>()
-            .ForMember(d => d.CUIT, x => x.MapFrom(s => s.RefEstablecimiento.Cuit))
+            .ForMember(d => d.CUIT, x => x.MapFrom(s => s.RefEstablecimiento.CUIT))
             .ForMember(d => d.Direccion, x => x.MapFrom(s => $"{s.RefEstablecimiento.Numero} - {s.RefEstablecimiento.CodEstabEmpresa} - {s.RefEstablecimiento.DomicilioCalle} - {s.RefEstablecimiento.DomicilioNro} - {s.RefEstablecimiento.SRTocalidad.Nombre ?? "Sin localidad"} - {s.RefEstablecimiento.SRTocalidad.NombreProvincia ?? "Sin provincia"}"))
             .ForMember(d => d.RazonSocial, x => x.MapFrom(s => s.RefEstablecimiento.ReferenteDatos.RazonSocial))
             .ForMember(d => d.InternoEstablecimiento, x => x.MapFrom(s => s.RefEstablecimiento.Interno))

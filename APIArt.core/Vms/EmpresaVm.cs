@@ -2,7 +2,7 @@
 
 namespace APIArt.core.Vms;
 
-public class RefEmpleadorVm : BaseModel
+public class EmpresaVm : BaseModel
 {
     public double? Cuit { get; set; }
 

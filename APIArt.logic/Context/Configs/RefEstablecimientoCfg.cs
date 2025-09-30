@@ -16,7 +16,7 @@ public class RefEstablecimientoCfg : IEntityTypeConfiguration<RefEstablecimiento
         //        tb.HasTrigger("RefEstablecimiento_Update");
         //    });
 
-        builder.HasIndex(e => new { e.Cuit, e.NroSucursal }, "PorCUITEstablecimiento");
+        builder.HasIndex(e => new { e.CUIT, e.NroSucursal }, "PorCUITEstablecimiento");
 
         builder.Property(e => e.Ciiu).HasColumnName("CIIU");
         builder.Property(e => e.Ciiu2).HasColumnName("CIIU2");
@@ -29,7 +29,7 @@ public class RefEstablecimientoCfg : IEntityTypeConfiguration<RefEstablecimiento
             .HasMaxLength(8)
             .IsUnicode(false)
             .HasColumnName("CPA");
-        builder.Property(e => e.Cuit).HasColumnName("CUIT");
+        builder.Property(e => e.CUIT).HasColumnName("CUIT");
         builder.Property(e => e.Descripcion)
             .HasMaxLength(127)
             .IsUnicode(false);
@@ -77,7 +77,7 @@ public class RefEstablecimientoCfg : IEntityTypeConfiguration<RefEstablecimiento
             .HasOne(builder => builder.ReferenteDatos)
             .WithMany()
             .HasPrincipalKey(builder => builder.Cuit)
-            .HasForeignKey(builder => builder.Cuit)
+            .HasForeignKey(builder => builder.CUIT)
             .IsRequired();
 
         builder
