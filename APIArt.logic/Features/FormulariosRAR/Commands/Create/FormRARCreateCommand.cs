@@ -11,7 +11,7 @@ public class FormRARCreateCommand : IRequest<FormularioRARVm>
     public virtual DateTime? FechaPresentacion { get; set; }
     public virtual int InternoPresentacion { get; set; }
     public virtual int InternoEstablecimiento { get; set; }
-    public virtual List<FormRARDetalleCreateCommand> FormulariosRARDetalle { get; set; } = new();
+    public virtual List<FormRARDetalleCreateCommand> FormularioRARDetalle { get; set; } = new();
 }
 
 public class FormRARDetalleCreateCommand

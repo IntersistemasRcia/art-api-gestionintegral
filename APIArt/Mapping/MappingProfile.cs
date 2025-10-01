@@ -2,6 +2,9 @@
 using APIArt.core.Models.FormulariosRAR;
 using APIArt.core.Models.FormulariosRGRL;
 using APIArt.core.Vms;
+using APIArt.logic.Features.FormulariosRAR.Commands.Create;
+using APIArt.logic.Features.FormulariosRAR.Commands.Patch;
+using APIArt.logic.Features.FormulariosRAR.Commands.Update;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Create;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Patch;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Update;
@@ -64,6 +67,14 @@ public class MappingProfile : Profile
         CreateMap<FormRGRLPatchCommand, RespuestaFormulario>();
 
         CreateMap<FormRGRLUpdateCommand, RespuestaFormulario>();
+
+        CreateMap<FormRARCreateCommand, FormularioRAR>();
+
+        CreateMap<FormRARUpdateCommand, FormularioRAR>();
+
+        CreateMap<FormRARPatchCommand, FormularioRAR>();
+
+        CreateMap<FormRARDetalleCreateCommand, FormularioRARDetalle>();
 
         #endregion
     }
