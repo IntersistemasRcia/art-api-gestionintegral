@@ -45,13 +45,17 @@ public class MappingProfile : Profile
             .ForMember(d => d.InternoEstablecimiento, x => x.MapFrom(s => s.RefEstablecimiento.Interno))
             .ForMember(d => d.Estado, x => x.MapFrom(s => s.FechaPresentacion.HasValue ? "Confirmado" : "En proceso de carga"));
 
-        CreateMap<RespuestaContratista, RespuestaContratistaVm>();
+        CreateMap<RespuestaContratista, RespuestaContratistaVm>()
+            .ReverseMap();
 
-        CreateMap<RespuestaCuestionario, RespuestaCuestionarioVm>();
+        CreateMap<RespuestaCuestionario, RespuestaCuestionarioVm>()
+            .ReverseMap();
 
-        CreateMap<RespuestaGremio, RespuestaGremioVm>();
+        CreateMap<RespuestaGremio, RespuestaGremioVm>()
+            .ReverseMap();
 
-        CreateMap<RespuestaResponsable, RespuestaResponsableVm>();
+        CreateMap<RespuestaResponsable, RespuestaResponsableVm>()
+            .ReverseMap();
 
         CreateMap<FormularioRARDetalle, FormularioRARDetalleVm>();
 
