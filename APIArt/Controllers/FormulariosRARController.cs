@@ -38,7 +38,7 @@ public class FormulariosRARController : BaseApiController
         return Ok(ret);
     }
 
-    [HttpGet("{id}")]
+    [HttpGet("{id}", Name = "GetFormularioRARById")]
     public async Task<ActionResult<FormularioRARVm>> GetByIdAsync(int id)
     {
         var ret = await _mediator.Send(new FormRARGetByIdQuery(id));
@@ -49,7 +49,8 @@ public class FormulariosRARController : BaseApiController
     [HttpPost]
     public async Task<ActionResult<FormularioRARVm>> CreateAsync([FromBody] FormRARCreateCommand command)
     {
-        return CreatedAtAction(nameof(CreateAsync), await _mediator.Send(command));
+        var result = await _mediator.Send(command);
+        return CreatedAtRoute("GetFormularioRARById", new { id = result.Interno }, result);
     }
 
     [HttpPut("{id}")]

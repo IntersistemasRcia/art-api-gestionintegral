@@ -1,5 +1,6 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Exceptions;
+using APIArt.core.Models;
 using APIArt.core.Models.FormulariosRGRL;
 using APIArt.core.Vms;
 using APIArt.logic.Features.Formularios.Specs;
@@ -27,12 +28,21 @@ public class FormRGRLCreateHandler : IRequestHandler<FormRGRLCreateCommand, Form
         if (request.CreacionFechaHora == null)
             request.CreacionFechaHora = DateTime.Today;
 
-        var formularioRet = new RespuestaFormulario();
+        var formularioRet = mapper.Map<RespuestaFormulario>(request);
 
         //BUsco el tipo de formulario para ver las respuestas
         var tipoFormulario = await unitOfWork.Repository<Formulario>().GetFirstOrDefaultAsync(new TiposFormulariosRGRLSpec(request.InternoFormulario));
         if (tipoFormulario == null)
             throw new BadRequestException("No existe Tipo Formulario");
+
+        var establecimiento = await unitOfWork.Repository<RefEstablecimiento>().GetFirstOrDefaultAsync(request.InternoEstablecimiento);
+        if (establecimiento == null)
+            throw new BadRequestException("No existe Establecimiento");
+
+        establecimiento.SRTocalidad = await unitOfWork.Repository<SRTLocalidad>().GetFirstOrDefaultAsync(establecimiento.SRTLocalidadInterno.Value);
+
+        formularioRet.RefEstablecimiento = establecimiento;
+        formularioRet.Formulario = tipoFormulario;        
 
         //RespuestasCuestionario
         formularioRet.RespuestasCuestionario = new List<RespuestaCuestionario>();

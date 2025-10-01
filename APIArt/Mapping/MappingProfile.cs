@@ -29,7 +29,7 @@ public class MappingProfile : Profile
 
         CreateMap<RespuestaFormulario, FormularioRGRLVm>()
             .ForMember(d => d.CUIT, x => x.MapFrom(s => s.RefEstablecimiento.CUIT))
-            .ForMember(d => d.Direccion, x => x.MapFrom(s => $"{s.RefEstablecimiento.Numero} - {s.RefEstablecimiento.CodEstabEmpresa} - {s.RefEstablecimiento.DomicilioCalle} - {s.RefEstablecimiento.DomicilioNro} - {s.RefEstablecimiento.SRTocalidad.Nombre ?? "Sin localidad"} - {s.RefEstablecimiento.SRTocalidad.NombreProvincia ?? "Sin provincia"}"))
+            .ForMember(d => d.Direccion, x => x.MapFrom(s => s.RefEstablecimiento != null ? $"{s.RefEstablecimiento.Numero} - {s.RefEstablecimiento.CodEstabEmpresa} - {s.RefEstablecimiento.DomicilioCalle} - {s.RefEstablecimiento.DomicilioNro} - {s.RefEstablecimiento.SRTocalidad.Nombre ?? "Sin localidad"} - {s.RefEstablecimiento.SRTocalidad.NombreProvincia ?? "Sin provincia"}" : string.Empty))
             .ForMember(d => d.RazonSocial, x => x.MapFrom(s => s.RefEstablecimiento.ReferenteDatos.RazonSocial))
             .ForMember(d => d.InternoFormulario, x => x.MapFrom(s => s.Formulario.Interno))
             .ForMember(d => d.InternoEstablecimiento, x => x.MapFrom(s => s.RefEstablecimiento.Interno))

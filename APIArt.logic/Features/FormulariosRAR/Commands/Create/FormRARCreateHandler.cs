@@ -23,11 +23,12 @@ public class FormRARCreateHandler : IRequestHandler<FormRARCreateCommand, Formul
 
     public async Task<FormularioRARVm> Handle(FormRARCreateCommand request, CancellationToken cancellationToken)
     {       
-        var tipoFormulario = await unitOfWork.Repository<RefEstablecimiento>().GetFirstOrDefaultAsync(request.InternoEstablecimiento);
-        if (tipoFormulario == null)
-            throw new BadRequestException("No existe RefEstablecimiento");
+        var establecimiento = await unitOfWork.Repository<RefEstablecimiento>().GetFirstOrDefaultAsync(request.InternoEstablecimiento);
+        if (establecimiento == null)
+            throw new BadRequestException("No existe Establecimiento");
 
         var entity = mapper.Map<FormularioRAR>(request);
+        entity.RefEstablecimiento = establecimiento;
 
         await unitOfWork.Repository<FormularioRAR>().AddAsync(entity);
 
