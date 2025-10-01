@@ -80,6 +80,14 @@ public class MappingProfile : Profile
 
         CreateMap<FormRARDetalleCreateCommand, FormularioRARDetalle>();
 
+        CreateMap<RespuestaCuestionarioUpdateCommand, RespuestaCuestionario>();
+
+        CreateMap<RespuestaGremioUpdateCommand, RespuestaGremio>();
+
+        CreateMap<RespuestaContratistaUpdateCommand, RespuestaContratista>();
+
+        CreateMap<RespuestaResponsableUpdateCommand, RespuestaResponsable>();
+
         #endregion
     }
 }
