@@ -19,8 +19,6 @@ public class FormRARUpdateCommand : IRequest<FormularioRARVm>
 
 public class FormRARDetalleUpdateCommand
 {
-    public int Interno { get; set; }
-
     public int InternoFormulariosRar { get; set; }
 
     public double CUIL { get; set; }
