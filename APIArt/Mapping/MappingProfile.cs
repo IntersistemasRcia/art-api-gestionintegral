@@ -62,6 +62,8 @@ public class MappingProfile : Profile
         CreateMap<FormularioRARDetalle, FormularioRARDetalleVm>()
             .ForMember(d => d.DescripcionAgente, x => x.MapFrom(s => s.RefAgenteCausante!.AgenteCausante));
 
+        CreateMap<RefAgenteCausante, RefAgenteCausanteVm>();
+
         #endregion
 
         #region Commands to Models

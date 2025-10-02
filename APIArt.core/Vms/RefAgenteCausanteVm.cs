@@ -1,9 +1,9 @@
-﻿using APIArt.core.Models.Common;
+﻿namespace APIArt.core.Vms;
 
-namespace APIArt.core.Models;
-
-public partial class RefAgenteCausante : BaseModel
+public class RefAgenteCausanteVm
 {
+    public int Interno { get; set; }
+
     public int? Codigo { get; set; }
 
     public string? AgenteCausante { get; set; }

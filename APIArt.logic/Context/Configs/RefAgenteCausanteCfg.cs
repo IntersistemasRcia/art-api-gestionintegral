@@ -1,4 +1,4 @@
-﻿using APIArt.core.Models;
+﻿using APIArt.core.Models.FormulariosRAR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
