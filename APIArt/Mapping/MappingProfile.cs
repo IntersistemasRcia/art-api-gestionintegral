@@ -82,6 +82,8 @@ public class MappingProfile : Profile
 
         CreateMap<FormRARDetalleCreateCommand, FormularioRARDetalle>();
 
+        CreateMap<FormRARDetalleUpdateCommand, FormularioRARDetalle>();
+
         CreateMap<RespuestaCuestionarioUpdateCommand, RespuestaCuestionario>();
 
         CreateMap<RespuestaGremioUpdateCommand, RespuestaGremio>();

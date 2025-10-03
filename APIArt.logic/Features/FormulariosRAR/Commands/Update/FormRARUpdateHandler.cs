@@ -3,6 +3,8 @@ using APIArt.core.Exceptions;
 using APIArt.core.Models.FormulariosRAR;
 using APIArt.core.Vms;
 using APIArt.logic.Features.FormulariosRAR.Commands.Update;
+using APIArt.logic.Features.FormulariosRAR.Queries.GetById;
+using APIArt.logic.Features.FormulariosRAR.Specs;
 using AutoMapper;
 using MediatR;
 
@@ -23,7 +25,7 @@ public class FormRARUpdateHandler : IRequestHandler<FormRARUpdateCommand, Formul
 
     public async Task<FormularioRARVm> Handle(FormRARUpdateCommand request, CancellationToken cancellationToken)
     {
-        var record = await unitOfWork.Repository<FormularioRAR>().GetFirstOrDefaultAsync(request.Interno);
+        var record = await unitOfWork.Repository<FormularioRAR>().GetFirstOrDefaultAsync(new FormRARSpec(new FormRARGetByIdQuery(request.Interno)));
         if (record == null)
             throw new NotFoundException("No existe Formulario RGRL");
 
