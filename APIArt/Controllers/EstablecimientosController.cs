@@ -24,4 +24,17 @@ public class EstablecimientosController : BaseApiController
 
         return Ok(result);
     }
+
+    [HttpPut("{interno:int}")]
+    [ProducesResponseType(typeof(EstablecimientoVm), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> UpdateAsync(int interno, [FromBody] EstablecimientoUpdateVms dto)
+    {
+        var result = await _mediator.Send(
+            new APIArt.logic.Features.Establecimientos.Commands.Update.EstablecimientosUpdateCommand(interno, dto)
+        );
+
+        return Ok(result);
+    }
+
 }
