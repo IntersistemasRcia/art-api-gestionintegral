@@ -93,5 +93,11 @@ public class MappingProfile : Profile
         CreateMap<RespuestaResponsableUpdateCommand, RespuestaResponsable>();
 
         #endregion
+
+        CreateMap<EstablecimientoUpdateVms, RefEstablecimiento>()
+    .ForMember(d => d.Interno, x => x.Ignore())
+    .ForMember(d => d.SRTocalidad, x => x.Ignore()) 
+    .ForMember(d => d.SRTLocalidadInterno, x => x.Ignore()) 
+    .ForMember(d => d.FechaBaja, x => x.Ignore()); 
     }
 }
