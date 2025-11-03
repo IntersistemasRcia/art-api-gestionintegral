@@ -6,6 +6,8 @@ public class EmpresaVm : BaseModel
 {
     public double? Cuit { get; set; }
 
+    public string? RazonSocial { get; set; }
+
     public double? CuilFirmante1 { get; set; }
 
     public string? Nombre1 { get; set; }

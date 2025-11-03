@@ -4,7 +4,7 @@ namespace APIArt.core.Models;
 
 public partial class RefEmpleador : BaseModel
 {    
-    public double? Cuit { get; set; }
+    public double? CUIT { get; set; }
 
     public double? CuilFirmante1 { get; set; }
 
@@ -33,4 +33,5 @@ public partial class RefEmpleador : BaseModel
     public DateOnly? VigenciaHasta { get; set; }
 
     public int? ContratoNro { get; set; }
+
 }

@@ -76,7 +76,7 @@ public class RefEstablecimientoCfg : IEntityTypeConfiguration<RefEstablecimiento
         builder
             .HasOne(builder => builder.ReferenteDatos)
             .WithMany()
-            .HasPrincipalKey(builder => builder.Cuit)
+            .HasPrincipalKey(builder => builder.CUIT)
             .HasForeignKey(builder => builder.CUIT)
             .IsRequired();
 

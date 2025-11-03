@@ -11,7 +11,7 @@ namespace APIArt.logic.Features.FormulariosRAR.Specs;
 public class FormRARSpec : BaseSpecification<FormularioRAR>
 {
     public FormRARSpec(FormRARGetBySpecsQuery query) : base(x =>
-        (!query.CUIT.HasValue || x.RefEstablecimiento!.ReferenteDatos!.Cuit == query.CUIT)
+        (!query.CUIT.HasValue || x.RefEstablecimiento!.ReferenteDatos!.CUIT == query.CUIT)
         && (!query.FechaPresentacion.HasValue || x.FechaPresentacion == query.FechaPresentacion.Value)
         && (!query.RefEstablecimientoId.HasValue || x.InternoEstablecimiento == query.RefEstablecimientoId.Value))
     {

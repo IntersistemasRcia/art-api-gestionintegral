@@ -9,7 +9,7 @@ namespace APIArt.logic.Features.FormulariosRGRL.Specs;
 public class FormRGRLSpec : BaseSpecification<RespuestaFormulario>
 {
     public FormRGRLSpec(FormRGRLGetByCUITQuery query) : base (x =>
-        !query.CUIT.HasValue || x.RefEstablecimiento!.ReferenteDatos!.Cuit == query.CUIT)
+        !query.CUIT.HasValue || x.RefEstablecimiento!.ReferenteDatos!.CUIT == query.CUIT)
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTocalidad)!);

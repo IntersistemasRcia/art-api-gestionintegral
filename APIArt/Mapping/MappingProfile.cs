@@ -18,9 +18,9 @@ public class MappingProfile : Profile
     {
         #region Models to Vms
 
-        CreateMap<RefEmpleador, EmpresaVm>()
-            .ForMember(dest => dest.Nombre1, opt => opt.MapFrom(src => src.Nombre1.Trim()))
-            .ForMember(dest => dest.Nombre2, opt => opt.MapFrom(src => src.Nombre2.Trim()));
+        CreateMap<ReferenteDato, EmpresaVm>()
+            .ForMember(dest => dest.Nombre1, opt => opt.MapFrom(src => src.RefEmpleador.Nombre1.Trim()))
+            .ForMember(dest => dest.Nombre2, opt => opt.MapFrom(src => src.RefEmpleador.Nombre2.Trim()));
 
         CreateMap<RefEstablecimiento, EstablecimientoVm>();
 

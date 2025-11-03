@@ -23,7 +23,7 @@ public class RefEmpleadorCfg : IEntityTypeConfiguration<RefEmpleador>
             builder.Property(e => e.Comentario)
                 .HasMaxLength(1000)
                 .IsFixedLength();
-            builder.Property(e => e.Cuit).HasColumnName("CUIT");
+            builder.Property(e => e.CUIT).HasColumnName("CUIT");
             builder.Property(e => e.GrupoCiiu).HasColumnName("GrupoCIIU");
             builder.Property(e => e.Nombre1)
                 .HasMaxLength(50)

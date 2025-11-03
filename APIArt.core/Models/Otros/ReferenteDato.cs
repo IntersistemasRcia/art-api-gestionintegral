@@ -4,7 +4,7 @@ namespace APIArt.core.Models;
 
 public partial class ReferenteDato : BaseModel
 {
-    public double? Cuit { get; set; }
+    public double? CUIT { get; set; }
 
     public string? TipoDocumento { get; set; }
 
@@ -47,4 +47,6 @@ public partial class ReferenteDato : BaseModel
     public string? TipoClave { get; set; }
 
     public int? SrtlocalidadInterno { get; set; }
+
+    public RefEmpleador? RefEmpleador { get; set; }
 }

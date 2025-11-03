@@ -2,11 +2,13 @@
 using APIArt.core.Exceptions;
 using APIArt.core.Features.Empresas.Queries.GetAll;
 using APIArt.core.Models;
+using APIArt.core.Specification;
 using APIArt.core.Vms;
+using APIArt.logic.Features.Empresas.Specs;
 using AutoMapper;
 using MediatR;
 
-namespace APIArt.core.Features.RefEmpleadores.Queries.GetAll;
+namespace APIArt.core.Features.Empresas.Queries.GetAll;
 
 public class EmpresasGetAllHandler : IRequestHandler<EmpresasGetAllQuery, IReadOnlyList<EmpresaVm>>
 {
@@ -21,9 +23,15 @@ public class EmpresasGetAllHandler : IRequestHandler<EmpresasGetAllQuery, IReadO
 
     public async Task<IReadOnlyList<EmpresaVm>> Handle(EmpresasGetAllQuery request, CancellationToken cancellationToken)
     {
-        var list = await _unitOfWork.Repository<RefEmpleador>().GetAllAsync();
+        var list = await _unitOfWork.Repository<ReferenteDato>().GetAllAsync(new EmpresaSpec(request));
         if (list == null || !list.Any())
-            throw new NotFoundException("No se encontraron RefEmpleadores");
+            throw new NotFoundException("No se encontraron Empresas");
+
+        //foreach (var item in list)
+        //{
+        //    var refEmpleador = await _unitOfWork.Repository<RefEmpleador>().GetFirstOrDefaultAsync(new BaseSpecification<RefEmpleador>(x => x.CUIT == item.CUIT));
+        //    if 
+        //}
 
         return _mapper.Map<List<EmpresaVm>>(list);
     }
