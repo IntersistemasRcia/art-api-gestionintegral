@@ -33,6 +33,6 @@ public class EmpresasGetAllHandler : IRequestHandler<EmpresasGetAllQuery, IReadO
         //    if 
         //}
 
-        return _mapper.Map<List<EmpresaVm>>(list);
+        return _mapper.Map<List<EmpresaVm>>(list.OrderBy(x => x.RazonSocial));
     }
 }
