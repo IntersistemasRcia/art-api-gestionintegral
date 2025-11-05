@@ -22,7 +22,7 @@ public interface IAsyncRepository<T> where T : BaseModel
 
     void DeleteAsync(T Entity);
 
-    Task<int> CountAsync(ISpecification<T> spec);
+    Task<int> CountAsync(Expression<Func<T, bool>> criteria);
 
     void PatchAsync(T Entity, JsonPatchDocument model);
 }

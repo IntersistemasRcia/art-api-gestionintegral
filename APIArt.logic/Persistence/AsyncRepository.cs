@@ -4,6 +4,7 @@ using APIArt.core.Models.Common;
 using APIArt.logic.Specification;
 using Microsoft.AspNetCore.JsonPatch;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
 using System.Linq.Expressions;
 
 namespace APIArt.logic.Persistence;
@@ -69,9 +70,9 @@ public class AsyncRepository<T> : IAsyncRepository<T> where T : BaseModel
         return entity;
     }
 
-    public async Task<int> CountAsync(ISpecification<T> spec)
+    public async Task<int> CountAsync(Expression<Func<T, bool>> criteria)
     {
-        return await ApplySpecification(spec).CountAsync();
+        return (await context.Set<T>().AsNoTracking().Where(criteria).ToListAsync()).Count;
     }
 
     private IQueryable<T> ApplySpecification(ISpecification<T> spec)

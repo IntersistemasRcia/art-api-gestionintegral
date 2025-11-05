@@ -5,6 +5,7 @@ using APIArt.core.Vms;
 using APIArt.logic.Features.FormulariosRAR.Specs;
 using AutoMapper;
 using MediatR;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 
 namespace APIArt.logic.Features.FormulariosRAR.Queries.GetByCUIT;
@@ -22,7 +23,13 @@ public class ForRARGetBySpecsHandler : IRequestHandler<FormRARGetBySpecsQuery, P
 
     public async Task<Pagination<FormularioRARVm>> Handle(FormRARGetBySpecsQuery request, CancellationToken cancellationToken)
     {
+        var totalRecords = await unitOfWork.Repository<FormularioRAR>().CountAsync(x =>
+        (!request.CUIT.HasValue || x.RefEstablecimiento!.ReferenteDatos!.CUIT == request.CUIT)
+        && (!request.FechaPresentacion.HasValue || x.FechaPresentacion == request.FechaPresentacion.Value)
+        && (!request.RefEstablecimientoId.HasValue || x.InternoEstablecimiento == request.RefEstablecimientoId.Value));
+
         var list = await unitOfWork.Repository<FormularioRAR>().GetAllAsync(new FormRARSpec(request));
+
         if (list == null || !list.Any())
             throw new NotFoundException("No se encontraron Formularios RAR");
 
@@ -30,7 +37,7 @@ public class ForRARGetBySpecsHandler : IRequestHandler<FormRARGetBySpecsQuery, P
 
         return new Pagination<FormularioRARVm>
         {
-            Count = data.Count,
+            Count = totalRecords,
             Index = request.PageIndex ?? 1,
             Size = request.PageSize ?? 25,
             Data = data
