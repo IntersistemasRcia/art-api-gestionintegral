@@ -23,18 +23,18 @@ public class FormulariosRGRLController : BaseApiController
         _mediator = mediator;
     }
 
+    //[HttpGet]
+    //public async Task<ActionResult<IReadOnlyList<FormularioRGRLVm>>> GetAllAsync()
+    //{
+    //    var ret = await _mediator.Send(new FormRGRLGetAllQuery());
+
+    //    return Ok(ret);
+    //}
+
     [HttpGet]
-    public async Task<ActionResult<IReadOnlyList<FormularioRGRLVm>>> GetAllAsync()
+    public async Task<ActionResult<Pagination<FormularioRGRLVm>>> GetBySpecAsync([FromQuery] FormRGRLGetBySpecsQuery query)
     {
-        var ret = await _mediator.Send(new FormRGRLGetAllQuery());
-
-        return Ok(ret);
-    }
-
-    [HttpGet("CUIT/{cuit}")]
-    public async Task<ActionResult<IReadOnlyList<FormularioRGRLVm>>> GetByCUITAsync(double cuit)
-    {
-        var ret = await _mediator.Send(new FormRGRLGetByCUITQuery(cuit));
+        var ret = await _mediator.Send(query);
 
         return Ok(ret);
     }

@@ -24,9 +24,9 @@ public class ForRARGetBySpecsHandler : IRequestHandler<FormRARGetBySpecsQuery, P
     public async Task<Pagination<FormularioRARVm>> Handle(FormRARGetBySpecsQuery request, CancellationToken cancellationToken)
     {
         var totalRecords = await unitOfWork.Repository<FormularioRAR>().CountAsync(x =>
-        (!request.CUIT.HasValue || x.RefEstablecimiento!.ReferenteDatos!.CUIT == request.CUIT)
-        && (!request.FechaPresentacion.HasValue || x.FechaPresentacion == request.FechaPresentacion.Value)
-        && (!request.RefEstablecimientoId.HasValue || x.InternoEstablecimiento == request.RefEstablecimientoId.Value));
+            (!request.CUIT.HasValue || x.RefEstablecimiento!.ReferenteDatos!.CUIT == request.CUIT)
+            && (!request.FechaPresentacion.HasValue || x.FechaPresentacion == request.FechaPresentacion.Value)
+            && (!request.RefEstablecimientoId.HasValue || x.InternoEstablecimiento == request.RefEstablecimientoId.Value));
 
         var list = await unitOfWork.Repository<FormularioRAR>().GetAllAsync(new FormRARSpec(request));
 
