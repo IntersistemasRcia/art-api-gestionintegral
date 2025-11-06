@@ -23,7 +23,7 @@ public class FormRGRLSpec : BaseSpecification<RespuestaFormulario>
         {
             Pagination = new ISpecification<RespuestaFormulario>.PaginationDetails
             {
-                Skip = query.PageIndex.Value * query.PageSize.Value,
+                Skip = (query.PageIndex.Value-1) * query.PageSize.Value,
                 Take = query.PageSize.Value
             };
         }

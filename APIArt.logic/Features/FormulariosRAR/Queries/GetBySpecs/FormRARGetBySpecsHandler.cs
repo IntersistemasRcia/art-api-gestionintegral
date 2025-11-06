@@ -39,7 +39,7 @@ public class ForRARGetBySpecsHandler : IRequestHandler<FormRARGetBySpecsQuery, P
         {
             Count = totalRecords,
             Index = request.PageIndex ?? 1,
-            Size = request.PageSize ?? 25,
+            Size = request.PageSize.Value > totalRecords ? totalRecords : request.PageSize.Value,
             Data = data
         };
     }
