@@ -3,7 +3,6 @@ using APIArt.core.Exceptions;
 using APIArt.core.Models.FormulariosRAR;
 using APIArt.core.Models.FormulariosRGRL;
 using APIArt.core.Vms;
-using APIArt.logic.Features.FormulariosRAR.Specs;
 using APIArt.logic.Features.FormulariosRGRL.Specs;
 using AutoMapper;
 using MediatR;
@@ -27,6 +26,9 @@ public class FormRGRLGetBySpecsHandler : IRequestHandler<FormRGRLGetBySpecsQuery
         var totalRecords = await unitOfWork.Repository<RespuestaFormulario>().CountAsync(x =>
             !request.CUIT.HasValue || x.RefEstablecimiento!.ReferenteDatos!.CUIT == request.CUIT);
 
+        // Implementación de paginación
+        request.PageIndex = Math.Max(1, request.PageIndex);
+        request.PageSize = Math.Max(1, request.PageSize);
         var list = await unitOfWork.Repository<RespuestaFormulario>().GetAllAsync(new FormRGRLSpec(request));
 
         if (list == null || !list.Any())
@@ -37,8 +39,8 @@ public class FormRGRLGetBySpecsHandler : IRequestHandler<FormRGRLGetBySpecsQuery
         return new Pagination<FormularioRGRLVm>
         {
             Count = totalRecords,
-            Index = request.PageIndex ?? 1,
-            Size = request.PageSize.Value > totalRecords ? totalRecords : request.PageSize.Value,
+            Index = request.PageIndex,
+            Size = request.PageSize > totalRecords ? totalRecords : request.PageSize,
             Data = data
         };
     }

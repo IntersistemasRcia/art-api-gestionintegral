@@ -19,14 +19,11 @@ public class FormRGRLSpec : BaseSpecification<RespuestaFormulario>
         AddInclude(x => x.Include(x => x.Formulario)!);
 
         // Implementación de paginación
-        if (query.PageIndex.HasValue && query.PageSize.HasValue)
+        Pagination = new ISpecification<RespuestaFormulario>.PaginationDetails
         {
-            Pagination = new ISpecification<RespuestaFormulario>.PaginationDetails
-            {
-                Skip = (query.PageIndex.Value-1) * query.PageSize.Value,
-                Take = query.PageSize.Value
-            };
-        }
+            Skip = (query.PageIndex - 1) * query.PageSize,
+            Take = query.PageSize
+        };
 
         // Ordenamiento múltiple
         if (!string.IsNullOrWhiteSpace(query.OrderBy))

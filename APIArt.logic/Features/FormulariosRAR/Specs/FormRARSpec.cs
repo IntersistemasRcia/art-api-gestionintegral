@@ -17,16 +17,12 @@ public class FormRARSpec : BaseSpecification<FormularioRAR>
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTocalidad)!);
-
-        // Implementación de paginación
-        if (query.PageIndex.HasValue && query.PageSize.HasValue)
+        
+        Pagination = new ISpecification<FormularioRAR>.PaginationDetails
         {
-            Pagination = new ISpecification<FormularioRAR>.PaginationDetails
-            {
-                Skip = query.PageIndex.Value * query.PageSize.Value,
-                Take = query.PageSize.Value
-            };
-        }
+            Skip = (query.PageIndex - 1) * query.PageSize,
+            Take = query.PageSize
+        };
 
         // Ordenamiento múltiple
         if (!string.IsNullOrWhiteSpace(query.OrderBy))
@@ -80,6 +76,6 @@ public class FormRARSpec : BaseSpecification<FormularioRAR>
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTocalidad)!);
-        AddInclude(x => x.Include(x => x.FormularioRARDetalle)!.ThenInclude(x => x.RefAgenteCausante)!); 
+        AddInclude(x => x.Include(x => x.FormularioRARDetalle)!.ThenInclude(x => x.RefAgenteCausante)!);
     }
 }

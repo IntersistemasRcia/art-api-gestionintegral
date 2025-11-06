@@ -1,9 +1,10 @@
-﻿using APIArt.core.Vms;
+﻿using APIArt.core.Contracts;
+using APIArt.core.Vms;
 using MediatR;
 
 namespace APIArt.logic.Features.FormulariosRAR.Queries.GetByCUIT;
 
-public class FormRARGetBySpecsQuery : IRequest<Pagination<FormularioRARVm>>
+public class FormRARGetBySpecsQuery : IRequest<Pagination<FormularioRARVm>>, IPagination
 {
     public FormRARGetBySpecsQuery()
     {
@@ -15,9 +16,9 @@ public class FormRARGetBySpecsQuery : IRequest<Pagination<FormularioRARVm>>
 
     public int? RefEstablecimientoId { get; set; }
 
-    // Paginación
-    public int? PageIndex { get; set; } = 1; // Por defecto, primera página
-    public int? PageSize { get; set; } = 25;
+    // Paginación (implementa IPagination)
+    public int PageIndex { get; set; } = IPagination.DefaultPageIndex;
+    public int PageSize { get; set; } = IPagination.DefaultPageSize;
 
     // Order
     public string? OrderBy { get; set; }

@@ -28,6 +28,10 @@ public class ForRARGetBySpecsHandler : IRequestHandler<FormRARGetBySpecsQuery, P
             && (!request.FechaPresentacion.HasValue || x.FechaPresentacion == request.FechaPresentacion.Value)
             && (!request.RefEstablecimientoId.HasValue || x.InternoEstablecimiento == request.RefEstablecimientoId.Value));
 
+        // Implementación de paginación
+        request.PageIndex = Math.Max(1, request.PageIndex);
+        request.PageSize = Math.Max(1, request.PageSize);
+
         var list = await unitOfWork.Repository<FormularioRAR>().GetAllAsync(new FormRARSpec(request));
 
         if (list == null || !list.Any())
@@ -38,8 +42,8 @@ public class ForRARGetBySpecsHandler : IRequestHandler<FormRARGetBySpecsQuery, P
         return new Pagination<FormularioRARVm>
         {
             Count = totalRecords,
-            Index = request.PageIndex ?? 1,
-            Size = request.PageSize.Value > totalRecords ? totalRecords : request.PageSize.Value,
+            Index = request.PageIndex,
+            Size = request.PageSize > totalRecords ? totalRecords : request.PageSize,
             Data = data
         };
     }
