@@ -1,7 +1,9 @@
 ﻿using APIArt.core.Models;
+using APIArt.core.Models.Denuncias;
 using APIArt.core.Models.FormulariosRAR;
 using APIArt.core.Models.FormulariosRGRL;
 using APIArt.core.Vms;
+using APIArt.logic.Features.Denuncias.Commands.Create;
 using APIArt.logic.Features.FormulariosRAR.Commands.Create;
 using APIArt.logic.Features.FormulariosRAR.Commands.Patch;
 using APIArt.logic.Features.FormulariosRAR.Commands.Update;
@@ -64,6 +66,10 @@ public class MappingProfile : Profile
 
         CreateMap<RefAgenteCausante, RefAgenteCausanteVm>();
 
+        CreateMap<Denuncia, DenunciaVm>();
+
+        CreateMap<Denuncia, DenunciaGetAllVm>();
+
         #endregion
 
         #region Commands to Models
@@ -91,6 +97,8 @@ public class MappingProfile : Profile
         CreateMap<RespuestaContratistaUpdateCommand, RespuestaContratista>();
 
         CreateMap<RespuestaResponsableUpdateCommand, RespuestaResponsable>();
+
+        CreateMap<DenunciaCreateCommand, Denuncia>();
 
         #endregion
 

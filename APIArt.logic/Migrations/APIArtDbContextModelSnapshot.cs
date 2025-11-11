@@ -2910,45 +2910,6 @@ namespace APIArt.logic.Migrations
                     b.ToTable("CtaCteTiposRetencion", (string)null);
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.Cuestionario", b =>
-                {
-                    b.Property<int>("Interno")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
-
-                    b.Property<int?>("BajaFecha")
-                        .HasColumnType("int");
-
-                    b.Property<bool?>("BreakPdf")
-                        .HasColumnType("bit")
-                        .HasColumnName("BreakPDF");
-
-                    b.Property<int?>("Codigo")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Comentario")
-                        .HasMaxLength(500)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(500)");
-
-                    b.Property<int?>("InternoSeccion")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("Orden")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Pregunta")
-                        .HasMaxLength(400)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(400)");
-
-                    b.HasKey("Interno");
-
-                    b.ToTable("Cuestionarios");
-                });
-
             modelBuilder.Entity("APIArt.core.Models.DemandasJudiciale", b =>
                 {
                     b.Property<int>("Interno")
@@ -3632,7 +3593,413 @@ namespace APIArt.logic.Migrations
                     b.ToTable("DemandasJudicialesConciliacion", (string)null);
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.DenunciaInstanciaAuditorium", b =>
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.Denuncia", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<string>("AfiCodLocalidad")
+                        .HasMaxLength(10)
+                        .HasColumnType("nchar(10)")
+                        .IsFixedLength();
+
+                    b.Property<int?>("AfiCodPostal")
+                        .HasColumnType("int");
+
+                    b.Property<double?>("AfiCuil")
+                        .HasColumnType("float")
+                        .HasColumnName("AfiCUIL");
+
+                    b.Property<double?>("AfiDocNumero")
+                        .HasColumnType("float");
+
+                    b.Property<string>("AfiDocTipo")
+                        .HasMaxLength(5)
+                        .IsUnicode(false)
+                        .HasColumnType("char(5)")
+                        .IsFixedLength();
+
+                    b.Property<string>("AfiDomicilioCalle")
+                        .HasMaxLength(50)
+                        .HasColumnType("nchar(50)")
+                        .IsFixedLength();
+
+                    b.Property<string>("AfiDomicilioDpto")
+                        .HasMaxLength(10)
+                        .HasColumnType("nchar(10)")
+                        .IsFixedLength();
+
+                    b.Property<string>("AfiDomicilioEntreCalle1")
+                        .HasMaxLength(50)
+                        .HasColumnType("nchar(50)")
+                        .IsFixedLength();
+
+                    b.Property<string>("AfiDomicilioEntreCalle2")
+                        .HasMaxLength(50)
+                        .HasColumnType("nchar(50)")
+                        .IsFixedLength();
+
+                    b.Property<string>("AfiDomicilioNro")
+                        .HasMaxLength(10)
+                        .HasColumnType("nchar(10)")
+                        .IsFixedLength();
+
+                    b.Property<string>("AfiDomicilioPiso")
+                        .HasMaxLength(10)
+                        .HasColumnType("nchar(10)")
+                        .IsFixedLength();
+
+                    b.Property<string>("AfiEstadoCivil")
+                        .HasMaxLength(1)
+                        .IsUnicode(false)
+                        .HasColumnType("char(1)")
+                        .IsFixedLength();
+
+                    b.Property<int?>("AfiFechaNacimiento")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("AfiNacionalidad")
+                        .HasColumnType("int");
+
+                    b.Property<string>("AfiNombre")
+                        .HasMaxLength(100)
+                        .HasColumnType("nchar(100)")
+                        .IsFixedLength();
+
+                    b.Property<string>("AfiObraSocial")
+                        .HasMaxLength(10)
+                        .HasColumnType("nchar(10)")
+                        .IsFixedLength();
+
+                    b.Property<string>("AfiSexo")
+                        .HasMaxLength(1)
+                        .IsUnicode(false)
+                        .HasColumnType("char(1)")
+                        .IsFixedLength();
+
+                    b.Property<string>("AfiTelefono")
+                        .HasMaxLength(50)
+                        .HasColumnType("nchar(50)")
+                        .IsFixedLength();
+
+                    b.Property<string>("AfieMail")
+                        .HasMaxLength(50)
+                        .HasColumnType("nchar(50)")
+                        .IsFixedLength();
+
+                    b.Property<bool?>("AvisoEmpleadorSinContratoVigente")
+                        .HasColumnType("bit");
+
+                    b.Property<byte?>("AvisoTrabajadorFueraNomina")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("Comentario")
+                        .HasMaxLength(501)
+                        .HasColumnType("nchar(501)")
+                        .IsFixedLength();
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DeletedObs")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("DenunciaCanalIngresoInterno")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("DenunciaNro")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("EmpCiiu")
+                        .HasColumnType("int")
+                        .HasColumnName("EmpCIIU");
+
+                    b.Property<string>("EmpCodLocalidad")
+                        .HasMaxLength(10)
+                        .HasColumnType("nchar(10)")
+                        .IsFixedLength();
+
+                    b.Property<int?>("EmpCodPostal")
+                        .HasColumnType("int");
+
+                    b.Property<double?>("EmpCuit")
+                        .HasColumnType("float");
+
+                    b.Property<string>("EmpDomicilioCalle")
+                        .HasMaxLength(500)
+                        .HasColumnType("nchar(500)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpDomicilioDpto")
+                        .HasMaxLength(10)
+                        .HasColumnType("nchar(10)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpDomicilioEntreCalle1")
+                        .HasMaxLength(50)
+                        .HasColumnType("nchar(50)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpDomicilioEntreCalle2")
+                        .HasMaxLength(50)
+                        .HasColumnType("nchar(50)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpDomicilioNro")
+                        .HasMaxLength(10)
+                        .HasColumnType("nchar(10)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpDomicilioPiso")
+                        .HasMaxLength(10)
+                        .HasColumnType("nchar(10)")
+                        .IsFixedLength();
+
+                    b.Property<int?>("EmpEstCiiu")
+                        .HasColumnType("int")
+                        .HasColumnName("EmpEstCIIU");
+
+                    b.Property<string>("EmpEstCodLocalidad")
+                        .HasMaxLength(10)
+                        .HasColumnType("nchar(10)")
+                        .IsFixedLength();
+
+                    b.Property<int?>("EmpEstCodPostal")
+                        .HasColumnType("int");
+
+                    b.Property<double?>("EmpEstCuit")
+                        .HasColumnType("float")
+                        .HasColumnName("EmpEstCUIT");
+
+                    b.Property<string>("EmpEstDomicilioCalle")
+                        .HasMaxLength(50)
+                        .HasColumnType("nchar(50)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpEstDomicilioDpto")
+                        .HasMaxLength(10)
+                        .HasColumnType("nchar(10)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpEstDomicilioEntreCalle1")
+                        .HasMaxLength(50)
+                        .HasColumnType("nchar(50)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpEstDomicilioEntreCalle2")
+                        .HasMaxLength(20)
+                        .HasColumnType("nchar(20)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpEstDomicilioNro")
+                        .HasMaxLength(10)
+                        .HasColumnType("nchar(10)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpEstDomicilioPiso")
+                        .HasMaxLength(10)
+                        .HasColumnType("nchar(10)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpEstEstablecimiento")
+                        .HasMaxLength(100)
+                        .HasColumnType("nchar(100)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpEstRazonSocial")
+                        .HasMaxLength(100)
+                        .HasColumnType("nchar(100)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpEstTelefonos")
+                        .HasMaxLength(50)
+                        .HasColumnType("nchar(50)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpEsteMail")
+                        .HasMaxLength(50)
+                        .HasColumnType("nchar(50)")
+                        .IsFixedLength();
+
+                    b.Property<int?>("EmpOcCiiu")
+                        .HasColumnType("int")
+                        .HasColumnName("EmpOcCIIU");
+
+                    b.Property<string>("EmpOcCodLocalidad")
+                        .HasMaxLength(10)
+                        .HasColumnType("nchar(10)")
+                        .IsFixedLength();
+
+                    b.Property<int?>("EmpOcCodPostal")
+                        .HasColumnType("int");
+
+                    b.Property<double?>("EmpOcCuit")
+                        .HasColumnType("float")
+                        .HasColumnName("EmpOcCUIT");
+
+                    b.Property<string>("EmpOcDomicilioCalle")
+                        .HasMaxLength(50)
+                        .HasColumnType("nchar(50)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpOcDomicilioDpto")
+                        .HasMaxLength(10)
+                        .HasColumnType("nchar(10)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpOcDomicilioEntreCalle1")
+                        .HasMaxLength(50)
+                        .HasColumnType("nchar(50)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpOcDomicilioEntreCalle2")
+                        .HasMaxLength(50)
+                        .HasColumnType("nchar(50)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpOcDomicilioNro")
+                        .HasMaxLength(10)
+                        .HasColumnType("nchar(10)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpOcDomicilioPiso")
+                        .HasMaxLength(10)
+                        .HasColumnType("nchar(10)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpOcEstablecimiento")
+                        .HasMaxLength(100)
+                        .HasColumnType("nchar(100)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpOcRazonSocial")
+                        .HasMaxLength(100)
+                        .HasColumnType("nchar(100)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpOcSubContrato")
+                        .HasMaxLength(1)
+                        .IsUnicode(false)
+                        .HasColumnType("char(1)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpOcTelefonos")
+                        .HasMaxLength(50)
+                        .HasColumnType("nchar(50)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpOceMail")
+                        .HasMaxLength(50)
+                        .HasColumnType("nchar(50)")
+                        .IsFixedLength();
+
+                    b.Property<double?>("EmpPoliza")
+                        .HasColumnType("float");
+
+                    b.Property<string>("EmpRazonSocial")
+                        .HasMaxLength(100)
+                        .HasColumnType("nchar(100)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpTelefonos")
+                        .HasMaxLength(100)
+                        .HasColumnType("nchar(100)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EmpeMail")
+                        .HasMaxLength(50)
+                        .HasColumnType("nchar(50)")
+                        .IsFixedLength();
+
+                    b.Property<int?>("Estado")
+                        .HasColumnType("int");
+
+                    b.Property<string>("OrigenIngreso")
+                        .HasMaxLength(30)
+                        .HasColumnType("nchar(30)")
+                        .IsFixedLength();
+
+                    b.Property<double?>("PrestadorCuit")
+                        .HasColumnType("float")
+                        .HasColumnName("PrestadorCUIT");
+
+                    b.Property<double?>("SiniestroNro")
+                        .HasColumnType("float");
+
+                    b.Property<string>("SiniestroTipo")
+                        .HasMaxLength(30)
+                        .HasColumnType("nchar(30)")
+                        .IsFixedLength();
+
+                    b.Property<string>("TrasladoTipo")
+                        .HasMaxLength(30)
+                        .HasColumnType("nchar(30)")
+                        .IsFixedLength();
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Interno")
+                        .HasName("PorInternoDenuncia");
+
+                    b.HasIndex("DenunciaCanalIngresoInterno");
+
+                    b.ToTable("Denuncia");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaCanalIngreso", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DeletedObs")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Descripcion")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Interno");
+
+                    b.ToTable("DenunciaCanalIngreso");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstanciaAuditorium", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
@@ -3674,7 +4041,7 @@ namespace APIArt.logic.Migrations
                     b.ToTable("DenunciaInstanciaAuditoria");
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.DenunciaInstanciaImagene", b =>
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstanciaImagene", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
@@ -3701,7 +4068,7 @@ namespace APIArt.logic.Migrations
                     b.ToTable("DenunciaInstanciaImagenes");
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.DenunciaInstanciaReingreso", b =>
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstanciaReingreso", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
@@ -3737,7 +4104,7 @@ namespace APIArt.logic.Migrations
                     b.ToTable("DenunciaInstanciaReingreso", (string)null);
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.DenunciaInstanciaReintegro", b =>
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstanciaReintegro", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
@@ -3788,7 +4155,7 @@ namespace APIArt.logic.Migrations
                     b.ToTable("DenunciaInstanciaReintegro", (string)null);
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.DenunciaInstanciaReintegroDetalle", b =>
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstanciaReintegroDetalle", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
@@ -3835,7 +4202,7 @@ namespace APIArt.logic.Migrations
                     b.ToTable("DenunciaInstanciaReintegroDetalle", (string)null);
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.DenunciaInstancium", b =>
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstancium", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
@@ -4010,7 +4377,7 @@ namespace APIArt.logic.Migrations
                     b.ToTable("DenunciaInstancia");
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.DenunciaSiniestro", b =>
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaSiniestro", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
@@ -4136,6 +4503,12 @@ namespace APIArt.logic.Migrations
                         .HasColumnType("nchar(501)")
                         .IsFixedLength();
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Cronico")
                         .HasMaxLength(1)
                         .IsUnicode(false)
@@ -4145,8 +4518,17 @@ namespace APIArt.logic.Migrations
                     b.Property<DateTime?>("DefuncionFecha")
                         .HasColumnType("datetime");
 
-                    b.Property<double>("Denuncia")
-                        .HasColumnType("float");
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DeletedObs")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Denuncia")
+                        .HasColumnType("int");
 
                     b.Property<string>("Descripcion")
                         .HasMaxLength(1000)
@@ -4457,6 +4839,12 @@ namespace APIArt.logic.Migrations
                         .HasColumnType("char(1)")
                         .IsFixedLength();
 
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int?>("ZonaCuerpo1")
                         .HasColumnType("int");
 
@@ -4469,10 +4857,12 @@ namespace APIArt.logic.Migrations
                     b.HasKey("Interno")
                         .HasName("PorInternoDenunciaSiniestro");
 
+                    b.HasIndex("Denuncia");
+
                     b.ToTable("DenunciaSiniestro", (string)null);
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.DenunciaSiniestroPractica", b =>
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaSiniestroPractica", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
@@ -4519,346 +4909,6 @@ namespace APIArt.logic.Migrations
                         .HasName("PorInternoSiniestroPractica");
 
                     b.ToTable("DenunciaSiniestroPractica", (string)null);
-                });
-
-            modelBuilder.Entity("APIArt.core.Models.Denuncium", b =>
-                {
-                    b.Property<int>("Interno")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
-
-                    b.Property<string>("AfiCodLocalidad")
-                        .HasMaxLength(10)
-                        .HasColumnType("nchar(10)")
-                        .IsFixedLength();
-
-                    b.Property<int?>("AfiCodPostal")
-                        .HasColumnType("int");
-
-                    b.Property<double?>("AfiCuil")
-                        .HasColumnType("float")
-                        .HasColumnName("AfiCUIL");
-
-                    b.Property<double?>("AfiDocNumero")
-                        .HasColumnType("float");
-
-                    b.Property<string>("AfiDocTipo")
-                        .HasMaxLength(5)
-                        .IsUnicode(false)
-                        .HasColumnType("char(5)")
-                        .IsFixedLength();
-
-                    b.Property<string>("AfiDomicilioCalle")
-                        .HasMaxLength(50)
-                        .HasColumnType("nchar(50)")
-                        .IsFixedLength();
-
-                    b.Property<string>("AfiDomicilioDpto")
-                        .HasMaxLength(10)
-                        .HasColumnType("nchar(10)")
-                        .IsFixedLength();
-
-                    b.Property<string>("AfiDomicilioEntreCalle1")
-                        .HasMaxLength(50)
-                        .HasColumnType("nchar(50)")
-                        .IsFixedLength();
-
-                    b.Property<string>("AfiDomicilioEntreCalle2")
-                        .HasMaxLength(50)
-                        .HasColumnType("nchar(50)")
-                        .IsFixedLength();
-
-                    b.Property<string>("AfiDomicilioNro")
-                        .HasMaxLength(10)
-                        .HasColumnType("nchar(10)")
-                        .IsFixedLength();
-
-                    b.Property<string>("AfiDomicilioPiso")
-                        .HasMaxLength(10)
-                        .HasColumnType("nchar(10)")
-                        .IsFixedLength();
-
-                    b.Property<string>("AfiEstadoCivil")
-                        .HasMaxLength(1)
-                        .IsUnicode(false)
-                        .HasColumnType("char(1)")
-                        .IsFixedLength();
-
-                    b.Property<int?>("AfiFechaNacimiento")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("AfiNacionalidad")
-                        .HasColumnType("int");
-
-                    b.Property<string>("AfiNombre")
-                        .HasMaxLength(100)
-                        .HasColumnType("nchar(100)")
-                        .IsFixedLength();
-
-                    b.Property<string>("AfiObraSocial")
-                        .HasMaxLength(10)
-                        .HasColumnType("nchar(10)")
-                        .IsFixedLength();
-
-                    b.Property<string>("AfiSexo")
-                        .HasMaxLength(1)
-                        .IsUnicode(false)
-                        .HasColumnType("char(1)")
-                        .IsFixedLength();
-
-                    b.Property<string>("AfiTelefono")
-                        .HasMaxLength(50)
-                        .HasColumnType("nchar(50)")
-                        .IsFixedLength();
-
-                    b.Property<string>("AfieMail")
-                        .HasMaxLength(50)
-                        .HasColumnType("nchar(50)")
-                        .IsFixedLength();
-
-                    b.Property<bool?>("AvisoEmpleadorSinContratoVigente")
-                        .HasColumnType("bit");
-
-                    b.Property<byte?>("AvisoTrabajadorFueraNomina")
-                        .HasColumnType("tinyint");
-
-                    b.Property<string>("Comentario")
-                        .HasMaxLength(501)
-                        .HasColumnType("nchar(501)")
-                        .IsFixedLength();
-
-                    b.Property<int?>("DenunciaNro")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("EmpCiiu")
-                        .HasColumnType("int")
-                        .HasColumnName("EmpCIIU");
-
-                    b.Property<string>("EmpCodLocalidad")
-                        .HasMaxLength(10)
-                        .HasColumnType("nchar(10)")
-                        .IsFixedLength();
-
-                    b.Property<int?>("EmpCodPostal")
-                        .HasColumnType("int");
-
-                    b.Property<double?>("EmpCuit")
-                        .HasColumnType("float");
-
-                    b.Property<string>("EmpDomicilioCalle")
-                        .HasMaxLength(500)
-                        .HasColumnType("nchar(500)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpDomicilioDpto")
-                        .HasMaxLength(10)
-                        .HasColumnType("nchar(10)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpDomicilioEntreCalle1")
-                        .HasMaxLength(50)
-                        .HasColumnType("nchar(50)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpDomicilioEntreCalle2")
-                        .HasMaxLength(50)
-                        .HasColumnType("nchar(50)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpDomicilioNro")
-                        .HasMaxLength(10)
-                        .HasColumnType("nchar(10)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpDomicilioPiso")
-                        .HasMaxLength(10)
-                        .HasColumnType("nchar(10)")
-                        .IsFixedLength();
-
-                    b.Property<int?>("EmpEstCiiu")
-                        .HasColumnType("int")
-                        .HasColumnName("EmpEstCIIU");
-
-                    b.Property<string>("EmpEstCodLocalidad")
-                        .HasMaxLength(10)
-                        .HasColumnType("nchar(10)")
-                        .IsFixedLength();
-
-                    b.Property<int?>("EmpEstCodPostal")
-                        .HasColumnType("int");
-
-                    b.Property<double?>("EmpEstCuit")
-                        .HasColumnType("float")
-                        .HasColumnName("EmpEstCUIT");
-
-                    b.Property<string>("EmpEstDomicilioCalle")
-                        .HasMaxLength(50)
-                        .HasColumnType("nchar(50)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpEstDomicilioDpto")
-                        .HasMaxLength(10)
-                        .HasColumnType("nchar(10)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpEstDomicilioEntreCalle1")
-                        .HasMaxLength(50)
-                        .HasColumnType("nchar(50)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpEstDomicilioEntreCalle2")
-                        .HasMaxLength(20)
-                        .HasColumnType("nchar(20)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpEstDomicilioNro")
-                        .HasMaxLength(10)
-                        .HasColumnType("nchar(10)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpEstDomicilioPiso")
-                        .HasMaxLength(10)
-                        .HasColumnType("nchar(10)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpEstEstablecimiento")
-                        .HasMaxLength(100)
-                        .HasColumnType("nchar(100)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpEstRazonSocial")
-                        .HasMaxLength(100)
-                        .HasColumnType("nchar(100)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpEstTelefonos")
-                        .HasMaxLength(50)
-                        .HasColumnType("nchar(50)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpEsteMail")
-                        .HasMaxLength(50)
-                        .HasColumnType("nchar(50)")
-                        .IsFixedLength();
-
-                    b.Property<int?>("EmpOcCiiu")
-                        .HasColumnType("int")
-                        .HasColumnName("EmpOcCIIU");
-
-                    b.Property<string>("EmpOcCodLocalidad")
-                        .HasMaxLength(10)
-                        .HasColumnType("nchar(10)")
-                        .IsFixedLength();
-
-                    b.Property<int?>("EmpOcCodPostal")
-                        .HasColumnType("int");
-
-                    b.Property<double?>("EmpOcCuit")
-                        .HasColumnType("float")
-                        .HasColumnName("EmpOcCUIT");
-
-                    b.Property<string>("EmpOcDomicilioCalle")
-                        .HasMaxLength(50)
-                        .HasColumnType("nchar(50)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpOcDomicilioDpto")
-                        .HasMaxLength(10)
-                        .HasColumnType("nchar(10)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpOcDomicilioEntreCalle1")
-                        .HasMaxLength(50)
-                        .HasColumnType("nchar(50)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpOcDomicilioEntreCalle2")
-                        .HasMaxLength(50)
-                        .HasColumnType("nchar(50)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpOcDomicilioNro")
-                        .HasMaxLength(10)
-                        .HasColumnType("nchar(10)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpOcDomicilioPiso")
-                        .HasMaxLength(10)
-                        .HasColumnType("nchar(10)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpOcEstablecimiento")
-                        .HasMaxLength(100)
-                        .HasColumnType("nchar(100)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpOcRazonSocial")
-                        .HasMaxLength(100)
-                        .HasColumnType("nchar(100)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpOcSubContrato")
-                        .HasMaxLength(1)
-                        .IsUnicode(false)
-                        .HasColumnType("char(1)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpOcTelefonos")
-                        .HasMaxLength(50)
-                        .HasColumnType("nchar(50)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpOceMail")
-                        .HasMaxLength(50)
-                        .HasColumnType("nchar(50)")
-                        .IsFixedLength();
-
-                    b.Property<double?>("EmpPoliza")
-                        .HasColumnType("float");
-
-                    b.Property<string>("EmpRazonSocial")
-                        .HasMaxLength(100)
-                        .HasColumnType("nchar(100)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpTelefonos")
-                        .HasMaxLength(100)
-                        .HasColumnType("nchar(100)")
-                        .IsFixedLength();
-
-                    b.Property<string>("EmpeMail")
-                        .HasMaxLength(50)
-                        .HasColumnType("nchar(50)")
-                        .IsFixedLength();
-
-                    b.Property<string>("OrigenIngreso")
-                        .HasMaxLength(30)
-                        .HasColumnType("nchar(30)")
-                        .IsFixedLength();
-
-                    b.Property<double?>("PrestadorCuit")
-                        .HasColumnType("float")
-                        .HasColumnName("PrestadorCUIT");
-
-                    b.Property<double?>("SiniestroNro")
-                        .HasColumnType("float");
-
-                    b.Property<string>("SiniestroTipo")
-                        .HasMaxLength(30)
-                        .HasColumnType("nchar(30)")
-                        .IsFixedLength();
-
-                    b.Property<string>("TrasladoTipo")
-                        .HasMaxLength(30)
-                        .HasColumnType("nchar(30)")
-                        .IsFixedLength();
-
-                    b.HasKey("Interno")
-                        .HasName("PorInternoDenuncia");
-
-                    b.ToTable("Denuncia");
                 });
 
             modelBuilder.Entity("APIArt.core.Models.DinerariaCabecera", b =>
@@ -5713,7 +5763,186 @@ namespace APIArt.logic.Migrations
                     b.ToTable("ExamenesPeriodicosTrabajadoresExamenes");
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.Formulario", b =>
+            modelBuilder.Entity("APIArt.core.Models.Formularios2", b =>
+                {
+                    b.Property<int>("Interno")
+                        .HasColumnType("int");
+
+                    b.Property<byte?>("CantidadContratistas")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte?>("CantidadGremios")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte?>("CantidadResponsables")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte?>("Decreto")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("Descripcion")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("Interno");
+
+                    b.ToTable("Formularios2", (string)null);
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRAR.FormularioRAR", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<int>("CantTrabajadoresExpuestos")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CantTrabajadoresNoExpuestos")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime")
+                        .HasDefaultValueSql("(getdate())");
+
+                    b.Property<DateTime?>("FechaPresentacion")
+                        .HasColumnType("datetime");
+
+                    b.Property<int>("InternoEstablecimiento")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("InternoPresentacion")
+                        .HasColumnType("int");
+
+                    b.HasKey("Interno");
+
+                    b.HasIndex("InternoEstablecimiento");
+
+                    b.ToTable("FormulariosRAR", (string)null);
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRAR.FormularioRARDetalle", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<double>("CUIL")
+                        .HasColumnType("float")
+                        .HasColumnName("CUIL");
+
+                    b.Property<int>("CodigoAgente")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("FechaFinExposicion")
+                        .HasColumnType("datetime");
+
+                    b.Property<DateTime>("FechaIngreso")
+                        .HasColumnType("datetime");
+
+                    b.Property<DateTime?>("FechaInicioExposicion")
+                        .HasColumnType("datetime");
+
+                    b.Property<DateTime?>("FechaUltimoExamenMedico")
+                        .HasColumnType("datetime");
+
+                    b.Property<byte>("HorasExposicion")
+                        .HasColumnType("tinyint");
+
+                    b.Property<int>("InternoFormulariosRAR")
+                        .HasColumnType("int")
+                        .HasColumnName("InternoFormulariosRAR");
+
+                    b.Property<string>("Nombre")
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("SectorTarea")
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.HasKey("Interno");
+
+                    b.HasIndex("CodigoAgente");
+
+                    b.HasIndex("InternoFormulariosRAR");
+
+                    b.ToTable("FormulariosRARDetalle", (string)null);
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRAR.RefAgenteCausante", b =>
+                {
+                    b.Property<int>("Interno")
+                        .HasColumnType("int");
+
+                    b.Property<string>("AgenteCausante")
+                        .HasMaxLength(500)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("AgenteTipo")
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<int>("Codigo")
+                        .HasColumnType("int");
+
+                    b.HasKey("Interno");
+
+                    b.ToTable("RefAgenteCausante", (string)null);
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.Cuestionario", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<int?>("BajaFecha")
+                        .HasColumnType("int");
+
+                    b.Property<bool?>("BreakPdf")
+                        .HasColumnType("bit")
+                        .HasColumnName("BreakPDF");
+
+                    b.Property<int?>("Codigo")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Comentario")
+                        .HasMaxLength(500)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<int>("InternoSeccion")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Orden")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Pregunta")
+                        .HasMaxLength(400)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(400)");
+
+                    b.HasKey("Interno");
+
+                    b.HasIndex("InternoSeccion");
+
+                    b.ToTable("Cuestionarios");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.Formulario", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
@@ -5743,34 +5972,7 @@ namespace APIArt.logic.Migrations
                     b.ToTable("Formularios");
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.Formularios2", b =>
-                {
-                    b.Property<int>("Interno")
-                        .HasColumnType("int");
-
-                    b.Property<byte?>("CantidadContratistas")
-                        .HasColumnType("tinyint");
-
-                    b.Property<byte?>("CantidadGremios")
-                        .HasColumnType("tinyint");
-
-                    b.Property<byte?>("CantidadResponsables")
-                        .HasColumnType("tinyint");
-
-                    b.Property<byte?>("Decreto")
-                        .HasColumnType("tinyint");
-
-                    b.Property<string>("Descripcion")
-                        .HasMaxLength(100)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(100)");
-
-                    b.HasKey("Interno");
-
-                    b.ToTable("Formularios2", (string)null);
-                });
-
-            modelBuilder.Entity("APIArt.core.Models.FormulariosRar", b =>
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.RespuestaContratista", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
@@ -5778,32 +5980,140 @@ namespace APIArt.logic.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
 
-                    b.Property<int>("CantTrabajadoresExpuestos")
+                    b.Property<byte?>("BajaMotivo")
+                        .HasColumnType("tinyint");
+
+                    b.Property<double?>("CUIT")
+                        .HasColumnType("float")
+                        .HasColumnName("CUIT");
+
+                    b.Property<string>("Contratista")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("EstadoAccion")
+                        .HasMaxLength(1)
+                        .IsUnicode(false)
+                        .HasColumnType("char(1)")
+                        .IsFixedLength();
+
+                    b.Property<int?>("EstadoFecha")
                         .HasColumnType("int");
 
-                    b.Property<int>("CantTrabajadoresNoExpuestos")
+                    b.Property<string>("EstadoSituacion")
+                        .HasMaxLength(1)
+                        .IsUnicode(false)
+                        .HasColumnType("char(1)")
+                        .IsFixedLength();
+
+                    b.Property<int?>("InternoRespuestaFormulario")
                         .HasColumnType("int");
 
-                    b.Property<DateTime?>("FechaCreacion")
+                    b.Property<int?>("Renglon")
+                        .HasColumnType("int");
+
+                    b.HasKey("Interno");
+
+                    b.HasIndex("InternoRespuestaFormulario");
+
+                    b.ToTable("RespuestasContratista");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.RespuestaCuestionario", b =>
+                {
+                    b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime")
-                        .HasDefaultValueSql("(getdate())");
+                        .HasColumnType("int");
 
-                    b.Property<DateTime?>("FechaPresentacion")
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<byte?>("BajaMotivo")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("EstadoAccion")
+                        .HasMaxLength(1)
+                        .IsUnicode(false)
+                        .HasColumnType("char(1)")
+                        .IsFixedLength();
+
+                    b.Property<int?>("EstadoFecha")
+                        .HasColumnType("int");
+
+                    b.Property<string>("EstadoSituacion")
+                        .HasMaxLength(1)
+                        .IsUnicode(false)
+                        .HasColumnType("char(1)")
+                        .IsFixedLength();
+
+                    b.Property<int?>("FechaRegularizacion")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("InternoCuestionario")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("InternoRespuestaFormulario")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Observaciones")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Respuesta")
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.HasKey("Interno");
+
+                    b.HasIndex("InternoCuestionario");
+
+                    b.HasIndex("InternoRespuestaFormulario");
+
+                    b.ToTable("RespuestasCuestionario", (string)null);
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.RespuestaFormulario", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<DateTime?>("CompletadoFechaHora")
                         .HasColumnType("datetime");
 
+                    b.Property<DateTime?>("CreacionFechaHora")
+                        .HasColumnType("datetime");
+
+                    b.Property<DateTime?>("FechaSrt")
+                        .HasColumnType("datetime")
+                        .HasColumnName("FechaSRT");
+
                     b.Property<int>("InternoEstablecimiento")
+                        .HasColumnType("int");
+
+                    b.Property<int>("InternoFormulario")
                         .HasColumnType("int");
 
                     b.Property<int?>("InternoPresentacion")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("NotificacionFecha")
+                        .HasColumnType("datetime");
+
                     b.HasKey("Interno");
 
-                    b.ToTable("FormulariosRAR", (string)null);
+                    b.HasIndex("InternoEstablecimiento");
+
+                    b.HasIndex("InternoFormulario");
+
+                    b.ToTable("RespuestasFormulario", (string)null);
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.FormulariosRardetalle", b =>
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.RespuestaGremio", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
@@ -5811,64 +6121,166 @@ namespace APIArt.logic.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
 
-                    b.Property<int?>("CodigoAgente")
-                        .HasColumnType("int");
-
-                    b.Property<double>("Cuil")
-                        .HasColumnType("float")
-                        .HasColumnName("CUIL");
-
-                    b.Property<DateTime?>("FechaFinExposicion")
-                        .HasColumnType("datetime");
-
-                    b.Property<DateTime>("FechaIngreso")
-                        .HasColumnType("datetime");
-
-                    b.Property<DateTime?>("FechaInicioExposicion")
-                        .HasColumnType("datetime");
-
-                    b.Property<DateTime?>("FechaUltimoExamenMedico")
-                        .HasColumnType("datetime");
-
-                    b.Property<byte>("HorasExposicion")
+                    b.Property<byte?>("BajaMotivo")
                         .HasColumnType("tinyint");
 
-                    b.Property<int>("InternoFormulariosRar")
-                        .HasColumnType("int")
-                        .HasColumnName("InternoFormulariosRAR");
+                    b.Property<string>("EstadoAccion")
+                        .HasMaxLength(1)
+                        .IsUnicode(false)
+                        .HasColumnType("char(1)")
+                        .IsFixedLength();
+
+                    b.Property<int?>("EstadoFecha")
+                        .HasColumnType("int");
+
+                    b.Property<string>("EstadoSituacion")
+                        .HasMaxLength(1)
+                        .IsUnicode(false)
+                        .HasColumnType("char(1)")
+                        .IsFixedLength();
+
+                    b.Property<int?>("InternoRespuestaFormulario")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Legajo")
+                        .HasColumnType("int");
 
                     b.Property<string>("Nombre")
-                        .IsRequired()
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int?>("Renglon")
+                        .HasColumnType("int");
+
+                    b.HasKey("Interno");
+
+                    b.HasIndex("InternoRespuestaFormulario");
+
+                    b.ToTable("RespuestasGremio", (string)null);
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.RespuestaResponsable", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<byte?>("BajaMotivo")
+                        .HasColumnType("tinyint");
+
+                    b.Property<double?>("CUIT")
+                        .HasColumnType("float")
+                        .HasColumnName("CUIT");
+
+                    b.Property<string>("Cargo")
+                        .HasMaxLength(1)
+                        .IsUnicode(false)
+                        .HasColumnType("char(1)")
+                        .IsFixedLength();
+
+                    b.Property<string>("EntidadOtorganteTitulo")
                         .HasMaxLength(50)
                         .IsUnicode(false)
                         .HasColumnType("varchar(50)");
 
-                    b.Property<string>("SectorTarea")
-                        .IsRequired()
+                    b.Property<byte?>("EsContratado")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("EstadoAccion")
+                        .HasMaxLength(1)
+                        .IsUnicode(false)
+                        .HasColumnType("char(1)")
+                        .IsFixedLength();
+
+                    b.Property<int?>("EstadoFecha")
+                        .HasColumnType("int");
+
+                    b.Property<string>("EstadoSituacion")
+                        .HasMaxLength(1)
+                        .IsUnicode(false)
+                        .HasColumnType("char(1)")
+                        .IsFixedLength();
+
+                    b.Property<int?>("InternoRespuestaFormulario")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Matricula")
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<int?>("Renglon")
+                        .HasColumnType("int");
+
+                    b.Property<byte?>("Representacion")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("Responsable")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("TituloHabilitante")
                         .HasMaxLength(50)
                         .IsUnicode(false)
                         .HasColumnType("varchar(50)");
 
                     b.HasKey("Interno");
 
-                    b.ToTable("FormulariosRARDetalle", (string)null);
+                    b.HasIndex("InternoRespuestaFormulario");
+
+                    b.ToTable("RespuestasResponsable", (string)null);
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.FormulariosRardetalleAgente", b =>
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.Seccion", b =>
                 {
                     b.Property<int>("Interno")
                         .HasColumnType("int");
 
-                    b.Property<int>("CodigoAgente")
+                    b.Property<byte?>("Baja")
+                        .HasColumnType("tinyint");
+
+                    b.Property<bool?>("BreakPdf")
+                        .HasColumnType("bit")
+                        .HasColumnName("BreakPDF");
+
+                    b.Property<string>("Comentario")
+                        .HasMaxLength(500)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("Descripcion")
+                        .HasMaxLength(400)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(400)");
+
+                    b.Property<int?>("InternoFormulario")
+                        .HasColumnType("int")
+                        .HasColumnName("InternoFormulario");
+
+                    b.Property<int?>("Orden")
                         .HasColumnType("int");
 
-                    b.Property<int>("InternoFormulariosRardetalle")
-                        .HasColumnType("int")
-                        .HasColumnName("InternoFormulariosRARDetalle");
+                    b.Property<int?>("Pagina")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Planilla")
+                        .HasMaxLength(1)
+                        .IsUnicode(false)
+                        .HasColumnType("char(1)")
+                        .IsFixedLength();
+
+                    b.Property<byte?>("TieneNoAplica")
+                        .HasColumnType("tinyint");
 
                     b.HasKey("Interno");
 
-                    b.ToTable("FormulariosRARDetalleAgentes", (string)null);
+                    b.HasIndex("InternoFormulario");
+
+                    b.ToTable("Secciones");
                 });
 
             modelBuilder.Entity("APIArt.core.Models.GestionCabecera", b =>
@@ -7594,7 +8006,7 @@ namespace APIArt.logic.Migrations
                     b.ToTable("Preguntas");
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.Presentacione", b =>
+            modelBuilder.Entity("APIArt.core.Models.Presentacion", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
@@ -7602,12 +8014,12 @@ namespace APIArt.logic.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
 
-                    b.Property<int?>("CantidadEstablecimientos")
-                        .HasColumnType("int");
-
-                    b.Property<double?>("Cuit")
+                    b.Property<double?>("CUIT")
                         .HasColumnType("float")
                         .HasColumnName("CUIT");
+
+                    b.Property<int?>("CantidadEstablecimientos")
+                        .HasColumnType("int");
 
                     b.Property<string>("Estado")
                         .HasMaxLength(1)
@@ -8314,29 +8726,6 @@ namespace APIArt.logic.Migrations
                     b.ToTable("ReclamoConsulta");
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.RefAgenteCausante", b =>
-                {
-                    b.Property<int>("Interno")
-                        .HasColumnType("int");
-
-                    b.Property<string>("AgenteCausante")
-                        .HasMaxLength(500)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(500)");
-
-                    b.Property<string>("AgenteTipo")
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
-
-                    b.Property<int?>("Codigo")
-                        .HasColumnType("int");
-
-                    b.HasKey("Interno");
-
-                    b.ToTable("RefAgenteCausante", (string)null);
-                });
-
             modelBuilder.Entity("APIArt.core.Models.RefAgenteMaterialAsociado", b =>
                 {
                     b.Property<int>("Interno")
@@ -8731,6 +9120,10 @@ namespace APIArt.logic.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
 
+                    b.Property<double>("CUIT")
+                        .HasColumnType("float")
+                        .HasColumnName("CUIT");
+
                     b.Property<int?>("Ciiu")
                         .HasColumnType("int")
                         .HasColumnName("CIIU");
@@ -8756,10 +9149,6 @@ namespace APIArt.logic.Migrations
 
                     b.Property<double?>("CuilFirmante2")
                         .HasColumnType("float");
-
-                    b.Property<double?>("Cuit")
-                        .HasColumnType("float")
-                        .HasColumnName("CUIT");
 
                     b.Property<byte?>("GrupoCiiu")
                         .HasColumnType("tinyint")
@@ -8880,6 +9269,10 @@ namespace APIArt.logic.Migrations
                     b.Property<byte?>("BajaMotivo")
                         .HasColumnType("tinyint");
 
+                    b.Property<double>("CUIT")
+                        .HasColumnType("float")
+                        .HasColumnName("CUIT");
+
                     b.Property<int?>("CantTrabajadores")
                         .HasColumnType("int");
 
@@ -8915,10 +9308,6 @@ namespace APIArt.logic.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(8)")
                         .HasColumnName("CPA");
-
-                    b.Property<double?>("Cuit")
-                        .HasColumnType("float")
-                        .HasColumnName("CUIT");
 
                     b.Property<string>("Descripcion")
                         .HasMaxLength(127)
@@ -9004,7 +9393,7 @@ namespace APIArt.logic.Migrations
                     b.Property<int?>("Organismo")
                         .HasColumnType("int");
 
-                    b.Property<int?>("SrtlocalidadInterno")
+                    b.Property<int?>("SRTLocalidadInterno")
                         .HasColumnType("int")
                         .HasColumnName("SRTLocalidadInterno");
 
@@ -9030,16 +9419,11 @@ namespace APIArt.logic.Migrations
                     b.HasKey("Interno")
                         .HasName("PK_Establecimiento");
 
-                    b.HasIndex(new[] { "Cuit", "NroSucursal" }, "PorCUITEstablecimiento");
+                    b.HasIndex("SRTLocalidadInterno");
 
-                    b.ToTable("RefEstablecimiento", null, t =>
-                        {
-                            t.HasTrigger("RefEstablecimiento_Insert");
+                    b.HasIndex(new[] { "CUIT", "NroSucursal" }, "PorCUITEstablecimiento");
 
-                            t.HasTrigger("RefEstablecimiento_Update");
-                        });
-
-                    b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
+                    b.ToTable("RefEstablecimiento");
                 });
 
             modelBuilder.Entity("APIArt.core.Models.RefEstadoCivil", b =>
@@ -11292,6 +11676,10 @@ namespace APIArt.logic.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(200)");
 
+                    b.Property<double>("CUIT")
+                        .HasColumnType("float")
+                        .HasColumnName("CUIT");
+
                     b.Property<int?>("CodLocalidadPostal")
                         .HasColumnType("int");
 
@@ -11300,10 +11688,6 @@ namespace APIArt.logic.Migrations
                         .HasColumnType("nchar(10)")
                         .HasColumnName("CodLocalidadSRT")
                         .IsFixedLength();
-
-                    b.Property<double?>("Cuit")
-                        .HasColumnType("float")
-                        .HasColumnName("CUIT");
 
                     b.Property<string>("DomicilioCalle")
                         .HasMaxLength(50)
@@ -11392,9 +11776,8 @@ namespace APIArt.logic.Migrations
 
                     b.HasIndex(new[] { "RazonSocial" }, "PorRazonSocial");
 
-                    b.HasIndex(new[] { "Cuit" }, "RefDat_x_CUIT")
-                        .IsUnique()
-                        .HasFilter("[CUIT] IS NOT NULL");
+                    b.HasIndex(new[] { "CUIT" }, "RefDat_x_CUIT")
+                        .IsUnique();
 
                     b.ToTable("ReferenteDatos");
                 });
@@ -11604,137 +11987,6 @@ namespace APIArt.logic.Migrations
                     b.ToTable("RelacionesLaborales");
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.RespuestasContratistum", b =>
-                {
-                    b.Property<int>("Interno")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
-
-                    b.Property<byte?>("BajaMotivo")
-                        .HasColumnType("tinyint");
-
-                    b.Property<string>("Contratista")
-                        .HasMaxLength(100)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(100)");
-
-                    b.Property<double?>("Cuit")
-                        .HasColumnType("float")
-                        .HasColumnName("CUIT");
-
-                    b.Property<string>("EstadoAccion")
-                        .HasMaxLength(1)
-                        .IsUnicode(false)
-                        .HasColumnType("char(1)")
-                        .IsFixedLength();
-
-                    b.Property<int?>("EstadoFecha")
-                        .HasColumnType("int");
-
-                    b.Property<string>("EstadoSituacion")
-                        .HasMaxLength(1)
-                        .IsUnicode(false)
-                        .HasColumnType("char(1)")
-                        .IsFixedLength();
-
-                    b.Property<int?>("InternoRespuestaFormulario")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("Renglon")
-                        .HasColumnType("int");
-
-                    b.HasKey("Interno");
-
-                    b.ToTable("RespuestasContratista");
-                });
-
-            modelBuilder.Entity("APIArt.core.Models.RespuestasCuestionario", b =>
-                {
-                    b.Property<int>("Interno")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
-
-                    b.Property<byte?>("BajaMotivo")
-                        .HasColumnType("tinyint");
-
-                    b.Property<string>("EstadoAccion")
-                        .HasMaxLength(1)
-                        .IsUnicode(false)
-                        .HasColumnType("char(1)")
-                        .IsFixedLength();
-
-                    b.Property<int?>("EstadoFecha")
-                        .HasColumnType("int");
-
-                    b.Property<string>("EstadoSituacion")
-                        .HasMaxLength(1)
-                        .IsUnicode(false)
-                        .HasColumnType("char(1)")
-                        .IsFixedLength();
-
-                    b.Property<int?>("FechaRegularizacion")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("InternoCuestionario")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("InternoRespuestaFormulario")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Observaciones")
-                        .HasMaxLength(100)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(100)");
-
-                    b.Property<string>("Respuesta")
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
-
-                    b.HasKey("Interno");
-
-                    b.ToTable("RespuestasCuestionario", (string)null);
-                });
-
-            modelBuilder.Entity("APIArt.core.Models.RespuestasFormulario", b =>
-                {
-                    b.Property<int>("Interno")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
-
-                    b.Property<DateTime?>("CompletadoFechaHora")
-                        .HasColumnType("datetime");
-
-                    b.Property<DateTime?>("CreacionFechaHora")
-                        .HasColumnType("datetime");
-
-                    b.Property<DateTime?>("FechaSrt")
-                        .HasColumnType("datetime")
-                        .HasColumnName("FechaSRT");
-
-                    b.Property<int?>("InternoEstablecimiento")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("InternoFormulario")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("InternoPresentacion")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime?>("NotificacionFecha")
-                        .HasColumnType("datetime");
-
-                    b.HasKey("Interno");
-
-                    b.ToTable("RespuestasFormulario", (string)null);
-                });
-
             modelBuilder.Entity("APIArt.core.Models.RespuestasFormularioRel", b =>
                 {
                     b.Property<int>("Interno")
@@ -11755,7 +12007,7 @@ namespace APIArt.logic.Migrations
                     b.ToTable("RespuestasFormularioRel", (string)null);
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.RespuestasGremio", b =>
+            modelBuilder.Entity("APIArt.core.Models.SRTLocalidad", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
@@ -11763,159 +12015,40 @@ namespace APIArt.logic.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
 
-                    b.Property<byte?>("BajaMotivo")
-                        .HasColumnType("tinyint");
+                    b.Property<int?>("CodPostal")
+                        .HasColumnType("int");
 
-                    b.Property<string>("EstadoAccion")
-                        .HasMaxLength(1)
+                    b.Property<string>("Codigo")
+                        .HasMaxLength(4)
                         .IsUnicode(false)
-                        .HasColumnType("char(1)")
-                        .IsFixedLength();
-
-                    b.Property<int?>("EstadoFecha")
-                        .HasColumnType("int");
-
-                    b.Property<string>("EstadoSituacion")
-                        .HasMaxLength(1)
-                        .IsUnicode(false)
-                        .HasColumnType("char(1)")
-                        .IsFixedLength();
-
-                    b.Property<int?>("InternoRespuestaFormulario")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("Legajo")
-                        .HasColumnType("int");
+                        .HasColumnType("varchar(4)");
 
                     b.Property<string>("Nombre")
-                        .HasMaxLength(100)
+                        .IsRequired()
+                        .HasMaxLength(47)
                         .IsUnicode(false)
-                        .HasColumnType("varchar(100)");
+                        .HasColumnType("varchar(47)");
 
-                    b.Property<int?>("Renglon")
+                    b.Property<string>("NombreCompleto")
+                        .HasMaxLength(59)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(59)");
+
+                    b.Property<string>("NombreProvincia")
+                        .HasMaxLength(9)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(9)");
+
+                    b.Property<int>("ProvinciaDgi")
+                        .HasColumnType("int")
+                        .HasColumnName("ProvinciaDGI");
+
+                    b.Property<int>("ProvinciaId")
                         .HasColumnType("int");
 
                     b.HasKey("Interno");
 
-                    b.ToTable("RespuestasGremio", (string)null);
-                });
-
-            modelBuilder.Entity("APIArt.core.Models.RespuestasResponsable", b =>
-                {
-                    b.Property<int>("Interno")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
-
-                    b.Property<byte?>("BajaMotivo")
-                        .HasColumnType("tinyint");
-
-                    b.Property<string>("Cargo")
-                        .HasMaxLength(1)
-                        .IsUnicode(false)
-                        .HasColumnType("char(1)")
-                        .IsFixedLength();
-
-                    b.Property<double?>("Cuit")
-                        .HasColumnType("float")
-                        .HasColumnName("CUIT");
-
-                    b.Property<string>("EntidadOtorganteTitulo")
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
-
-                    b.Property<byte?>("EsContratado")
-                        .HasColumnType("tinyint");
-
-                    b.Property<string>("EstadoAccion")
-                        .HasMaxLength(1)
-                        .IsUnicode(false)
-                        .HasColumnType("char(1)")
-                        .IsFixedLength();
-
-                    b.Property<int?>("EstadoFecha")
-                        .HasColumnType("int");
-
-                    b.Property<string>("EstadoSituacion")
-                        .HasMaxLength(1)
-                        .IsUnicode(false)
-                        .HasColumnType("char(1)")
-                        .IsFixedLength();
-
-                    b.Property<int?>("InternoRespuestaFormulario")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Matricula")
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
-
-                    b.Property<int?>("Renglon")
-                        .HasColumnType("int");
-
-                    b.Property<byte?>("Representacion")
-                        .HasColumnType("tinyint");
-
-                    b.Property<string>("Responsable")
-                        .HasMaxLength(100)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(100)");
-
-                    b.Property<string>("TituloHabilitante")
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
-
-                    b.HasKey("Interno");
-
-                    b.ToTable("RespuestasResponsable", (string)null);
-                });
-
-            modelBuilder.Entity("APIArt.core.Models.Seccione", b =>
-                {
-                    b.Property<int>("Interno")
-                        .HasColumnType("int");
-
-                    b.Property<byte?>("Baja")
-                        .HasColumnType("tinyint");
-
-                    b.Property<bool?>("BreakPdf")
-                        .HasColumnType("bit")
-                        .HasColumnName("BreakPDF");
-
-                    b.Property<string>("Comentario")
-                        .HasMaxLength(500)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(500)");
-
-                    b.Property<string>("Descripcion")
-                        .HasMaxLength(400)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(400)");
-
-                    b.Property<int?>("InternoFormulario")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("Orden")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("Pagina")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Planilla")
-                        .HasMaxLength(1)
-                        .IsUnicode(false)
-                        .HasColumnType("char(1)")
-                        .IsFixedLength();
-
-                    b.Property<byte?>("TieneNoAplica")
-                        .HasColumnType("tinyint");
-
-                    b.HasKey("Interno");
-
-                    b.ToTable("Secciones");
+                    b.ToTable("SRTLocalidad", (string)null);
                 });
 
             modelBuilder.Entity("APIArt.core.Models.Sistema", b =>
@@ -12953,51 +13086,6 @@ namespace APIArt.logic.Migrations
                     b.HasIndex(new[] { "Codigo" }, "PorCodigoIndicesRIPTE");
 
                     b.ToTable("SRTIndicesRIPTE", (string)null);
-                });
-
-            modelBuilder.Entity("APIArt.core.Models.Srtlocalidad", b =>
-                {
-                    b.Property<int>("Interno")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
-
-                    b.Property<int?>("CodPostal")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Codigo")
-                        .IsRequired()
-                        .HasMaxLength(4)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(4)");
-
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasMaxLength(47)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(47)");
-
-                    b.Property<string>("NombreCompleto")
-                        .HasMaxLength(59)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(59)");
-
-                    b.Property<string>("NombreProvincia")
-                        .HasMaxLength(9)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(9)");
-
-                    b.Property<int>("ProvinciaDgi")
-                        .HasColumnType("int")
-                        .HasColumnName("ProvinciaDGI");
-
-                    b.Property<int>("ProvinciaId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Interno");
-
-                    b.ToTable("SRTLocalidad", (string)null);
                 });
 
             modelBuilder.Entity("APIArt.core.Models.SrtlocalidadCodPostal", b =>
@@ -31055,6 +31143,155 @@ namespace APIArt.logic.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.Denuncia", b =>
+                {
+                    b.HasOne("APIArt.core.Models.Denuncias.DenunciaCanalIngreso", "DenunciaCanalIngreso")
+                        .WithMany()
+                        .HasForeignKey("DenunciaCanalIngresoInterno")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DenunciaCanalIngreso");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaSiniestro", b =>
+                {
+                    b.HasOne("APIArt.core.Models.Denuncias.Denuncia", null)
+                        .WithMany("DenunciaSiniestros")
+                        .HasForeignKey("Denuncia")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRAR.FormularioRAR", b =>
+                {
+                    b.HasOne("APIArt.core.Models.RefEstablecimiento", "RefEstablecimiento")
+                        .WithMany()
+                        .HasForeignKey("InternoEstablecimiento")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("RefEstablecimiento");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRAR.FormularioRARDetalle", b =>
+                {
+                    b.HasOne("APIArt.core.Models.FormulariosRAR.RefAgenteCausante", "RefAgenteCausante")
+                        .WithMany()
+                        .HasForeignKey("CodigoAgente")
+                        .HasPrincipalKey("Codigo")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("APIArt.core.Models.FormulariosRAR.FormularioRAR", null)
+                        .WithMany("FormularioRARDetalle")
+                        .HasForeignKey("InternoFormulariosRAR")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("RefAgenteCausante");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.Cuestionario", b =>
+                {
+                    b.HasOne("APIArt.core.Models.FormulariosRGRL.Seccion", null)
+                        .WithMany("Cuestionarios")
+                        .HasForeignKey("InternoSeccion")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.RespuestaContratista", b =>
+                {
+                    b.HasOne("APIArt.core.Models.FormulariosRGRL.RespuestaFormulario", null)
+                        .WithMany("RespuestasContratista")
+                        .HasForeignKey("InternoRespuestaFormulario");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.RespuestaCuestionario", b =>
+                {
+                    b.HasOne("APIArt.core.Models.FormulariosRGRL.Cuestionario", "Cuestionario")
+                        .WithMany()
+                        .HasForeignKey("InternoCuestionario");
+
+                    b.HasOne("APIArt.core.Models.FormulariosRGRL.RespuestaFormulario", null)
+                        .WithMany("RespuestasCuestionario")
+                        .HasForeignKey("InternoRespuestaFormulario");
+
+                    b.Navigation("Cuestionario");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.RespuestaFormulario", b =>
+                {
+                    b.HasOne("APIArt.core.Models.RefEstablecimiento", "RefEstablecimiento")
+                        .WithMany()
+                        .HasForeignKey("InternoEstablecimiento")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("APIArt.core.Models.FormulariosRGRL.Formulario", "Formulario")
+                        .WithMany()
+                        .HasForeignKey("InternoFormulario")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Formulario");
+
+                    b.Navigation("RefEstablecimiento");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.RespuestaGremio", b =>
+                {
+                    b.HasOne("APIArt.core.Models.FormulariosRGRL.RespuestaFormulario", null)
+                        .WithMany("RespuestasGremio")
+                        .HasForeignKey("InternoRespuestaFormulario");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.RespuestaResponsable", b =>
+                {
+                    b.HasOne("APIArt.core.Models.FormulariosRGRL.RespuestaFormulario", null)
+                        .WithMany("RespuestasResponsable")
+                        .HasForeignKey("InternoRespuestaFormulario");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.Seccion", b =>
+                {
+                    b.HasOne("APIArt.core.Models.FormulariosRGRL.Formulario", "Formulario")
+                        .WithMany("Secciones")
+                        .HasForeignKey("InternoFormulario");
+
+                    b.Navigation("Formulario");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.RefEstablecimiento", b =>
+                {
+                    b.HasOne("APIArt.core.Models.ReferenteDato", "ReferenteDatos")
+                        .WithMany()
+                        .HasForeignKey("CUIT")
+                        .HasPrincipalKey("CUIT")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("APIArt.core.Models.SRTLocalidad", "SRTocalidad")
+                        .WithMany()
+                        .HasForeignKey("SRTLocalidadInterno");
+
+                    b.Navigation("ReferenteDatos");
+
+                    b.Navigation("SRTocalidad");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.ReferenteDato", b =>
+                {
+                    b.HasOne("APIArt.core.Models.RefEmpleador", "RefEmpleador")
+                        .WithMany()
+                        .HasForeignKey("CUIT")
+                        .HasPrincipalKey("CUIT")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("RefEmpleador");
+                });
+
             modelBuilder.Entity("AspNetUserRole", b =>
                 {
                     b.HasOne("APIArt.core.Models.AspNetRole", null)
@@ -31082,6 +31319,37 @@ namespace APIArt.logic.Migrations
                     b.Navigation("AspNetUserLogins");
 
                     b.Navigation("AspNetUserTokens");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.Denuncia", b =>
+                {
+                    b.Navigation("DenunciaSiniestros");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRAR.FormularioRAR", b =>
+                {
+                    b.Navigation("FormularioRARDetalle");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.Formulario", b =>
+                {
+                    b.Navigation("Secciones");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.RespuestaFormulario", b =>
+                {
+                    b.Navigation("RespuestasContratista");
+
+                    b.Navigation("RespuestasCuestionario");
+
+                    b.Navigation("RespuestasGremio");
+
+                    b.Navigation("RespuestasResponsable");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.FormulariosRGRL.Seccion", b =>
+                {
+                    b.Navigation("Cuestionarios");
                 });
 #pragma warning restore 612, 618
         }

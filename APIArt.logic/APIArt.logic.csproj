@@ -23,6 +23,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Features\Denuncias\Commands\Patch\" />
+    <Folder Include="Features\Denuncias\Commands\Update\" />
     <Folder Include="Features\TiposFormulariosRGRL\Commands\" />
     <Folder Include="Features\TiposFormulariosRGRL\Queries\GetById\" />
     <Folder Include="Features\Secciones\" />

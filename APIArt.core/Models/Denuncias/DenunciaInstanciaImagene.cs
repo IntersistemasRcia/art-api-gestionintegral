@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace APIArt.core.Models;
+namespace APIArt.core.Models.Denuncias;
 
 public partial class DenunciaInstanciaImagene
 {

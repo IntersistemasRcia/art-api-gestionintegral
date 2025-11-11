@@ -1,13 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
-namespace APIArt.core.Models;
+namespace APIArt.core.Models.Denuncias;
 
-public partial class DenunciaSiniestro
+public partial class DenunciaSiniestro : AuditableModel
 {
-    public int Interno { get; set; }
-
-    public double Denuncia { get; set; }
+    public int Denuncia { get; set; }
 
     public string? Roam { get; set; }
 

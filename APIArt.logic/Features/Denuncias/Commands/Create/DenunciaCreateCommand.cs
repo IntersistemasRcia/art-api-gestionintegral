@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Denuncias;
+using APIArt.core.Vms;
+using MediatR;
 
-namespace APIArt.core.Models;
+namespace APIArt.logic.Features.Denuncias.Commands.Create;
 
-public partial class Denuncium
+public class DenunciaCreateCommand : IRequest<DenunciaVm>
 {
-    public int Interno { get; set; }
-
     public int? DenunciaNro { get; set; }
 
     public double? SiniestroNro { get; set; }
@@ -148,4 +147,8 @@ public partial class Denuncium
     public byte? AvisoTrabajadorFueraNomina { get; set; }
 
     public bool? AvisoEmpleadorSinContratoVigente { get; set; }
+
+    public int Estado { get; set; }
+
+    public int DenunciaCanalIngresoInterno { get; set; }
 }

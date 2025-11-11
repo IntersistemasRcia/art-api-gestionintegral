@@ -1,0 +1,34 @@
+﻿using APIArt.core.Contracts;
+using APIArt.core.Exceptions;
+using APIArt.core.Helpers;
+using APIArt.core.Models.Denuncias;
+using APIArt.core.Vms;
+using AutoMapper;
+using MediatR;
+
+namespace APIArt.logic.Features.Denuncias.Queries.GetById;
+
+public class DenunciasGetByIdHandler : IRequestHandler<DenunciasGetByIdQuery, DenunciaVm>
+{
+    private readonly IUnitOfWork unitOfWork;
+    private readonly IMapper mapper;
+
+    public DenunciasGetByIdHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    {
+        this.unitOfWork = unitOfWork;
+        this.mapper = mapper;
+    }
+
+    public async Task<DenunciaVm> Handle(DenunciasGetByIdQuery request, CancellationToken cancellationToken)
+    {
+        var record = await unitOfWork.Repository<Denuncia>().GetFirstOrDefaultAsync(request.Interno);
+        if (record == null)
+        {
+            throw new NotFoundException("No se encontraro Denuncia");
+        }
+
+        record.TrimAllStrings();
+
+        return mapper.Map<DenunciaVm>(record);
+    }
+}
