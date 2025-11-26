@@ -1,13 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
 namespace APIArt.core.Models;
 
-public partial class RefPrestador
+public partial class RefPrestador : BaseModel
 {
-    public int Interno { get; set; }
-
-    public double? Cuit { get; set; }
+    public double? CUIT { get; set; }
 
     public double? Codigo { get; set; }
 

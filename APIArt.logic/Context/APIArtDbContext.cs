@@ -168,7 +168,7 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<EmpleadorCuentaCorrientePresuntum> EmpleadorCuentaCorrientePresunta { get; set; }
 
-    public virtual DbSet<EmpleadorTrabajadore> EmpleadorTrabajadores { get; set; }
+    public virtual DbSet<EmpleadorTrabajador> EmpleadorTrabajadores { get; set; }
 
     public virtual DbSet<EnfermedadReclamadum> EnfermedadReclamada { get; set; }
 
@@ -334,9 +334,9 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<RefInvAtzonaCuerpoAfectadum> RefInvAtzonaCuerpoAfectada { get; set; }
 
-    public virtual DbSet<RefLocalidad> RefLocalidads { get; set; }
+    public virtual DbSet<RefLocalidad> RefLocalidad { get; set; }
 
-    public virtual DbSet<RefLocalidad2> RefLocalidad2s { get; set; }
+    public virtual DbSet<RefLocalidad2> RefLocalidad2 { get; set; }
 
     public virtual DbSet<RefNaturalezaLesion> RefNaturalezaLesions { get; set; }
 
@@ -346,13 +346,13 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<RefNominaTrabajadore> RefNominaTrabajadores { get; set; }
 
-    public virtual DbSet<RefObraSocial> RefObraSocials { get; set; }
+    public virtual DbSet<RefObraSocial> RefObraSocial { get; set; }
 
     public virtual DbSet<RefObrasTipo> RefObrasTipos { get; set; }
 
     public virtual DbSet<RefPai> RefPais { get; set; }
 
-    public virtual DbSet<RefPrestador> RefPrestadors { get; set; }
+    public virtual DbSet<RefPrestador> RefPrestador { get; set; }
 
     public virtual DbSet<RefPrestador202203171719> RefPrestador202203171719s { get; set; }
 
@@ -420,7 +420,7 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<RefRelacionesLaboralesSituacionesBaja> RefRelacionesLaboralesSituacionesBajas { get; set; }
 
-    public virtual DbSet<RefRoam> RefRoams { get; set; }
+    public virtual DbSet<RefRoam> RefRoam { get; set; }
 
     public virtual DbSet<RefSector> RefSectors { get; set; }
 
@@ -584,7 +584,7 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<SrtprestacionesDinerariasTiposPrestacione> SrtprestacionesDinerariasTiposPrestaciones { get; set; }
 
-    public virtual DbSet<Srtprovincia> Srtprovincias { get; set; }
+    public virtual DbSet<SRTProvincia> Srtprovincias { get; set; }
 
     public virtual DbSet<SrtpublicacionesCiiu> SrtpublicacionesCiius { get; set; }
 
@@ -1174,59 +1174,7 @@ public partial class APIArtDbContext : DbContext
             entity.Property(e => e.Cuilsituacion).HasColumnName("CUILSituacion");
             entity.Property(e => e.Interno).ValueGeneratedOnAdd();
             entity.Property(e => e.Sac).HasColumnName("SAC");
-        });
-
-        modelBuilder.Entity<AfiliadoDato>(entity =>
-        {
-            entity.HasKey(e => e.Interno).HasName("PorInternoAfiliadoDatos");
-
-            entity.ToTable(tb => tb.HasTrigger("T_UsuariosWeb_AfiDat"));
-
-            entity.HasIndex(e => e.Cuil, "Afi_PorCUIL").IsUnique();
-
-            entity.Property(e => e.CodLocalidadSrt)
-                .HasMaxLength(10)
-                .IsFixedLength()
-                .HasColumnName("CodLocalidadSRT");
-            entity.Property(e => e.Comentario)
-                .HasMaxLength(500)
-                .IsFixedLength();
-            entity.Property(e => e.DocTipo)
-                .HasMaxLength(5)
-                .IsFixedLength();
-            entity.Property(e => e.DomicilioCalle).HasMaxLength(50);
-            entity.Property(e => e.DomicilioDpto)
-                .HasMaxLength(10)
-                .IsFixedLength();
-            entity.Property(e => e.DomicilioEntreCalle1)
-                .HasMaxLength(10)
-                .IsFixedLength();
-            entity.Property(e => e.DomicilioEntreCalle2)
-                .HasMaxLength(10)
-                .IsFixedLength();
-            entity.Property(e => e.DomicilioNro)
-                .HasMaxLength(10)
-                .IsFixedLength();
-            entity.Property(e => e.DomicilioPiso)
-                .HasMaxLength(10)
-                .IsFixedLength();
-            entity.Property(e => e.EMail)
-                .HasMaxLength(50)
-                .IsFixedLength()
-                .HasColumnName("eMail");
-            entity.Property(e => e.EstadoCivil)
-                .HasMaxLength(1)
-                .IsUnicode(false)
-                .IsFixedLength();
-            entity.Property(e => e.Nombre)
-                .HasMaxLength(100)
-                .IsFixedLength();
-            entity.Property(e => e.Sexo)
-                .HasMaxLength(1)
-                .IsUnicode(false)
-                .IsFixedLength();
-            entity.Property(e => e.Telefono).HasMaxLength(50);
-        });
+        });        
 
         modelBuilder.Entity<AfipArchivo>(entity =>
         {
@@ -2887,29 +2835,6 @@ public partial class APIArtDbContext : DbContext
             entity.Property(e => e.Sac).HasColumnName("SAC");
         });
 
-        modelBuilder.Entity<EmpleadorTrabajadore>(entity =>
-        {
-            entity.HasKey(e => e.Interno).HasName("EmpTra_x_Interno");
-
-            entity.HasIndex(e => e.Cuil, "EmpTra_x_CUIL");
-
-            entity.HasIndex(e => e.Cuit, "EmpTra_x_CUIT");
-
-            entity.HasIndex(e => new { e.Cuit, e.Cuil, e.Periodo, e.OrigenTipo }, "EmpTra_x_CUIT_CUIL_Periodo_Origen").IsUnique();
-
-            entity.HasIndex(e => new { e.OrigenTipo, e.OrigenInterno }, "EmpTra_x_Origen").IsUnique();
-
-            entity.HasIndex(e => e.Periodo, "EmpTra_x_Periodo");
-
-            entity.Property(e => e.AltaFechaHora).HasColumnType("datetime");
-            entity.Property(e => e.Cuil).HasColumnName("CUIL");
-            entity.Property(e => e.Cuit).HasColumnName("CUIT");
-            entity.Property(e => e.OrigenTipo)
-                .HasMaxLength(1)
-                .IsUnicode(false)
-                .IsFixedLength();
-        });
-
         modelBuilder.Entity<EnfermedadReclamadum>(entity =>
         {
             entity.HasKey(e => e.Interno).HasName("EnfRec_PorInterno");
@@ -4337,27 +4262,6 @@ public partial class APIArtDbContext : DbContext
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<RefLocalidad>(entity =>
-        {
-            entity.HasKey(e => e.Interno);
-
-            entity.ToTable("RefLocalidad");
-
-            entity.Property(e => e.LitProvincia)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.Nombre)
-                .HasMaxLength(200)
-                .IsUnicode(false);
-            entity.Property(e => e.NombreCompleto)
-                .HasMaxLength(200)
-                .IsUnicode(false);
-            entity.Property(e => e.Tipo)
-                .HasMaxLength(1)
-                .IsUnicode(false)
-                .IsFixedLength();
-        });
-
         modelBuilder.Entity<RefLocalidad2>(entity =>
         {
             entity.HasKey(e => e.Interno);
@@ -4456,62 +4360,6 @@ public partial class APIArtDbContext : DbContext
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<RefObraSocial>(entity =>
-        {
-            entity.HasKey(e => e.Interno).HasName("PorInternoRefObraSocial");
-
-            entity.ToTable("RefObraSocial");
-
-            entity.HasIndex(e => e.Rnos, "PorCodigoObraSocial");
-
-            entity.Property(e => e.Cp)
-                .HasMaxLength(50)
-                .IsUnicode(false)
-                .HasColumnName("cp");
-            entity.Property(e => e.Denominacion)
-                .HasMaxLength(50)
-                .IsUnicode(false)
-                .HasColumnName("denominacion");
-            entity.Property(e => e.Domicilio)
-                .HasMaxLength(50)
-                .IsUnicode(false)
-                .HasColumnName("domicilio");
-            entity.Property(e => e.EMail)
-                .HasMaxLength(50)
-                .IsUnicode(false)
-                .HasColumnName("e_mail");
-            entity.Property(e => e.Localidad)
-                .HasMaxLength(50)
-                .IsUnicode(false)
-                .HasColumnName("localidad");
-            entity.Property(e => e.Organismo)
-                .HasMaxLength(6)
-                .IsUnicode(false)
-                .IsFixedLength()
-                .HasColumnName("organismo");
-            entity.Property(e => e.OtrosTelefonos)
-                .HasMaxLength(50)
-                .IsUnicode(false)
-                .HasColumnName("otros_telefonos");
-            entity.Property(e => e.Provincia)
-                .HasMaxLength(50)
-                .IsUnicode(false)
-                .HasColumnName("provincia");
-            entity.Property(e => e.Rnos).HasColumnName("rnos");
-            entity.Property(e => e.Sigla)
-                .HasMaxLength(50)
-                .IsUnicode(false)
-                .HasColumnName("sigla");
-            entity.Property(e => e.Telefono)
-                .HasMaxLength(50)
-                .IsUnicode(false)
-                .HasColumnName("telefono");
-            entity.Property(e => e.Web)
-                .HasMaxLength(50)
-                .IsUnicode(false)
-                .HasColumnName("web");
-        });
-
         modelBuilder.Entity<RefObrasTipo>(entity =>
         {
             entity.HasKey(e => e.Interno).HasName("RefObrTip_PorInterno");
@@ -4534,27 +4382,6 @@ public partial class APIArtDbContext : DbContext
             entity.Property(e => e.Pais)
                 .HasMaxLength(500)
                 .IsUnicode(false);
-        });
-
-        modelBuilder.Entity<RefPrestador>(entity =>
-        {
-            entity.HasKey(e => e.Interno).HasName("PorInternoPrestador");
-
-            entity.ToTable("RefPrestador");
-
-            entity.HasIndex(e => e.Cuit, "PorCUITPrestador");
-
-            entity.Property(e => e.CertificadoSss).HasColumnName("CertificadoSSS");
-            entity.Property(e => e.Cuit).HasColumnName("CUIT");
-            entity.Property(e => e.NombreFantasia)
-                .HasMaxLength(127)
-                .IsUnicode(false);
-            entity.Property(e => e.Observaciones)
-                .HasMaxLength(127)
-                .IsUnicode(false);
-            entity.Property(e => e.Referente)
-                .HasMaxLength(100)
-                .IsFixedLength();
         });
 
         modelBuilder.Entity<RefPrestador202203171719>(entity =>
@@ -5276,18 +5103,6 @@ public partial class APIArtDbContext : DbContext
             entity.Property(e => e.Descripcion)
                 .HasMaxLength(100)
                 .IsUnicode(false);
-        });
-
-        modelBuilder.Entity<RefRoam>(entity =>
-        {
-            entity.HasKey(e => e.Interno);
-
-            entity.ToTable("RefROAM");
-
-            entity.Property(e => e.Roamdetalle)
-                .HasMaxLength(500)
-                .IsFixedLength()
-                .HasColumnName("ROAMDetalle");
         });
 
         modelBuilder.Entity<RefSector>(entity =>
@@ -6708,19 +6523,6 @@ public partial class APIArtDbContext : DbContext
                 .HasMaxLength(14)
                 .IsUnicode(false)
                 .HasColumnName("DESCRIPCION");
-        });
-
-        modelBuilder.Entity<Srtprovincia>(entity =>
-        {
-            entity.HasKey(e => e.Interno).HasName("PK__SRTProvi__0A430DE8B22B81B4");
-
-            entity.ToTable("SRTProvincias");
-
-            entity.Property(e => e.Nombre)
-                .HasMaxLength(9)
-                .IsUnicode(false)
-                .HasColumnName("NOMBRE");
-            entity.Property(e => e.Provinciadgi).HasColumnName("PROVINCIADGI");
         });
 
         modelBuilder.Entity<SrtpublicacionesCiiu>(entity =>

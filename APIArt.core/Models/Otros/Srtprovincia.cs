@@ -1,13 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
 namespace APIArt.core.Models;
 
-public partial class Srtprovincia
+public class SRTProvincia : BaseModel
 {
-    public int Interno { get; set; }
-
-    public int Provinciadgi { get; set; }
+    public int ProvinciaDGI { get; set; }
 
     public string Nombre { get; set; } = null!;
 }

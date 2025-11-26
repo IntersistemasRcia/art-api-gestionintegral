@@ -1,8 +1,6 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Exceptions;
-using APIArt.core.Features.Empresas.Queries.GetAll;
 using APIArt.core.Models;
-using APIArt.core.Specification;
 using APIArt.core.Vms;
 using APIArt.logic.Features.Empresas.Specs;
 using AutoMapper;

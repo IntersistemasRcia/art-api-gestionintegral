@@ -1,13 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
 namespace APIArt.core.Models;
 
-public partial class AfiliadoDato
+public partial class AfiliadoDato : BaseModel
 {
-    public int Interno { get; set; }
-
-    public double? Cuil { get; set; }
+    public double? CUIL { get; set; }
 
     public string? DocTipo { get; set; }
 
@@ -18,6 +15,8 @@ public partial class AfiliadoDato
     public DateOnly? FechaNacimiento { get; set; }
 
     public int? Nacionalidad { get; set; }
+
+    public RefPai? Pais { get; set; }
 
     public string? Sexo { get; set; }
 

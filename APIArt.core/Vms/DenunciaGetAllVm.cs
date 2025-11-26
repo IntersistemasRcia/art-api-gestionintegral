@@ -10,9 +10,9 @@ public class DenunciaGetAllVm
 
     public string? SiniestroTipo { get; set; }
 
-    public double? EmpCuit { get; set; }
+    public double? EmpleadoCuil { get; set; }    
 
-    public double? EmpPoliza { get; set; }
+    public string? EmpleadoNombre { get; set; }
 
-    public string? EmpRazonSocial { get; set; }
+    public string? Estado { get; set; }
 }

@@ -16,6 +16,8 @@ public interface IAsyncRepository<T> where T : BaseModel
 
     Task<T> GetFirstOrDefaultAsync(int id);
 
+    Task<T?> GetFirstOrDefaultAsync(Expression<Func<T, bool>> expression);
+
     Task<T> AddAsync(T Entity);
 
     T UpdateAsync(T Entity);

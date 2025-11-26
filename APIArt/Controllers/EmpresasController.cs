@@ -1,5 +1,6 @@
 ﻿using APIArt.core.Features.Empresas.Queries.GetAll;
 using APIArt.core.Vms;
+using APIArt.logic.Features.Empresas.Queries.GetByCUIT;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -20,6 +21,16 @@ public class EmpresasController : BaseApiController
     public async Task<IActionResult> GetAllAsync()
     {
         var result = await _mediator.Send(new EmpresasGetAllQuery());
+
+        return Ok(result);
+    }
+
+    [HttpGet("CUIT")]
+    [ProducesResponseType(typeof(EmpresaVm), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetByCUITAsync([FromQuery] EmpresasGetByCUITQuery query)
+    {
+        var result = await _mediator.Send(query);
 
         return Ok(result);
     }

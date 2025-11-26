@@ -1,0 +1,26 @@
+﻿using APIArt.core.Vms;
+using APIArt.logic.Features.Localidades.Queries.GetByCodPostal;
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+
+namespace APIArt.Controllers;
+
+public class LocalidadesController : BaseApiController
+{
+    private readonly IMediator _mediator;
+
+    public LocalidadesController(IMediator mediator)
+    {
+        _mediator = mediator;
+    }
+
+    [HttpGet("CodPostal")]
+    [ProducesResponseType(typeof(IReadOnlyList<LocalidadVm>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetByCodPostalAsync([FromQuery] LocalidadesGetByCodPostalQuery query)
+    {
+        var result = await _mediator.Send(query);
+
+        return Ok(result);
+    }
+}

@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
 namespace APIArt.core.Models;
 
-public partial class RefObraSocial
+public partial class RefObraSocial : BaseModel
 {
-    public int Interno { get; set; }
-
     public double? Rnos { get; set; }
 
     public string? Denominacion { get; set; }
@@ -17,7 +14,7 @@ public partial class RefObraSocial
 
     public string? Localidad { get; set; }
 
-    public string? Cp { get; set; }
+    public string? CP { get; set; }
 
     public string? Provincia { get; set; }
 

@@ -68,7 +68,24 @@ public class MappingProfile : Profile
 
         CreateMap<Denuncia, DenunciaVm>();
 
-        CreateMap<Denuncia, DenunciaGetAllVm>();
+        CreateMap<Denuncia, DenunciaGetAllVm>()
+            .ForMember(s => s.EmpleadoNombre, d => d.MapFrom(x => x.AfiNombre != null ? x.AfiNombre.Trim() : string.Empty))
+            .ForMember(s => s.EmpleadoCuil, d => d.MapFrom(x => x.AfiCuil));
+
+        CreateMap<RefPai, PaisVm>();
+
+        CreateMap<AfiliadoDato, AfiliadoVm>();
+
+        CreateMap<RefLocalidad, LocalidadVm>()
+            .ForMember(s => s.ProvinciaDescripcion, d => d.MapFrom(x => x.SRTProvincia != null ? x.SRTProvincia.Nombre.Trim() : string.Empty));
+
+        CreateMap<RefObraSocial, ObraSocialVm>();
+
+        CreateMap<RefPrestador, PrestadorVm>();
+
+        CreateMap<RefRoam, RoamVm>();
+
+        CreateMap<EmpleadorTrabajador, EmpleadorTrabajadorVm>();
 
         #endregion
 

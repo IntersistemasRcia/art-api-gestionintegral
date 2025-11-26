@@ -1,11 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
 namespace APIArt.core.Models;
 
-public partial class RefRoam
+public partial class RefRoam : BaseModel
 {
-    public int Interno { get; set; }
-
-    public string? Roamdetalle { get; set; }
+    public string? ROAMDetalle { get; set; }
 }

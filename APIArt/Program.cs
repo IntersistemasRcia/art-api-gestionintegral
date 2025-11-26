@@ -1,6 +1,7 @@
 using APIArt.core.Contracts;
 using APIArt.core.Models;
 using APIArt.logic.Persistence;
+using APIArt.logic.Services;
 using APIArt.Mapping;
 using APIArt.Middleware;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -60,6 +61,9 @@ builder.Services.AddCors(opt =>
         rule.AllowAnyHeader().AllowAnyMethod().AllowAnyOrigin();
     });
 });
+
+//Cache
+builder.Services.AddSingleton<ICacheService, CacheService>();
 
 var app = builder.Build();
 

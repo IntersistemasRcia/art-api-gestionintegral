@@ -1,0 +1,30 @@
+﻿using APIArt.core.Contracts;
+using APIArt.core.Models;
+using APIArt.core.Vms;
+using AutoMapper;
+using MediatR;
+
+namespace APIArt.logic.Features.Prestadores.Queries;
+
+public class PrestadoresGetByRazonSocialHandler : IRequestHandler<PrestadoresGetByRazonSocialQuery, IReadOnlyCollection<PrestadorVm>>
+{
+    private readonly IUnitOfWork _unitOfWork;
+    private readonly IMapper _mapper;
+
+    public PrestadoresGetByRazonSocialHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    {
+        _unitOfWork = unitOfWork;
+        _mapper = mapper;
+    }
+
+    public async Task<IReadOnlyCollection<PrestadorVm>> Handle(PrestadoresGetByRazonSocialQuery request, CancellationToken cancellationToken)
+    {
+        var list = await _unitOfWork.Repository<RefPrestador>().GetAllAsync(x => x.NombreFantasia.Contains(request.RazonSocial));
+        if (list is null || !list.Any())
+        {
+            return Array.Empty<PrestadorVm>();
+        }
+
+        return _mapper.Map<IReadOnlyCollection<PrestadorVm>>(list);
+    }
+}

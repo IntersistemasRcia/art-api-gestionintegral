@@ -90,7 +90,12 @@ public class AsyncRepository<T> : IAsyncRepository<T> where T : BaseModel
         //}
 
         //return entity;
-    }    
+    }
+
+    public async Task<T?> GetFirstOrDefaultAsync(Expression<Func<T, bool>> expression)
+    {
+        return await context.Set<T>().AsNoTracking().FirstOrDefaultAsync(expression);
+    }
 
     public void PatchAsync(T Entity, JsonPatchDocument model)
     {

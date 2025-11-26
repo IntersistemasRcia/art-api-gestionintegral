@@ -1,15 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
 namespace APIArt.core.Models;
 
-public partial class EmpleadorTrabajadore
+public partial class EmpleadorTrabajador : BaseModel
 {
-    public int Interno { get; set; }
+    public double CUIT { get; set; }    
 
-    public double Cuit { get; set; }
-
-    public double Cuil { get; set; }
+    public double CUIL { get; set; }
 
     public int Periodo { get; set; }
 
