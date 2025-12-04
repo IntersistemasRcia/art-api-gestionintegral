@@ -24,7 +24,6 @@
 
   <ItemGroup>
     <Folder Include="Features\Denuncias\Commands\Patch\" />
-    <Folder Include="Features\Denuncias\Commands\Update\" />
     <Folder Include="Features\Empleadores\" />
     <Folder Include="Features\Localidades\Queries\GetAll\" />
     <Folder Include="Features\Localidades\Queries\GetByCodigo\" />

@@ -171,9 +171,9 @@ public class DenunciaSiniestroCfg : IEntityTypeConfiguration<DenunciaSiniestro>
             .IsUnicode(false)
             .IsFixedLength()
             .HasColumnName("ROAM");
-        builder.Property(e => e.Roamanio).HasColumnName("ROAMAnio");
-        builder.Property(e => e.Roaminterno).HasColumnName("ROAMInterno");
-        builder.Property(e => e.Roamnumero).HasColumnName("ROAMNumero");
+        builder.Property(e => e.RoamAnio).HasColumnName("ROAMAnio");
+        builder.Property(e => e.RoamInterno).HasColumnName("ROAMInterno");
+        builder.Property(e => e.RoamNumero).HasColumnName("ROAMNumero");
         builder.Property(e => e.SecuelasIncapacitantes)
             .HasMaxLength(1)
             .IsUnicode(false)

@@ -27,7 +27,7 @@ public class FormRARCreateHandler : IRequestHandler<FormRARCreateCommand, Formul
         if (establecimiento == null)
             throw new BadRequestException("No existe Establecimiento");
 
-        establecimiento.SRTocalidad = await unitOfWork.Repository<SRTLocalidad>().GetFirstOrDefaultAsync(establecimiento.SRTLocalidadInterno.Value);
+        establecimiento.SRTLocalidad = await unitOfWork.Repository<SRTLocalidad>().GetFirstOrDefaultAsync(establecimiento.SRTLocalidadInterno.Value);
 
         var entity = mapper.Map<FormularioRAR>(request);
         entity.RefEstablecimiento = establecimiento;        

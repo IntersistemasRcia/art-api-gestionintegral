@@ -24,7 +24,9 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.Nombre1, opt => opt.MapFrom(src => src.RefEmpleador.Nombre1.Trim()))
             .ForMember(dest => dest.Nombre2, opt => opt.MapFrom(src => src.RefEmpleador.Nombre2.Trim()));
 
-        CreateMap<RefEstablecimiento, EstablecimientoVm>();
+        CreateMap<RefEstablecimiento, EstablecimientoVm>()
+            .ForMember(dest => dest.Localidad, opt => opt.MapFrom(src => src.SRTLocalidad.Nombre))
+            .ForMember(dest => dest.Provincia, opt => opt.MapFrom(src => src.SRTLocalidad.NombreProvincia));
 
         CreateMap<Formulario, TipoFormularioRGRLVm>();
 
@@ -34,7 +36,7 @@ public class MappingProfile : Profile
 
         CreateMap<RespuestaFormulario, FormularioRGRLVm>()
             .ForMember(d => d.CUIT, x => x.MapFrom(s => s.RefEstablecimiento.CUIT))
-            .ForMember(d => d.Direccion, x => x.MapFrom(s => s.RefEstablecimiento != null ? $"{s.RefEstablecimiento.Numero} - {s.RefEstablecimiento.CodEstabEmpresa} - {s.RefEstablecimiento.DomicilioCalle} - {s.RefEstablecimiento.DomicilioNro} - {s.RefEstablecimiento.SRTocalidad.Nombre ?? "Sin localidad"} - {s.RefEstablecimiento.SRTocalidad.NombreProvincia ?? "Sin provincia"}" : string.Empty))
+            .ForMember(d => d.Direccion, x => x.MapFrom(s => s.RefEstablecimiento != null ? $"{s.RefEstablecimiento.Numero} - {s.RefEstablecimiento.CodEstabEmpresa} - {s.RefEstablecimiento.DomicilioCalle} - {s.RefEstablecimiento.DomicilioNro} - {s.RefEstablecimiento.SRTLocalidad.Nombre ?? "Sin localidad"} - {s.RefEstablecimiento.SRTLocalidad.NombreProvincia ?? "Sin provincia"}" : string.Empty))
             .ForMember(d => d.RazonSocial, x => x.MapFrom(s => s.RefEstablecimiento.ReferenteDatos.RazonSocial))
             .ForMember(d => d.InternoFormulario, x => x.MapFrom(s => s.Formulario.Interno))
             .ForMember(d => d.InternoEstablecimiento, x => x.MapFrom(s => s.RefEstablecimiento.Interno))
@@ -42,9 +44,12 @@ public class MappingProfile : Profile
 
         CreateMap<FormularioRAR, FormularioRARVm>()
             .ForMember(d => d.CUIT, x => x.MapFrom(s => s.RefEstablecimiento.CUIT))
-            .ForMember(d => d.Direccion, x => x.MapFrom(s => $"{s.RefEstablecimiento.Numero} - {s.RefEstablecimiento.CodEstabEmpresa} - {s.RefEstablecimiento.DomicilioCalle} - {s.RefEstablecimiento.DomicilioNro} - {s.RefEstablecimiento.SRTocalidad.Nombre ?? "Sin localidad"} - {s.RefEstablecimiento.SRTocalidad.NombreProvincia ?? "Sin provincia"}"))
-            .ForMember(d => d.RazonSocial, x => x.MapFrom(s => s.RefEstablecimiento.ReferenteDatos.RazonSocial))
+            .ForMember(d => d.EmpresaDireccion, x => x.MapFrom(s => $"{s.RefEstablecimiento.Numero} - {s.RefEstablecimiento.CodEstabEmpresa} - {s.RefEstablecimiento.DomicilioCalle} - {s.RefEstablecimiento.DomicilioNro} - {s.RefEstablecimiento.SRTLocalidad.Nombre ?? "Sin localidad"} - {s.RefEstablecimiento.SRTLocalidad.NombreProvincia ?? "Sin provincia"}"))
+            .ForMember(d => d.EmpresaRazonSocial, x => x.MapFrom(s => s.RefEstablecimiento.ReferenteDatos.RazonSocial))
+            .ForMember(d => d.EmpresaTelefono, x => x.MapFrom(s => s.RefEstablecimiento.ReferenteDatos.Telefonos))
+            .ForMember(d => d.EmpresaContrato, x => x.MapFrom(s => s.RefEstablecimiento.ReferenteDatos.RefEmpleador.ContratoNro))
             .ForMember(d => d.InternoEstablecimiento, x => x.MapFrom(s => s.RefEstablecimiento.Interno))
+            .ForMember(d => d.EstablecimientoNumero, x => x.MapFrom(s => s.RefEstablecimiento.Numero))
             .ForMember(d => d.Estado, x => x.MapFrom(s => s.FechaPresentacion.HasValue ? "Confirmado" : "En proceso de carga"));
 
         CreateMap<RespuestaContratista, RespuestaContratistaVm>()
@@ -121,7 +126,7 @@ public class MappingProfile : Profile
 
         CreateMap<EstablecimientoUpdateVms, RefEstablecimiento>()
     .ForMember(d => d.Interno, x => x.Ignore())
-    .ForMember(d => d.SRTocalidad, x => x.Ignore()) 
+    .ForMember(d => d.SRTLocalidad, x => x.Ignore()) 
     .ForMember(d => d.SRTLocalidadInterno, x => x.Ignore()) 
     .ForMember(d => d.FechaBaja, x => x.Ignore()); 
     }

@@ -1,5 +1,6 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Exceptions;
+using APIArt.core.Models;
 using APIArt.core.Models.FormulariosRAR;
 using APIArt.core.Vms;
 using APIArt.logic.Features.FormulariosRAR.Queries.GetById;
@@ -25,6 +26,21 @@ public class FormRARGetByIdHandler : IRequestHandler<FormRARGetByIdQuery, Formul
         var record = await unitOfWork.Repository<FormularioRAR>().GetFirstOrDefaultAsync(new FormRARSpec(request));
         if (record == null)
             throw new NotFoundException("No se encontraro Formulario RAR");
+
+        var refEstablecimiento = await unitOfWork.Repository<RefEstablecimiento>()
+            .GetFirstOrDefaultAsync(record.InternoEstablecimiento);
+        if (refEstablecimiento != null)
+        {
+            refEstablecimiento.ReferenteDatos = await unitOfWork.Repository<ReferenteDato>()
+                .GetFirstOrDefaultAsync(x => x.CUIT == refEstablecimiento.CUIT);
+
+            if (refEstablecimiento.ReferenteDatos != null)
+            {
+                refEstablecimiento.ReferenteDatos.RefEmpleador = await unitOfWork.Repository<RefEmpleador>()
+                .GetFirstOrDefaultAsync(x => x.CUIT == refEstablecimiento.ReferenteDatos.CUIT);
+            }
+        }
+
 
         return mapper.Map<FormularioRARVm>(record);
     }

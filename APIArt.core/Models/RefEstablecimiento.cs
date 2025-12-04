@@ -78,7 +78,7 @@ public partial class RefEstablecimiento : BaseModel
 
     public int? SRTLocalidadInterno { get; set; }
 
-    public SRTLocalidad? SRTocalidad { get; set; }
+    public SRTLocalidad? SRTLocalidad { get; set; }
 
     public string? Vinculado { get; set; }
 }

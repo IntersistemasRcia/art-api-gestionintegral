@@ -5,120 +5,158 @@ namespace APIArt.logic.Features.Denuncias.Commands.Create;
 
 public class DenunciaCreateCommand : IRequest<DenunciaVm>
 {
-    // Paso 1: Datos Iniciales - Contacto Inicial
-    public string? Telefonos { get; set; }
-    public string? ApellidoNombres { get; set; }
-    public string? RelacionAccidentado { get; set; }
+    public double? SiniestroNro { get; set; }
 
-    // Información del Siniestro
-    public TipoDenuncia TipoDenuncia { get; set; } = TipoDenuncia.Unknown;
-    public string? TipoSiniestro { get; set; }
-    public SiNoUnknown EnViaPublica { get; set; } = SiNoUnknown.Unknown;
+    public string? SiniestroTipo { get; set; }
 
-    // Accidente de Trabajo
-    public string? FechaOcurrencia { get; set; }
-    public string? Hora { get; set; }
-    public string? Calle { get; set; }
-    public string? Nro { get; set; }
-    public string? Piso { get; set; }
-    public string? Dpto { get; set; }
-    public string? EntreCalle { get; set; }
-    public string? EntreCalleY { get; set; }
+    public double? EmpCuit { get; set; }
+
+    public double? EmpPoliza { get; set; }
+
+    public string? EmpRazonSocial { get; set; }
+
+    public int? EmpCiiu { get; set; }
+
+    public string? EmpDomicilioCalle { get; set; }
+
+    public string? EmpDomicilioNro { get; set; }
+
+    public string? EmpDomicilioPiso { get; set; }
+
+    public string? EmpDomicilioDpto { get; set; }
+
+    public string? EmpDomicilioEntreCalle1 { get; set; }
+
+    public string? EmpDomicilioEntreCalle2 { get; set; }
+
+    public string? EmpCodLocalidad { get; set; }
+
+    public int? EmpCodPostal { get; set; }
+
+    public string? EmpTelefonos { get; set; }
+
+    public string? EmpeMail { get; set; }
+
+    public double? EmpOcCuit { get; set; }
+
+    public string? EmpOcRazonSocial { get; set; }
+
+    public string? EmpOcEstablecimiento { get; set; }
+
+    public int? EmpOcCiiu { get; set; }
+
+    public string? EmpOcDomicilioCalle { get; set; }
+
+    public string? EmpOcDomicilioNro { get; set; }
+
+    public string? EmpOcDomicilioPiso { get; set; }
+
+    public string? EmpOcDomicilioDpto { get; set; }
+
+    public string? EmpOcDomicilioEntreCalle1 { get; set; }
+
+    public string? EmpOcDomicilioEntreCalle2 { get; set; }
+
+    public string? EmpOcCodLocalidad { get; set; }
+
+    public int? EmpOcCodPostal { get; set; }
+
+    public string? EmpOcSubContrato { get; set; }
+
+    public string? EmpOcTelefonos { get; set; }
+
+    public string? EmpOceMail { get; set; }
+
+    public double? EmpEstCuit { get; set; }
+
+    public string? EmpEstRazonSocial { get; set; }
+
+    public string? EmpEstEstablecimiento { get; set; }
+
+    public int? EmpEstCiiu { get; set; }
+
+    public string? EmpEstDomicilioCalle { get; set; }
+
+    public string? EmpEstDomicilioNro { get; set; }
+
+    public string? EmpEstDomicilioPiso { get; set; }
+
+    public string? EmpEstDomicilioDpto { get; set; }
+
+    public string? EmpEstDomicilioEntreCalle1 { get; set; }
+
+    public string? EmpEstDomicilioEntreCalle2 { get; set; }
+
+    public string? EmpEstCodLocalidad { get; set; }
+
+    public int? EmpEstCodPostal { get; set; }
+
+    public string? EmpEstTelefonos { get; set; }
+
+    public string? EmpEsteMail { get; set; }
+
+    public double? PrestadorCuit { get; set; }
+
+    public double? AfiCuil { get; set; }
+
+    public string? AfiDocTipo { get; set; }
+
+    public double? AfiDocNumero { get; set; }
+
+    public string? AfiNombre { get; set; }
+
+    public int? AfiFechaNacimiento { get; set; }
+
+    public string? AfiSexo { get; set; }
+
+    public string? AfiEstadoCivil { get; set; }
+
+    public int? AfiNacionalidad { get; set; }
+
+    public string? AfiDomicilioCalle { get; set; }
+
+    public string? AfiDomicilioNro { get; set; }
+
+    public string? AfiDomicilioPiso { get; set; }
+
+    public string? AfiDomicilioDpto { get; set; }
+
+    public string? AfiDomicilioEntreCalle1 { get; set; }
+
+    public string? AfiDomicilioEntreCalle2 { get; set; }
+
+    public string? AfiCodLocalidad { get; set; }
+
+    public int? AfiCodPostal { get; set; }
+
+    public string? AfieMail { get; set; }
+
+    public string? AfiTelefono { get; set; }
+
+    public string? AfiObraSocial { get; set; }
+
+    public string? Comentario { get; set; }
+
+    public string? OrigenIngreso { get; set; }
+
+    public string? TrasladoTipo { get; set; }
+
+    public byte? AvisoTrabajadorFueraNomina { get; set; }
+
+    public bool? AvisoEmpleadorSinContratoVigente { get; set; }
+
+    //DenunciaSiniestro
     public string? Descripcion { get; set; }
-    public string? CodLocalidad { get; set; }
-    public string? CodPostal { get; set; }
 
-    // Paso 2: Datos del Trabajador
-    public string? Cuil { get; set; }
-    public string? DocTipo { get; set; }
-    public string? DocNumero { get; set; }
-    public string? Nombre { get; set; }
-    public string? FechaNac { get; set; }
-    public string? Sexo { get; set; }
-    public string? EstadoCivil { get; set; }
-    public string? Nacionalidad { get; set; }
-    public string? ObraSocial { get; set; }
-    public string? DomicilioCalle { get; set; }
-    public string? DomicilioNro { get; set; }
-    public string? DomicilioPiso { get; set; }
-    public string? DomicilioDpto { get; set; }
-    public string? Telefono { get; set; }
-    public string? Email { get; set; }
-    public string? Localidad { get; set; }
-    public string? CodPostalTrabajador { get; set; }
+    public DateTime FechaHoraSiniestro { get; set; }
 
-    // Paso 3: Datos del Siniestro (Estado del Trabajador)
-    public IgnoraSiNo EstaConsciente { get; set; } = IgnoraSiNo.Ignora;
-    public string? Color { get; set; }
-    public IgnoraSiNo Habla { get; set; } = IgnoraSiNo.Ignora;
-    public GravedadEstado Gravedad { get; set; } = GravedadEstado.Ignora;
-    public IgnoraSiNo Respira { get; set; } = IgnoraSiNo.Ignora;
-    public string? Observaciones { get; set; }
-    public IgnoraSiNo TieneHemorragia { get; set; } = IgnoraSiNo.Ignora;
-    public ContextoDenuncia ContextoDenuncia { get; set; } = ContextoDenuncia.Ignora;
+    public string? EnViaPublica { get; set; }
 
-    // ROAM
-    public RoamOption Roam { get; set; } = RoamOption.Unknown;
-    public string? RoamNro { get; set; }
-    public string? RoamAno { get; set; }
-    public string? RoamCodigo { get; set; }
+    public string? Roam { get; set; }
 
-    // Tipo de Traslado
-    public string? TipoTraslado { get; set; }
-    public string? PrestadorTraslado { get; set; }
+    public int RoamNumero { get; set; }
 
-    // Prestador Inicial
-    public string? PrestadorInicialCuit { get; set; }
-    public string? PrestadorInicialRazonSocial { get; set; }
+    public int RoamInterno { get; set; }
 
-    // Verificación de Contacto Inicial
-    public string? VerificaContactoInicial { get; set; }
-
-    // Paso 4: Confirmación
-    // Archivos adjuntos
-    //public List<IFormFile>? ArchivosAdjuntos { get; set; }
-    
-}
-
-public enum TipoDenuncia
-{
-    Unknown = 0,
-    AccidenteTrabajo = 1,
-    Enfermedad = 2
-}
-
-public enum SiNoUnknown
-{
-    Unknown = 0,
-    Si = 1,
-    No = 2
-}
-
-public enum IgnoraSiNo
-{
-    Ignora = 0,
-    Si = 1,
-    No = 2
-}
-
-public enum GravedadEstado
-{
-    Ignora = 0,
-    Leve = 1,
-    Grave = 2,
-    Critico = 3
-}
-
-public enum ContextoDenuncia
-{
-    Ignora = 0,
-    Urgente = 1,
-    Normal = 2
-}
-
-public enum RoamOption
-{
-    Unknown = 0,
-    No = 1,
-    Si = 2
+    public int RoamAnio { get; set; }
 }

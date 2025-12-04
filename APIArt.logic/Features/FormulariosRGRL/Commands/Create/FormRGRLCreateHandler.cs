@@ -39,7 +39,7 @@ public class FormRGRLCreateHandler : IRequestHandler<FormRGRLCreateCommand, Form
         if (establecimiento == null)
             throw new BadRequestException("No existe Establecimiento");
 
-        establecimiento.SRTocalidad = await unitOfWork.Repository<SRTLocalidad>().GetFirstOrDefaultAsync(establecimiento.SRTLocalidadInterno.Value);
+        establecimiento.SRTLocalidad = await unitOfWork.Repository<SRTLocalidad>().GetFirstOrDefaultAsync(establecimiento.SRTLocalidadInterno.Value);
 
         formularioRet.RefEstablecimiento = establecimiento;
         formularioRet.Formulario = tipoFormulario;        

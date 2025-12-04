@@ -8,11 +8,11 @@ public partial class DenunciaSiniestro : AuditableModel
 
     public string? Roam { get; set; }
 
-    public int? Roamnumero { get; set; }
+    public int? RoamNumero { get; set; }
 
-    public short? Roaminterno { get; set; }
+    public short? RoamInterno { get; set; }
 
-    public short? Roamanio { get; set; }
+    public short? RoamAnio { get; set; }
 
     public int? TomaConocimientoFecha { get; set; }
 

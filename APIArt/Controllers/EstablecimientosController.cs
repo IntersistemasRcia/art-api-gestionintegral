@@ -1,6 +1,7 @@
 ﻿using APIArt.core.Vms;
 using APIArt.logic.Features.Establecimientos.Commands.Patch;
 using APIArt.logic.Features.Establecimientos.Queries.GetByEmpresa;
+using APIArt.logic.Features.Establecimientos.Queries.GetById;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -14,6 +15,16 @@ public class EstablecimientosController : BaseApiController
     public EstablecimientosController(IMediator mediator)
     {
         _mediator = mediator;
+    }
+
+    [HttpGet("{id}")]
+    [ProducesResponseType(typeof(EstablecimientoVm), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetByIdAsync(int id)
+    {
+        var result = await _mediator.Send(new EstablecimientosGetByIdQuery { Id = id });
+
+        return Ok(result);
     }
 
     [HttpGet("Empresa/{cuit}")]

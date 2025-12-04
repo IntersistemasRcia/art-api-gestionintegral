@@ -1,12 +1,11 @@
-﻿using System;
+﻿using APIArt.core.Models.Common;
+using System;
 using System.Collections.Generic;
 
 namespace APIArt.core.Models;
 
-public partial class RefCiiu
+public partial class RefCiiu : BaseModel
 {
-    public int Interno { get; set; }
-
     public int? CiiuRev4 { get; set; }
 
     public string? DescripcionRev4 { get; set; }

@@ -15,7 +15,7 @@ public class FormRGRLSpec : BaseSpecification<RespuestaFormulario>
         !query.CUIT.HasValue || x.RefEstablecimiento!.ReferenteDatos!.CUIT == query.CUIT)
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
-        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTocalidad)!);
+        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);
         AddInclude(x => x.Include(x => x.Formulario)!);
 
         // Implementación de paginación
@@ -69,14 +69,14 @@ public class FormRGRLSpec : BaseSpecification<RespuestaFormulario>
     public FormRGRLSpec() : base()
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
-        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTocalidad)!);
+        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);
         AddInclude(x => x.Include(x => x.Formulario)!);
     }
 
     public FormRGRLSpec(FormRGRLGetByIdQuery query) : base(x => x.Interno == query.Interno)
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
-        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTocalidad)!);
+        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);
         AddInclude(x => x.Include(x => x.Formulario)!);
         AddInclude(x => x.Include(x => x.RespuestasCuestionario!).ThenInclude(x => x.Cuestionario)!);
         AddInclude(x => x.Include(x => x.RespuestasResponsable!));

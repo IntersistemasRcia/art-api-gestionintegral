@@ -6,9 +6,13 @@ public class FormularioRARVm
 
     public double CUIT { get; set; }
 
-    public string? RazonSocial { get; set; }
+    public string? EmpresaRazonSocial { get; set; }
 
-    public string? Direccion { get; set; }
+    public string? EmpresaDireccion { get; set; }
+
+    public string? EmpresaContrato { get; set; }
+
+    public string? EmpresaTelefono { get; set; }
 
     public string? Estado { get; set; }
 
@@ -17,6 +21,12 @@ public class FormularioRARVm
     public DateTime? FechaPresentacion { get; set; }
 
     public int InternoEstablecimiento { get; set; }
+
+    public int EstablecimientoNumero { get; set; }
+
+    public string? EstablecimientoActividadPrincipal { get; set; }
+
+    public string? EstablecimientoActividadSecundaria { get; set; }
 
     public int CantTrabajadoresExpuestos { get; set; }
 

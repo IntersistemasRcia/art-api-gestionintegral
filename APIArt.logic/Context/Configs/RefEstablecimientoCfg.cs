@@ -81,7 +81,7 @@ public class RefEstablecimientoCfg : IEntityTypeConfiguration<RefEstablecimiento
             .IsRequired();
 
         builder
-            .HasOne(builder => builder.SRTocalidad)
+            .HasOne(builder => builder.SRTLocalidad)
             .WithMany()
             .HasPrincipalKey(builder => builder.Interno)
             .HasForeignKey(builder => builder.SRTLocalidadInterno);
