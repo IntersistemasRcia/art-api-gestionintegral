@@ -4,7 +4,6 @@ using APIArt.core.Models.Common;
 using APIArt.logic.Specification;
 using Microsoft.AspNetCore.JsonPatch;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
 using System.Linq.Expressions;
 
 namespace APIArt.logic.Persistence;
@@ -68,6 +67,13 @@ public class AsyncRepository<T> : IAsyncRepository<T> where T : BaseModel
         //}
 
         return entity;
+    }
+
+    public virtual int GetLastInterno(T entity)
+    {
+        return context.Set<T>()
+            .AsNoTracking()            
+            .LastOrDefaultAsync().Id;
     }
 
     public async Task<int> CountAsync(Expression<Func<T, bool>> criteria)

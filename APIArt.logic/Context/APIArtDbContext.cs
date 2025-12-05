@@ -290,11 +290,11 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<RefCcmmtipo> RefCcmmtipos { get; set; }
 
-    public virtual DbSet<RefCiiu> RefCiius { get; set; }
+    public virtual DbSet<RefCiiu> RefCiiu { get; set; }
 
-    public virtual DbSet<RefCiiu2> RefCiiu2s { get; set; }
+    public virtual DbSet<RefCiiu2> RefCiiu2 { get; set; }
 
-    public virtual DbSet<RefCiiu4> RefCiiu4s { get; set; }
+    public virtual DbSet<RefCiiu4> RefCiiu4 { get; set; }
 
     public virtual DbSet<RefCiiuunDigito> RefCiiuunDigitos { get; set; }
 
@@ -4012,11 +4012,11 @@ public partial class APIArtDbContext : DbContext
 
         modelBuilder.Entity<RefCiiu4>(entity =>
         {
-            entity.HasKey(e => e.CiiuRev4);
+            entity.HasKey(e => e.Interno);
 
             entity.ToTable("RefCIIU4");
 
-            entity.Property(e => e.CiiuRev4).ValueGeneratedNever();
+            entity.Property(e => e.Interno).HasColumnName("CiiuRev4").ValueGeneratedNever();
             entity.Property(e => e.Descripcion2)
                 .HasMaxLength(500)
                 .IsUnicode(false);

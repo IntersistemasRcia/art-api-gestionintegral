@@ -18,6 +18,8 @@ public interface IAsyncRepository<T> where T : BaseModel
 
     Task<T?> GetFirstOrDefaultAsync(Expression<Func<T, bool>> expression);
 
+    int GetLastInterno(T entity);
+
     Task<T> AddAsync(T Entity);
 
     T UpdateAsync(T Entity);

@@ -1,18 +1,22 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Models;
 using APIArt.core.Models.Common;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Configuration;
 using System.Collections;
+using System.Data.Entity;
 
 namespace APIArt.logic.Persistence;
 
 public class UnitOfWork : IUnitOfWork
 {
-    private readonly APIArtDbContext context;
+    private readonly APIArtDbContext context;    
     private Hashtable repositories;
     private IConfiguration configuration;
     private readonly IServiceProvider serviceProvider;
+
+    private IDbContextTransaction _transaction;
 
     public UnitOfWork(APIArtDbContext context, IConfiguration configuration, IServiceProvider serviceProvider)
     {
@@ -20,12 +24,31 @@ public class UnitOfWork : IUnitOfWork
         this.configuration = configuration;
         this.serviceProvider = serviceProvider;
     }
-    
-    public APIArtDbContext APIArtDbContext => context;
 
     public async Task<int> CommitAsync()
     {
-        return await context.SaveChangesAsync();
+        try
+        {
+            var ret = await context.SaveChangesAsync();
+            if (_transaction != null)
+            {
+                await _transaction.CommitAsync();
+            }
+
+            return ret;
+        }
+        catch
+        {
+            if (_transaction != null)
+            {
+                await _transaction.RollbackAsync();
+            }
+            throw; // Re-throw the exception after rolling back
+        }
+        finally
+        {
+            _transaction?.Dispose(); // Dispose the transaction
+        }        
     }
 
     public void Dispose()
@@ -33,10 +56,9 @@ public class UnitOfWork : IUnitOfWork
         context.Dispose();
     }
 
-    public async Task<IDbContextTransaction> BeginTransactionAsync()
+    public async Task BeginTransactionAsync()
     {
-        //return new EntityDatabaseTransaction(context);
-        return await context.Database.BeginTransactionAsync();
+        _transaction = await context.Database.BeginTransactionAsync();
     }
 
     public IAsyncRepository<TEntity> Repository<TEntity>() where TEntity : BaseModel

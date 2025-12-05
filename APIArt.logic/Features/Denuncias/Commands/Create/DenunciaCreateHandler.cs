@@ -21,28 +21,32 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
     public async Task<DenunciaVm> Handle(DenunciaCreateCommand request, CancellationToken cancellationToken)
     {
         var record = mapper.Map<Denuncia>(request);
-        record.DenunciaNro = 1;
-        record.DenunciaSiniestros = new List<DenunciaSiniestro>
-        {
-            new DenunciaSiniestro
-            {
-                Denuncia = record.DenunciaNro.Value,
-                Descripcion = request.Descripcion,
-                SiniestroFecha = DateTimeHelper.ToClarionDate(request.FechaHoraSiniestro),
-                SiniestroHora = DateTimeHelper.ToClarionTime(request.FechaHoraSiniestro),
-                EnViaPublica = request.EnViaPublica,
-                Roam = request.Roam,
-                RoamNumero = request.RoamNumero,
-                RoamAnio = (short) request.RoamAnio,
-                RoamInterno = (short)request.RoamInterno,
-                Estado = "Pendiente"
-            }
-        };
 
-        await unitOfWork.Repository<Denuncia>().AddAsync(record);        
+        await unitOfWork.BeginTransactionAsync();
+
+        record.DenunciaNro = unitOfWork.Repository<Denuncia>().GetLastInterno(record) + 1;
+        record.DenunciaSiniestros = new List<DenunciaSiniestro>
+                {
+                    new DenunciaSiniestro
+                    {
+                        Denuncia = record.DenunciaNro.Value,
+                        Descripcion = request.Descripcion,
+                        SiniestroFecha = DateTimeHelper.ToClarionDate(request.FechaHoraSiniestro),
+                        SiniestroHora = DateTimeHelper.ToClarionTime(request.FechaHoraSiniestro),
+                        EnViaPublica = request.EnViaPublica,
+                        Roam = request.Roam,
+                        RoamNumero = request.RoamNumero,
+                        RoamAnio = (short) request.RoamAnio,
+                        RoamInterno = (short)request.RoamInterno,
+                        Estado = "Pendiente"
+                    }
+                };
+
+        await unitOfWork.Repository<Denuncia>().AddAsync(record);
 
         await unitOfWork.CommitAsync();
 
         return mapper.Map<DenunciaVm>(record);
+
     }
 }
