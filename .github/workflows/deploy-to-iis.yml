@@ -1,0 +1,51 @@
+name: Deploy to IIS
+
+on:
+  push:
+    branches:
+      - desarrollo
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: [self-hosted, windows, iis-deploy]
+    env:
+      DOTNET_VERSION: '9.0.x'
+      BUILD_CONFIGURATION: 'Release'
+      DOTNET_PROJECT: 'APIArt/APIArt.csproj'
+      BACKUP_SUBFOLDER: 'releases'
+      KEEP_BACKUPS: '5'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore
+        run: dotnet restore ${{ env.DOTNET_PROJECT }}
+
+      - name: Build
+        run: dotnet build ${{ env.DOTNET_PROJECT }} --no-restore --configuration ${{ env.BUILD_CONFIGURATION }}
+
+      - name: Publish
+        run: dotnet publish ${{ env.DOTNET_PROJECT }} --no-restore --configuration ${{ env.BUILD_CONFIGURATION }} -o publish
+
+      - name: Deploy to IIS (self-hosted runner)
+        shell: pwsh
+        env:
+          SITE_NAME: ${{ secrets.SITE_NAME }}
+          SITE_PATH: ${{ secrets.SITE_PATH }}
+          APP_POOL: ${{ secrets.APP_POOL }}
+          BACKUP_DIR: ${{ secrets.BACKUP_DIR }}
+        run: |
+          $publishDir = Join-Path (Get-Location) 'publish'
+          $sitePath = $env:SITE_PATH
+          $siteName = $env:SITE_NAME
+          $appPool = $env:APP_POOL
+          $backupDir = if ($env:BACKUP_DIR) { $env:BACKUP_DIR } else { Join-Path $sitePath $env:BACKUP_SUBFOLDER }
+          ./scripts/deploy-iis.ps1 -PublishDir $publishDir -SitePath $sitePath -SiteName $siteName -AppPool $appPool -BackupDir $backupDir -KeepBackups $env:KEEP_BACKUPS
