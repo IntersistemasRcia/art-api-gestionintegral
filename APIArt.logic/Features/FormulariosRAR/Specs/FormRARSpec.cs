@@ -15,7 +15,7 @@ public class FormRARSpec : BaseSpecification<FormularioRAR>
         && (!query.FechaPresentacion.HasValue || x.FechaPresentacion == query.FechaPresentacion.Value)
         && (!query.RefEstablecimientoId.HasValue || x.InternoEstablecimiento == query.RefEstablecimientoId.Value))
     {
-        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
+        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!.ThenInclude(x => x.RefEmpleador));
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);
         
         Pagination = new ISpecification<FormularioRAR>.PaginationDetails
@@ -74,7 +74,7 @@ public class FormRARSpec : BaseSpecification<FormularioRAR>
 
     public FormRARSpec(FormRARGetByIdQuery query) : base(x => x.Interno == query.Interno)
     {
-        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
+        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!.ThenInclude(x => x.RefEmpleador)!);
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);
         AddInclude(x => x.Include(x => x.FormularioRARDetalle)!.ThenInclude(x => x.RefAgenteCausante)!);
     }

@@ -16,7 +16,7 @@ public partial class AfiliadoDato : BaseModel
 
     public int? Nacionalidad { get; set; }
 
-    public RefPai? Pais { get; set; }
+    public RefPais? Pais { get; set; }
 
     public string? Sexo { get; set; }
 
