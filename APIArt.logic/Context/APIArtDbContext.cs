@@ -350,7 +350,7 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<RefObrasTipo> RefObrasTipos { get; set; }
 
-    public virtual DbSet<RefPai> RefPais { get; set; }
+    public virtual DbSet<RefPais> RefPais { get; set; }
 
     public virtual DbSet<RefPrestador> RefPrestador { get; set; }
 
@@ -4371,11 +4371,11 @@ public partial class APIArtDbContext : DbContext
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<RefPai>(entity =>
+        modelBuilder.Entity<RefPais>(entity =>
         {
-            entity.HasKey(e => e.Codigo);
+            entity.HasKey(e => e.Interno);
 
-            entity.Property(e => e.Codigo).ValueGeneratedNever();
+            entity.Property(e => e.Interno).HasColumnName("Codigo");
             entity.Property(e => e.Denominacion)
                 .HasMaxLength(500)
                 .IsUnicode(false);

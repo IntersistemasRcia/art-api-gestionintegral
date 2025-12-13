@@ -5,7 +5,7 @@ using APIArt.core.Vms;
 using AutoMapper;
 using MediatR;
 
-namespace APIArt.logic.Features.ObrasSociales.Queries;
+namespace APIArt.logic.Features.ObrasSociales.Queries.GetAll;
 
 public class ObrasSocialesGetAllHandler : IRequestHandler<ObrasSocialesGetAllQuery, IReadOnlyCollection<ObraSocialVm>>
 {

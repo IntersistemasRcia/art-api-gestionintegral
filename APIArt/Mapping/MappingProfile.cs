@@ -77,7 +77,8 @@ public class MappingProfile : Profile
             .ForMember(s => s.EmpleadoNombre, d => d.MapFrom(x => x.AfiNombre != null ? x.AfiNombre.Trim() : string.Empty))
             .ForMember(s => s.EmpleadoCuil, d => d.MapFrom(x => x.AfiCuil));
 
-        CreateMap<RefPai, PaisVm>();
+        CreateMap<RefPais, PaisVm>()
+            .ForMember(s => s.Codigo, d => d.MapFrom(x => x.Interno));
 
         CreateMap<AfiliadoDato, AfiliadoVm>();
 

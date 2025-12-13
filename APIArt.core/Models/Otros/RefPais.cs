@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
 namespace APIArt.core.Models;
 
-public partial class RefPai
+public partial class RefPais : BaseModel
 {
-    public int Codigo { get; set; }
-
     public string? Denominacion { get; set; }
 
     public string? Pais { get; set; }

@@ -31,18 +31,18 @@ public class FormRARGetByIdHandler : IRequestHandler<FormRARGetByIdQuery, Formul
 
         var refEstablecimiento = await unitOfWork.Repository<RefEstablecimiento>()
             .GetFirstOrDefaultAsync(record.InternoEstablecimiento);
-        if (refEstablecimiento != null)
-        {
+        //if (refEstablecimiento != null)
+        //{
 
-            refEstablecimiento.ReferenteDatos = await unitOfWork.Repository<ReferenteDato>()
-                .GetFirstOrDefaultAsync(x => x.CUIT == refEstablecimiento.CUIT);
+        //    refEstablecimiento.ReferenteDatos = await unitOfWork.Repository<ReferenteDato>()
+        //        .GetFirstOrDefaultAsync(x => x.CUIT == refEstablecimiento.CUIT);
 
-            if (refEstablecimiento.ReferenteDatos != null)
-            {
-                refEstablecimiento.ReferenteDatos.RefEmpleador = await unitOfWork.Repository<RefEmpleador>()
-                .GetFirstOrDefaultAsync(x => x.CUIT == refEstablecimiento.ReferenteDatos.CUIT);
-            }
-        }
+        //    if (refEstablecimiento.ReferenteDatos != null)
+        //    {
+        //        refEstablecimiento.ReferenteDatos.RefEmpleador = await unitOfWork.Repository<RefEmpleador>()
+        //        .GetFirstOrDefaultAsync(x => x.CUIT == refEstablecimiento.ReferenteDatos.CUIT);
+        //    }
+        //}
 
         var data = mapper.Map<FormularioRARVm>(record);
 
