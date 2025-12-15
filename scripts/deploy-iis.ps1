@@ -116,7 +116,14 @@ if ($excludeFiles.Count -gt 0) {
 & $robocopy @robocopyArgs | Out-Host
 $rc = $LASTEXITCODE
 Log "Robocopy exit code: $rc"
-if ($rc -ge 8) { throw "Robocopy failed with exit code $rc" }
+
+# Interpret robocopy exit codes: 0-7 are success/partial success, >=8 is failure
+if ($rc -ge 8) {
+  Log "ERROR: Robocopy failed with exit code $rc (>=8). Aborting deployment."
+  throw "Robocopy failed with exit code $rc"
+} else {
+  Log "Robocopy completed with non-fatal exit code $rc. Treating as success."
+}
 
 # Start App Pool
 Log "Starting app pool '$AppPool'"
@@ -138,3 +145,6 @@ if (Test-Path $BackupDir) {
 }
 
 Log "Deployment finished successfully"
+
+# Ensure process exits with code 0 so Actions step is successful when robocopy exit < 8
+exit 0
