@@ -81,13 +81,39 @@ Try {
   Log "Warning: Could not stop app pool '$AppPool' - $_"
 }
 
+# --- Preserve existing web.config and appsettings.json in the target site ---
+$excludeFiles = @()
+$targetWebConfig = Join-Path $SitePathAbs 'web.config'
+$targetAppSettings = Join-Path $SitePathAbs 'appsettings.json'
+
+if (Test-Path $targetWebConfig) {
+  Log "Found existing web.config at target. Will exclude from overwrite."
+  $excludeFiles += 'web.config'
+}
+if (Test-Path $targetAppSettings) {
+  Log "Found existing appsettings.json at target. Will exclude from overwrite."
+  $excludeFiles += 'appsettings.json'
+}
+if ($excludeFiles.Count -gt 0) {
+  Log ("Files to exclude from deployment: " + ($excludeFiles -join ', '))
+} else {
+  Log "No existing web.config or appsettings.json found at target; publish files (if present) will be copied."
+}
+
 # Deploy using robocopy (robust for Windows)
 $robocopy = Join-Path $env:windir 'System32\Robocopy.exe'
 if (-not (Test-Path $robocopy)) { throw "Robocopy not found at $robocopy" }
 
 Log "Deploying files from '$PublishDirAbs' to '$SitePathAbs' with robocopy (mirror)"
-# Run robocopy; /MIR will delete extraneous files in target — we've checked publish is NOT empty and SitePath is safe
-& $robocopy $PublishDirAbs $SitePathAbs /MIR /COPY:DAT /R:2 /W:2 /MT:8 | Out-Host
+# Build robocopy arguments, add /XF to exclude files that must be preserved
+$robocopyArgs = @($PublishDirAbs, $SitePathAbs, '/MIR', '/COPY:DAT', '/R:2', '/W:2', '/MT:8')
+if ($excludeFiles.Count -gt 0) {
+  $robocopyArgs += '/XF'
+  $robocopyArgs += $excludeFiles
+}
+
+# Execute robocopy with constructed args
+& $robocopy @robocopyArgs | Out-Host
 $rc = $LASTEXITCODE
 Log "Robocopy exit code: $rc"
 if ($rc -ge 8) { throw "Robocopy failed with exit code $rc" }
