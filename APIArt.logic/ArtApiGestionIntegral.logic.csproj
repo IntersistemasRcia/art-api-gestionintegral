@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\APIArt.core\APIArt.core.csproj" />
+    <ProjectReference Include="..\APIArt.core\ArtApiGestionIntegral.core.csproj" />
   </ItemGroup>
 
   <ItemGroup>
