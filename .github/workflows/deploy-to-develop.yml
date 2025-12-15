@@ -14,7 +14,7 @@ jobs:
     env:
       DOTNET_VERSION: '9.0.x'
       BUILD_CONFIGURATION: 'Release'
-      DOTNET_PROJECT: 'APIArt/APIArt.csproj'
+      DOTNET_PROJECT: 'ArtApiGestionIntegral/ArtApiGestionIntegral.csproj'
       BACKUP_SUBFOLDER: 'releases'
       KEEP_BACKUPS: '5'
     steps:
@@ -25,6 +25,7 @@ jobs:
         uses: actions/setup-dotnet@v3
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
+          install-dir: ${{ runner.temp }}/dotnet
 
       - name: Restore
         run: dotnet restore ${{ env.DOTNET_PROJECT }}
