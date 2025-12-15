@@ -3,11 +3,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.36414.22
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APIArt", "APIArt\APIArt.csproj", "{4C4BD51B-41A7-15AA-8323-8755C865A3FF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArtApiGestionIntegral", "APIArt\ArtApiGestionIntegral.csproj", "{4C4BD51B-41A7-15AA-8323-8755C865A3FF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APIArt.core", "APIArt.core\APIArt.core.csproj", "{8F227871-4AFA-1E28-C843-5E72C128BA40}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArtApiGestionIntegral.core", "APIArt.core\ArtApiGestionIntegral.core.csproj", "{8F227871-4AFA-1E28-C843-5E72C128BA40}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APIArt.logic", "APIArt.logic\APIArt.logic.csproj", "{D7375EF3-EAEC-19D5-CD55-FC126472B809}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArtApiGestionIntegral.logic", "APIArt.logic\ArtApiGestionIntegral.logic.csproj", "{D7375EF3-EAEC-19D5-CD55-FC126472B809}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -1,9 +1,9 @@
-name: Deploy to IIS
+name: Deploy to Develop
 
 on:
   push:
     branches:
-      - desarrollo
+      - develop
 
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
       DOTNET_VERSION: '9.0.x'
       BUILD_CONFIGURATION: 'Release'
       DOTNET_PROJECT: 'APIArt/APIArt.csproj'
-      BACKUP_SUBFOLDER: 'releases'
+      BACKUP_SUBFOLDER: 'Backups'
       KEEP_BACKUPS: '5'
     steps:
       - name: Checkout
