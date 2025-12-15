@@ -84,7 +84,7 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<AutTarea> AutTareas { get; set; }
 
-    public virtual DbSet<Aux> Auxes { get; set; }
+    //public virtual DbSet<Aux> Auxes { get; set; }
 
     public virtual DbSet<AvisoObra> AvisoObras { get; set; }
 
@@ -1576,16 +1576,16 @@ public partial class APIArtDbContext : DbContext
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<Aux>(entity =>
-        {
-            entity
-                .HasNoKey()
-                .ToTable("Aux");
+        //modelBuilder.Entity<Aux>(entity =>
+        //{
+        //    entity
+        //        .HasNoKey()
+        //        .ToTable("Aux");
 
-            entity.Property(e => e.Aux2)
-                .HasMaxLength(100)
-                .IsFixedLength();
-        });
+        //    entity.Property(e => e.Aux2)
+        //        .HasMaxLength(100)
+        //        .IsFixedLength();
+        //});
 
         modelBuilder.Entity<AvisoObra>(entity =>
         {
