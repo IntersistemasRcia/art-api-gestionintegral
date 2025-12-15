@@ -24,6 +24,7 @@ public partial class APIArtDbContext : DbContext
     //    base.OnModelCreating(modelBuilder);
     //}
 
+
     #region DbSet
 
     public virtual DbSet<AfiTransferenciaDetalleDium> AfiTransferenciaDetalleDia { get; set; }
