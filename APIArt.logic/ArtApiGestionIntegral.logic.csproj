@@ -27,7 +27,6 @@
     <Folder Include="Features\Empleadores\" />
     <Folder Include="Features\Localidades\Queries\GetAll\" />
     <Folder Include="Features\Localidades\Queries\GetByCodigo\" />
-    <Folder Include="Features\Localidades\Queries\GetByNombre\" />
     <Folder Include="Features\TiposFormulariosRGRL\Commands\" />
     <Folder Include="Features\TiposFormulariosRGRL\Queries\GetById\" />
     <Folder Include="Features\Secciones\" />
