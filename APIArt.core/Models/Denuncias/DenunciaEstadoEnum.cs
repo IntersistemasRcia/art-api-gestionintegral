@@ -4,6 +4,8 @@ namespace APIArt.core.Models.Denuncias;
 
 public enum DenunciaEstadoEnum
 {
+    [EnumMember(Value = "Borrador")]
+    Borrador,
     [EnumMember(Value = "Pendiente")]
     Pendiente,
     [EnumMember(Value = "Validada")]

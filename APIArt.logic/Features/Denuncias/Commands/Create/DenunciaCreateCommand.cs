@@ -145,6 +145,8 @@ public class DenunciaCreateCommand : IRequest<DenunciaVm>
 
     public bool? AvisoEmpleadorSinContratoVigente { get; set; }
 
+    public int Estado { get; set; } = 0;
+
     //DenunciaSiniestro
     public string? Descripcion { get; set; }
 
