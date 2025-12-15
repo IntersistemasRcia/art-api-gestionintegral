@@ -87,4 +87,11 @@ app.UseCors("CorsRule");
 
 app.MapControllers();
 
+// Ensure DB created and migrations
+using var serviceScope = app.Services.GetRequiredService<IServiceScopeFactory>().CreateScope();
+using var context = serviceScope.ServiceProvider.GetService<APIArtDbContext>();
+{
+    context!.Database.Migrate();
+}
+
 app.Run();

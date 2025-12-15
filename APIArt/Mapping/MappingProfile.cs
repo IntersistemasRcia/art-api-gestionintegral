@@ -22,7 +22,19 @@ public class MappingProfile : Profile
 
         CreateMap<ReferenteDato, EmpresaVm>()
             .ForMember(dest => dest.Nombre1, opt => opt.MapFrom(src => src.RefEmpleador.Nombre1.Trim()))
-            .ForMember(dest => dest.Nombre2, opt => opt.MapFrom(src => src.RefEmpleador.Nombre2.Trim()));
+            .ForMember(dest => dest.Nombre2, opt => opt.MapFrom(src => src.RefEmpleador.Nombre2.Trim()))
+            .ForMember(dest => dest.Ciiu, opt => opt.MapFrom(src => src.RefEmpleador.Ciiu.Value))
+            .ForMember(dest => dest.CuilFirmante1, opt => opt.MapFrom(src => src.RefEmpleador.CuilFirmante1))
+            .ForMember(dest => dest.CuilFirmante2, opt => opt.MapFrom(src => src.RefEmpleador.CuilFirmante2))
+            .ForMember(dest => dest.PolizaNro, opt => opt.MapFrom(src => src.RefEmpleador.PolizaNro.Value))
+            .ForMember(dest => dest.NotificacionRgrl, opt => opt.MapFrom(src => src.RefEmpleador.NotificacionRgrl.Value))
+            .ForMember(dest => dest.Ciiusec1, opt => opt.MapFrom(src => src.RefEmpleador.Ciiusec1.Value))
+            .ForMember(dest => dest.Ciiusec2, opt => opt.MapFrom(src => src.RefEmpleador.Ciiusec2.Value))
+            .ForMember(dest => dest.GrupoCiiu, opt => opt.MapFrom(src => src.RefEmpleador.GrupoCiiu.Value))
+            .ForMember(dest => dest.VigenciaDesde, opt => opt.MapFrom(src => src.RefEmpleador.VigenciaDesde.Value))
+            .ForMember(dest => dest.VigenciaHasta, opt => opt.MapFrom(src => src.RefEmpleador.VigenciaHasta.Value))
+            .ForMember(dest => dest.ContratoNro, opt => opt.MapFrom(src => src.RefEmpleador.ContratoNro.Value))
+            .ForMember(dest => dest.Comentario, opt => opt.MapFrom(src => src.RefEmpleador.Comentario));
 
         CreateMap<RefEstablecimiento, EstablecimientoVm>()
             .ForMember(dest => dest.Localidad, opt => opt.MapFrom(src => src.SRTLocalidad.Nombre))
