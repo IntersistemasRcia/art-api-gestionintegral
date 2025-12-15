@@ -52,7 +52,15 @@ jobs:
           APP_POOL: ${{ secrets.APP_POOL }}
           BACKUP_DIR: ${{ secrets.BACKUP_DIR }}
         run: |
-          $publishDir = Join-Path (Get-Location) 'publish'
+          # Use explicit workspace publish path (expanded at workflow runtime)
+          $publishDir = '${{ github.workspace }}\publish'
+          try {
+            $publishDir = (Resolve-Path -Path $publishDir -ErrorAction Stop).ProviderPath
+          } catch {
+            Write-Host "ERROR: publish folder not found at $publishDir"
+            exit 1
+          }
+
           $sitePath = $env:SITE_PATH
           $siteName = $env:SITE_NAME
           $appPool = $env:APP_POOL
