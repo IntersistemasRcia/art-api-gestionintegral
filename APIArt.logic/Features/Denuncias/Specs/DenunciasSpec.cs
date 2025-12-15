@@ -9,7 +9,7 @@ namespace APIArt.logic.Features.Denuncias.Specs;
 public class DenunciasSpec : BaseSpecification<Denuncia>
 {
     public DenunciasSpec(DenunciasGetAllQuery query)
-        : base(x => x.Estado.HasValue && (int)x.Estado.Value == query.Estado)
+        : base(x => !query.Estado.HasValue || (int)x.Estado.Value == query.Estado)
     {
         AddInclude(x => x.Include(x => x.DenunciaCanalIngreso)!);
 

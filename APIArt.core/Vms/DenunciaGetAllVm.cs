@@ -14,5 +14,8 @@ public class DenunciaGetAllVm
 
     public string? EmpleadoNombre { get; set; }
 
+    public double EmpleadorCUIT { get; set; }
+    public string? EmpleadorRazonSocial { get; set; }
+    public int EmpleadorPoliza { get; set; }
     public string? Estado { get; set; }
 }

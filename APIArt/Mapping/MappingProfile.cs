@@ -87,7 +87,10 @@ public class MappingProfile : Profile
 
         CreateMap<Denuncia, DenunciaGetAllVm>()
             .ForMember(s => s.EmpleadoNombre, d => d.MapFrom(x => x.AfiNombre != null ? x.AfiNombre.Trim() : string.Empty))
-            .ForMember(s => s.EmpleadoCuil, d => d.MapFrom(x => x.AfiCuil));
+            .ForMember(s => s.EmpleadoCuil, d => d.MapFrom(x => x.AfiCuil))
+            .ForMember(s => s.EmpleadorCUIT, d => d.MapFrom(x => x.EmpCuit))
+            .ForMember(s => s.EmpleadorPoliza, d => d.MapFrom(x => x.EmpPoliza))
+            .ForMember(s => s.EmpleadorRazonSocial, d => d.MapFrom(x => x.EmpRazonSocial));
 
         CreateMap<RefPais, PaisVm>()
             .ForMember(s => s.Codigo, d => d.MapFrom(x => x.Interno));
