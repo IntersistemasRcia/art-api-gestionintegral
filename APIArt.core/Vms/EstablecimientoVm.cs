@@ -19,8 +19,9 @@ public class EstablecimientoVm
     public virtual string? Provincia { get; set; }
     public virtual int Codigo { get; set; }
     public virtual int Numero { get; set; }
+    public virtual string? Descripcion { get; set; }
     public virtual int CodEstabEmpresa { get; set; }
-    public virtual int CIIU { get; set; }
+	public virtual int CIIU { get; set; }
     public virtual int CIIU2 { get; set; }
 
     public int CP { get; set; }
