@@ -2,6 +2,7 @@
 using APIArt.core.Models.Denuncias;
 using APIArt.core.Models.FormulariosRAR;
 using APIArt.core.Models.FormulariosRGRL;
+using ArtApiGestionIntegral.core.Models.Denuncias;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
@@ -1163,6 +1164,10 @@ public partial class APIArtDbContext : DbContext
     public virtual DbSet<XC4> XC4s { get; set; }
 
     public virtual DbSet<XDeterminativa> XDeterminativas { get; set; }
+
+    public virtual DbSet<DenunciaContactoInicial> DenunciaContactoInicial { get; set; }
+
+    public virtual DbSet<DenunciaEstadoTrabajador> DenunciaEstadoTrabajador { get; set; }
 
     #endregion
 

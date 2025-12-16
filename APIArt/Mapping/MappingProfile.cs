@@ -10,6 +10,7 @@ using APIArt.logic.Features.FormulariosRAR.Commands.Update;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Create;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Patch;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Update;
+using ArtApiGestionIntegral.core.Vms;
 using AutoMapper;
 
 namespace APIArt.Mapping;
@@ -83,14 +84,27 @@ public class MappingProfile : Profile
 
         CreateMap<RefAgenteCausante, RefAgenteCausanteVm>();
 
-        CreateMap<Denuncia, DenunciaVm>();
+        CreateMap<Denuncia, DenunciaVm>()
+            .ForMember(s => s.Telefono, d => d.MapFrom(x => x.DenunciaContactoInicial.Telefono))
+            .ForMember(s => s.ApellidoNombres, d => d.MapFrom(x => x.DenunciaContactoInicial.ApellidoNombres))
+            .ForMember(s => s.RelacionConFamiliar, d => d.MapFrom(x => x.DenunciaContactoInicial.RelacionConFamiliar))
+            .ForMember(s => s.TipoDenuncia, d => d.MapFrom(x => x.DenunciaContactoInicial.TipoDenuncia))
+            .ForMember(s => s.TipoSiniestro, d => d.MapFrom(x => x.DenunciaContactoInicial.TipoSiniestro))
+            .ForMember(s => s.EstaConsciente, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.EstaConsciente))
+            .ForMember(s => s.Color, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.Color))
+            .ForMember(s => s.Habla, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.Habla))
+            .ForMember(s => s.Gravedad, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.Gravedad))
+            .ForMember(s => s.Respira, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.Respira))
+            .ForMember(s => s.Observaciones, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.Observaciones))
+            .ForMember(s => s.TieneHemorragia, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.TieneHemorragia))
+            .ForMember(s => s.ContextoDenuncia, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.ContextoDenuncia));
 
         CreateMap<Denuncia, DenunciaGetAllVm>()
             .ForMember(s => s.EmpleadoNombre, d => d.MapFrom(x => x.AfiNombre != null ? x.AfiNombre.Trim() : string.Empty))
             .ForMember(s => s.EmpleadoCuil, d => d.MapFrom(x => x.AfiCuil))
             .ForMember(s => s.EmpleadorCUIT, d => d.MapFrom(x => x.EmpCuit))
             .ForMember(s => s.EmpleadorPoliza, d => d.MapFrom(x => x.EmpPoliza))
-            .ForMember(s => s.EmpleadorRazonSocial, d => d.MapFrom(x => x.EmpRazonSocial));
+            .ForMember(s => s.EmpleadorRazonSocial, d => d.MapFrom(x => x.EmpRazonSocial));            
 
         CreateMap<RefPais, PaisVm>()
             .ForMember(s => s.Codigo, d => d.MapFrom(x => x.Interno));
@@ -107,6 +121,8 @@ public class MappingProfile : Profile
         CreateMap<RefRoam, RoamVm>();
 
         CreateMap<EmpleadorTrabajador, EmpleadorTrabajadorVm>();
+
+        CreateMap<DenunciaSiniestro, DenunciaSiniestroVm>();
 
         #endregion
 

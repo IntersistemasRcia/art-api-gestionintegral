@@ -3,6 +3,7 @@ using APIArt.core.Exceptions;
 using APIArt.core.Helpers;
 using APIArt.core.Models.Denuncias;
 using APIArt.core.Vms;
+using APIArt.logic.Features.Denuncias.Specs;
 using AutoMapper;
 using MediatR;
 
@@ -21,7 +22,7 @@ public class DenunciasGetByIdHandler : IRequestHandler<DenunciasGetByIdQuery, De
 
     public async Task<DenunciaVm> Handle(DenunciasGetByIdQuery request, CancellationToken cancellationToken)
     {
-        var record = await unitOfWork.Repository<Denuncia>().GetFirstOrDefaultAsync(request.Interno);
+        var record = await unitOfWork.Repository<Denuncia>().GetFirstOrDefaultAsync(new DenunciasSpec(request.Interno));
         if (record == null)
         {
             throw new NotFoundException("No se encontraro Denuncia");
