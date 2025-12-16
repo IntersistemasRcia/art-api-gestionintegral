@@ -1,4 +1,5 @@
 ﻿using APIArt.core.Models.Common;
+using ArtApiGestionIntegral.core.Models.Denuncias;
 
 namespace APIArt.core.Models.Denuncias;
 
@@ -151,6 +152,10 @@ public partial class Denuncia : AuditableModel
     public int DenunciaCanalIngresoInterno { get; set; }
 
     public DenunciaCanalIngreso? DenunciaCanalIngreso { get; set; }
+
+    public DenunciaEstadoTrabajador DenunciaEstadoTrabajador { get; set; } = new DenunciaEstadoTrabajador();
+
+    public DenunciaContactoInicial DenunciaContactoInicial { get; set; } = new DenunciaContactoInicial();
 
     public List<DenunciaSiniestro>? DenunciaSiniestros { get; set; }
 }

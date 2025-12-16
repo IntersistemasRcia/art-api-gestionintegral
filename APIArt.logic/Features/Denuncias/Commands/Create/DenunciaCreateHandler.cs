@@ -30,21 +30,38 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
 
             record.DenunciaNro = last.DenunciaNro + 1;
             record.DenunciaSiniestros = new List<DenunciaSiniestro>
-                    {
-                    new DenunciaSiniestro
-                    {
-                        Denuncia = record.DenunciaNro.Value,
-                        Descripcion = request.Descripcion,
-                        SiniestroFecha = DateTimeHelper.ToClarionDate(request.FechaHoraSiniestro),
-                        SiniestroHora = DateTimeHelper.ToClarionTime(request.FechaHoraSiniestro),
-                        EnViaPublica = request.EnViaPublica,
-                        Roam = request.Roam,
-                        RoamNumero = request.RoamNumero,
-                        RoamAnio = (short) request.RoamAnio,
-                        RoamInterno = (short)request.RoamInterno,
-                        Estado = "Pendiente"
-                    }
-                    };
+            {
+                new DenunciaSiniestro
+                {
+                    Denuncia = record.DenunciaNro.Value,
+                    Descripcion = request.Descripcion,
+                    SiniestroFecha = DateTimeHelper.ToClarionDate(request.FechaHoraSiniestro),
+                    SiniestroHora = DateTimeHelper.ToClarionTime(request.FechaHoraSiniestro),
+                    EnViaPublica = request.EnViaPublica,
+                    Roam = request.Roam,
+                    RoamNumero = request.RoamNumero,
+                    RoamAnio = (short) request.RoamAnio,
+                    RoamInterno = (short)request.RoamInterno,
+                    Estado = "Pendiente"
+                }
+            };
+
+            //Contacto inicial
+            record.DenunciaContactoInicial.Telefono = request.Telefono;
+            record.DenunciaContactoInicial.ApellidoNombres = request.ApellidoNombres;
+            record.DenunciaContactoInicial.RelacionConFamiliar = request.RelacionConFamiliar;
+            record.DenunciaContactoInicial.TipoDenuncia = request.TipoDenuncia;
+            record.DenunciaContactoInicial.TipoSiniestro = request.TipoSiniestro;
+
+            //Estado Trabajador
+            record.DenunciaEstadoTrabajador.ContextoDenuncia = request.ContextoDenuncia;
+            record.DenunciaEstadoTrabajador.EstaConsciente = request.EstaConsciente;
+            record.DenunciaEstadoTrabajador.Color = request.Color;
+            record.DenunciaEstadoTrabajador.Habla = request.Habla;
+            record.DenunciaEstadoTrabajador.Gravedad = request.Gravedad;
+            record.DenunciaEstadoTrabajador.Respira = request.Respira;
+            record.DenunciaEstadoTrabajador.Observaciones = request.Observaciones;
+            record.DenunciaEstadoTrabajador.TieneHemorragia = request.TieneHemorragia;
 
             await unitOfWork.Repository<Denuncia>().AddAsync(record);
 

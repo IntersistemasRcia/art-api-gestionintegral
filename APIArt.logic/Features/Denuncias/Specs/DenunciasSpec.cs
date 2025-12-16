@@ -1,6 +1,5 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Models.Denuncias;
-using APIArt.core.Models.FormulariosRAR;
 using APIArt.core.Specification;
 using APIArt.logic.Features.Denuncias.Queries.GetAll;
 using Microsoft.EntityFrameworkCore;
@@ -55,5 +54,14 @@ public class DenunciasSpec : BaseSpecification<Denuncia>
             if (orderSet.Count > 0)
                 Order = orderSet;
         }
+    }
+
+    public DenunciasSpec(int interno)
+        : base(x => x.Interno == interno)
+    {
+        AddInclude(x => x.Include(x => x.DenunciaSiniestros)!);
+        AddInclude(x => x.Include(x => x.DenunciaCanalIngreso)!);
+        AddInclude(x => x.Include(x => x.DenunciaContactoInicial)!);
+        AddInclude(x => x.Include(x => x.DenunciaEstadoTrabajador)!);
     }
 }
