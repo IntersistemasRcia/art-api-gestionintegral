@@ -26,7 +26,7 @@ public partial class APIArtDbContext : DbContext
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         //var userId = httpContextAccessor.HttpContext?.User?.Claims?.FirstOrDefault(x => x.Type == "userId")?.Value ?? "Sin Datos";
-        var userId = _httpContextAccessor.HttpContext?.Items["User"]?.ToString() ?? "Sin Datos";
+        var userId = _httpContextAccessor?.HttpContext?.Items["User"]?.ToString() ?? "Sin Datos";
 
         foreach (var entry in ChangeTracker.Entries<AuditableModel>())
         {
