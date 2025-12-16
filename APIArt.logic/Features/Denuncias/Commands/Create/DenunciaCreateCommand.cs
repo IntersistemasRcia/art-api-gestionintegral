@@ -148,6 +148,8 @@ public class DenunciaCreateCommand : IRequest<DenunciaVm>
 
     public int Estado { get; set; } = 0;
 
+    public int DenunciaCanalIngresoInterno { get; set; }
+
     //DenunciaSiniestro
     public string? Descripcion { get; set; }
 

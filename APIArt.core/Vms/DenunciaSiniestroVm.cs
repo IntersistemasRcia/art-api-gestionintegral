@@ -25,6 +25,4 @@ public class DenunciaSiniestroVm
     public int? SiniestroFecha { get; set; }
 
     public int? SiniestroHora { get; set; }
-
-    public string? TipoAccidente { get; set; }
 }

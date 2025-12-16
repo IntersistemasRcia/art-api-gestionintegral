@@ -145,5 +145,53 @@ public class DenunciaPutCommand : IRequest<DenunciaVm>
 
     public byte? AvisoTrabajadorFueraNomina { get; set; }
 
-    public bool? AvisoEmpleadorSinContratoVigente { get; set; }    
+    public bool? AvisoEmpleadorSinContratoVigente { get; set; }
+
+    public int DenunciaCanalIngresoInterno { get; set; }
+
+    //DenunciaSiniestro
+    public string? Descripcion { get; set; }
+
+    public DateTime FechaHoraSiniestro { get; set; }
+
+    public string? EnViaPublica { get; set; }
+
+    public string? Roam { get; set; }
+
+    public int RoamNumero { get; set; }
+
+    public int RoamInterno { get; set; }
+
+    public int RoamAnio { get; set; }
+
+    public string? TipoAccidente { get; set; }
+
+    //DenunciaContectoInicial
+    public string? Telefono { get; set; }
+
+    public string? ApellidoNombres { get; set; }
+
+    public string? RelacionConFamiliar { get; set; }
+
+    public string? TipoDenuncia { get; set; }
+
+    public string? TipoSiniestro { get; set; }
+
+
+    //DenunciaEstadoTrabajador
+    public string? EstaConsciente { get; set; }
+
+    public string? Color { get; set; }
+
+    public string? Habla { get; set; }
+
+    public string? Gravedad { get; set; }
+
+    public string? Respira { get; set; }
+
+    public string? Observaciones { get; set; }
+
+    public string? TieneHemorragia { get; set; }
+
+    public string? ContextoDenuncia { get; set; }
 }

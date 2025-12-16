@@ -151,23 +151,7 @@ public class DenunciaVm
     public DenunciaEstadoEnum? Estado { get; set; }
 
     public int DenunciaCanalIngresoInterno { get; set; }
-
-    //Denuncia Siniestro
-    public string? Descripcion { get; set; }
-
-    public DateTime FechaHoraSiniestro { get; set; }
-
-    public string? EnViaPublica { get; set; }
-
-    public string? Roam { get; set; }
-
-    public int RoamNumero { get; set; }
-
-    public int RoamInterno { get; set; }
-
-    public int RoamAnio { get; set; }
-
-
+    
     //DenunciaContectoInicial
     public string? Telefono { get; set; }
 
