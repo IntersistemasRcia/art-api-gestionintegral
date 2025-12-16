@@ -1,12 +1,16 @@
 ﻿using APIArt.core.Vms;
 using MediatR;
+using System.Text.Json.Serialization;
 
-namespace ArtApiGestionIntegral.logic.Features.Denuncias.Commands.Put;
+namespace ArtApiGestionIntegral.logic.Features.Denuncias.Commands.Update;
 
-public class DenunciaPutCommand : IRequest<DenunciaVm>
+public class DenunciaUpdateCommand : IRequest<DenunciaVm>
 {
+    [JsonIgnore]
     public int Interno { get; set; }
+
     public int DenunciaNro { get; set; }
+
     public double? SiniestroNro { get; set; }
 
     public string? SiniestroTipo { get; set; }
@@ -165,6 +169,8 @@ public class DenunciaPutCommand : IRequest<DenunciaVm>
     public int RoamAnio { get; set; }
 
     public string? TipoAccidente { get; set; }
+
+    public string? EstadoDenunciaSiniestro { get; set; }
 
     //DenunciaContectoInicial
     public string? Telefono { get; set; }

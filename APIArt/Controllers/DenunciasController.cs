@@ -1,7 +1,9 @@
 ﻿using APIArt.core.Vms;
 using APIArt.logic.Features.Denuncias.Commands.Create;
+using APIArt.logic.Features.Denuncias.Commands.Patch;
 using APIArt.logic.Features.Denuncias.Queries.GetAll;
 using APIArt.logic.Features.Denuncias.Queries.GetById;
+using ArtApiGestionIntegral.logic.Features.Denuncias.Commands.Update;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -37,5 +39,21 @@ public class DenunciasController : BaseApiController
     {
         var result = await _mediator.Send(command);
         return CreatedAtRoute("GetDenunciaById", new { id = result.Interno }, result);
+    }   
+
+    [HttpPut("{id}")]
+    public async Task<ActionResult<DenunciaVm>> UpdateAsync(int id, [FromBody] DenunciaUpdateCommand command)
+    {
+        command.Interno = id;
+
+        var result = await _mediator.Send(command);
+        return Ok(result);
+    }
+
+    [HttpPatch]
+    public async Task<ActionResult<DenunciaVm>> PatchAsync([FromBody] DenunciaPatchCommand command)
+    {
+        var result = await _mediator.Send(command);
+        return Ok(result);
     }
 }
