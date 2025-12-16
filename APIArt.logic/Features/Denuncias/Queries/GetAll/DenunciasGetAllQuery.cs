@@ -10,4 +10,6 @@ public class DenunciasGetAllQuery : IRequest<Pagination<DenunciaGetAllVm>>, IPag
     // Paginación (implementa IPagination)
     public int PageIndex { get; set; } = IPagination.DefaultPageIndex;
     public int PageSize { get; set; } = IPagination.DefaultPageSize;
+
+    public string? OrderBy { get; set; }
 }

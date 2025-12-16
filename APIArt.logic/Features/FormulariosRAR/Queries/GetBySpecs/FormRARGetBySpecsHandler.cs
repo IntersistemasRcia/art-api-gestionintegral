@@ -37,7 +37,7 @@ public class ForRARGetBySpecsHandler : IRequestHandler<FormRARGetBySpecsQuery, P
         if (list == null || !list.Any())
             throw new NotFoundException("No se encontraron Formularios RAR");
 
-        var data = mapper.Map<List<FormularioRARVm>>(list.OrderByDescending(x => x.FechaCreacion));
+        var data = mapper.Map<List<FormularioRARVm>>(list);
 
         return new Pagination<FormularioRARVm>
         {

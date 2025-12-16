@@ -17,7 +17,7 @@ public class FormRARSpec : BaseSpecification<FormularioRAR>
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!.ThenInclude(x => x.RefEmpleador));
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);
-        
+
         Pagination = new ISpecification<FormularioRAR>.PaginationDetails
         {
             Skip = (query.PageIndex - 1) * query.PageSize,

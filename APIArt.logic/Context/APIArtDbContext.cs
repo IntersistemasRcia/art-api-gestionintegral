@@ -1126,6 +1126,8 @@ public partial class APIArtDbContext : DbContext
 
     #endregion
 
+    #region Configurations
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.UseCollation("Modern_Spanish_CI_AS");
@@ -14731,6 +14733,8 @@ public partial class APIArtDbContext : DbContext
 
         //OnModelCreatingPartial(modelBuilder);
         base.OnModelCreating(modelBuilder);
+
+        #endregion
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
