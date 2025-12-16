@@ -1,0 +1,90 @@
+﻿using APIArt.core.Contracts;
+using APIArt.core.Models.Denuncias;
+using APIArt.core.Vms;
+using APIArt.logic.Features.Denuncias.Commands.Create;
+using APIArt.logic.Helpers;
+using AutoMapper;
+using MediatR;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ArtApiGestionIntegral.logic.Features.Denuncias.Commands.Update;
+
+public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, DenunciaVm>
+{
+    private readonly IUnitOfWork unitOfWork;
+    private readonly IMapper mapper;
+
+    public DenunciaUpdateHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    {
+        this.unitOfWork = unitOfWork;
+        this.mapper = mapper;
+    }
+
+    public async Task<DenunciaVm> Handle(DenunciaUpdateCommand request, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var record = await unitOfWork.Repository<Denuncia>().GetFirstOrDefaultAsync(request.Interno);
+            if (record == null)
+            {
+                throw new KeyNotFoundException($"Denuncia no encontrada {request.Interno}");
+            }
+
+            mapper.Map(request, record);
+
+            await unitOfWork.BeginTransactionAsync();
+
+            record.DenunciaNro = request.DenunciaNro;
+
+            //Denuncia Siniestro
+            var denunciaSiniestro = new DenunciaSiniestro
+            {
+                Denuncia = record.DenunciaNro.Value,
+                Descripcion = request.Descripcion,
+                SiniestroFecha = DateTimeHelper.ToClarionDate(request.FechaHoraSiniestro),
+                SiniestroHora = DateTimeHelper.ToClarionTime(request.FechaHoraSiniestro),
+                EnViaPublica = request.EnViaPublica,
+                Roam = request.Roam,
+                RoamNumero = request.RoamNumero,
+                RoamAnio = (short)request.RoamAnio,
+                RoamInterno = (short)request.RoamInterno,
+                Estado = request.EstadoDenunciaSiniestro,
+            };
+            record.DenunciaSiniestros[0] = denunciaSiniestro;
+
+            //Contacto inicial
+            record.DenunciaContactoInicial.Telefono = request.Telefono;
+            record.DenunciaContactoInicial.ApellidoNombres = request.ApellidoNombres;
+            record.DenunciaContactoInicial.RelacionConFamiliar = request.RelacionConFamiliar;
+            record.DenunciaContactoInicial.TipoDenuncia = request.TipoDenuncia;
+            record.DenunciaContactoInicial.TipoSiniestro = request.TipoSiniestro;
+
+            //Estado Trabajador
+            record.DenunciaEstadoTrabajador.ContextoDenuncia = request.ContextoDenuncia;
+            record.DenunciaEstadoTrabajador.EstaConsciente = request.EstaConsciente;
+            record.DenunciaEstadoTrabajador.Color = request.Color;
+            record.DenunciaEstadoTrabajador.Habla = request.Habla;
+            record.DenunciaEstadoTrabajador.Gravedad = request.Gravedad;
+            record.DenunciaEstadoTrabajador.Respira = request.Respira;
+            record.DenunciaEstadoTrabajador.Observaciones = request.Observaciones;
+            record.DenunciaEstadoTrabajador.TieneHemorragia = request.TieneHemorragia;
+
+            unitOfWork.Repository<Denuncia>().UpdateAsync(record);
+
+            await unitOfWork.CommitAsync();
+
+            return mapper.Map<DenunciaVm>(record);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.InnerException?.Message);
+            throw;
+        }
+
+
+    }
+}
