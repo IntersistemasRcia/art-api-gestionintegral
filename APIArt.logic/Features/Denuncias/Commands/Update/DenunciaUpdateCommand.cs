@@ -172,32 +172,42 @@ public class DenunciaUpdateCommand : IRequest<DenunciaVm>
 
     public string? EstadoDenunciaSiniestro { get; set; }
 
-    //DenunciaContectoInicial
-    public string? Telefono { get; set; }
+    //DenunciaContactoInicial
+    public string? ConIniTelefono { get; set; }
 
-    public string? ApellidoNombres { get; set; }
+    public string? ConIniApellidoNombres { get; set; }
 
-    public string? RelacionConFamiliar { get; set; }
+    public string? ConIniRelacionConFamiliar { get; set; }
 
-    public string? TipoDenuncia { get; set; }
+    public string? ConIniTipoDenuncia { get; set; }
 
-    public string? TipoSiniestro { get; set; }
+    public string? ConIniTipoSiniestro { get; set; }
+
+    public int ConIniCodLocalidad { get; set; }
+
+    public string? ConIniCodPostal { get; set; }
+
+    public string? ConIniLocalidad { get; set; }
 
 
     //DenunciaEstadoTrabajador
-    public string? EstaConsciente { get; set; }
+    public string? EstTrabEstaConsciente { get; set; }
 
-    public string? Color { get; set; }
+    public string? EstTrabColor { get; set; }
 
-    public string? Habla { get; set; }
+    public string? EstTrabHabla { get; set; }
 
-    public string? Gravedad { get; set; }
+    public string? EstTrabGravedad { get; set; }
 
-    public string? Respira { get; set; }
+    public string? EstTrabRespira { get; set; }
 
-    public string? Observaciones { get; set; }
+    public string? EstTrabObservaciones { get; set; }
 
-    public string? TieneHemorragia { get; set; }
+    public string? EstTrabTieneHemorragia { get; set; }
 
-    public string? ContextoDenuncia { get; set; }
+    public string? EstTrabContextoDenuncia { get; set; }
+
+    public string? EstTrabVerificaContactoInicial { get; set; }
+
+    public string? EstTrabPrestadorTraslado { get; set; }
 }

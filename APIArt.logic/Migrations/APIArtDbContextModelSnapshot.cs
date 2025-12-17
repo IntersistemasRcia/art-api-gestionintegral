@@ -31086,6 +31086,13 @@ namespace APIArt.logic.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<int>("CodLocalidad")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CodPostal")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -31103,6 +31110,10 @@ namespace APIArt.logic.Migrations
 
                     b.Property<int>("InternoDenuncia")
                         .HasColumnType("int");
+
+                    b.Property<string>("Localidad")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<string>("RelacionConFamiliar")
                         .HasMaxLength(100)
@@ -31182,6 +31193,9 @@ namespace APIArt.logic.Migrations
                     b.Property<string>("Observaciones")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("PrestadorTraslado")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Respira")
                         .HasMaxLength(2)
                         .HasColumnType("nvarchar(2)");
@@ -31194,6 +31208,9 @@ namespace APIArt.logic.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("VerificaContactoInicial")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Interno");
