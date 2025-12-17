@@ -35,6 +35,8 @@ public class DenunciasController : BaseApiController
     }
 
     [HttpPost]
+    [ProducesResponseType(typeof(IReadOnlyList<AfiliadoVm>), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<DenunciaVm>> CreateAsync([FromBody] DenunciaCreateCommand command)
     {
         var result = await _mediator.Send(command);
