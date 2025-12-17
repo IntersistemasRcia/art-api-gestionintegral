@@ -4,6 +4,7 @@ using APIArt.core.Models.FormulariosRAR;
 using APIArt.core.Models.FormulariosRGRL;
 using APIArt.core.Vms;
 using APIArt.logic.Features.Denuncias.Commands.Create;
+using APIArt.logic.Features.Denuncias.Commands.Patch;
 using APIArt.logic.Features.FormulariosRAR.Commands.Create;
 using APIArt.logic.Features.FormulariosRAR.Commands.Patch;
 using APIArt.logic.Features.FormulariosRAR.Commands.Update;
@@ -11,6 +12,7 @@ using APIArt.logic.Features.FormulariosRGRL.Commands.Create;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Patch;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Update;
 using ArtApiGestionIntegral.core.Vms;
+using ArtApiGestionIntegral.logic.Features.Denuncias.Commands.Update;
 using AutoMapper;
 
 namespace APIArt.Mapping;
@@ -153,6 +155,10 @@ public class MappingProfile : Profile
         CreateMap<RespuestaResponsableUpdateCommand, RespuestaResponsable>();
 
         CreateMap<DenunciaCreateCommand, Denuncia>();
+
+        CreateMap<DenunciaUpdateCommand, Denuncia>();
+
+        CreateMap<DenunciaPatchCommand, Denuncia>();
 
         #endregion
 

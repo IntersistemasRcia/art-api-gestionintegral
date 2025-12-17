@@ -54,7 +54,10 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
                 RoamInterno = (short)request.RoamInterno,
                 Estado = request.EstadoDenunciaSiniestro,
             };
-            record.DenunciaSiniestros[0] = denunciaSiniestro;
+
+            record.DenunciaSiniestros = (await unitOfWork.Repository<DenunciaSiniestro>().GetAllAsync(d => d.Denuncia == record.DenunciaNro)).ToList();
+            if (record.DenunciaSiniestros.Any())
+                record.DenunciaSiniestros[0] = denunciaSiniestro;
 
             //Contacto inicial
             record.DenunciaContactoInicial.Telefono = request.Telefono;
