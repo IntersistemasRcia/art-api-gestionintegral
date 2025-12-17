@@ -153,9 +153,9 @@ public partial class Denuncia : AuditableModel
 
     public DenunciaCanalIngreso? DenunciaCanalIngreso { get; set; }
 
-    public DenunciaEstadoTrabajador DenunciaEstadoTrabajador { get; set; } = new DenunciaEstadoTrabajador();
+    public DenunciaEstadoTrabajador? DenunciaEstadoTrabajador { get; set; }
 
-    public DenunciaContactoInicial DenunciaContactoInicial { get; set; } = new DenunciaContactoInicial();
+    public DenunciaContactoInicial? DenunciaContactoInicial { get; set; }
 
     public List<DenunciaSiniestro>? DenunciaSiniestros { get; set; }
 }

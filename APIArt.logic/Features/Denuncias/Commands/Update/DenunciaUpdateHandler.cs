@@ -3,6 +3,7 @@ using APIArt.core.Models.Denuncias;
 using APIArt.core.Vms;
 using APIArt.logic.Features.Denuncias.Commands.Create;
 using APIArt.logic.Helpers;
+using ArtApiGestionIntegral.core.Models.Denuncias;
 using AutoMapper;
 using MediatR;
 using System;
@@ -36,8 +37,6 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
 
             mapper.Map(request, record);
 
-            await unitOfWork.BeginTransactionAsync();
-
             record.DenunciaNro = request.DenunciaNro;
 
             //Denuncia Siniestro
@@ -60,26 +59,36 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
                 record.DenunciaSiniestros[0] = denunciaSiniestro;
 
             //Contacto inicial
-            record.DenunciaContactoInicial.Telefono = request.ConIniTelefono;
-            record.DenunciaContactoInicial.ApellidoNombres = request.ConIniApellidoNombres;
-            record.DenunciaContactoInicial.RelacionConFamiliar = request.ConIniRelacionConFamiliar;
-            record.DenunciaContactoInicial.TipoDenuncia = request.ConIniTipoDenuncia;
-            record.DenunciaContactoInicial.TipoSiniestro = request.ConIniTipoSiniestro;
-            record.DenunciaContactoInicial.CodLocalidad = request.ConIniCodLocalidad;
-            record.DenunciaContactoInicial.CodPostal = request.ConIniCodPostal;
-            record.DenunciaContactoInicial.Localidad = request.ConIniLocalidad;
+            record.DenunciaContactoInicial = await unitOfWork.Repository<DenunciaContactoInicial>().GetFirstOrDefaultAsync(x => x.InternoDenuncia == record.Interno);
+            if (record.DenunciaContactoInicial != null)
+            {
+                record.DenunciaContactoInicial.Telefono = request.ConIniTelefono;
+                record.DenunciaContactoInicial.ApellidoNombres = request.ConIniApellidoNombres;
+                record.DenunciaContactoInicial.RelacionConFamiliar = request.ConIniRelacionConFamiliar;
+                record.DenunciaContactoInicial.TipoDenuncia = request.ConIniTipoDenuncia;
+                record.DenunciaContactoInicial.TipoSiniestro = request.ConIniTipoSiniestro;
+                record.DenunciaContactoInicial.CodLocalidad = request.ConIniCodLocalidad;
+                record.DenunciaContactoInicial.CodPostal = request.ConIniCodPostal;
+                record.DenunciaContactoInicial.Localidad = request.ConIniLocalidad;
+            }
+            
 
             //Estado Trabajador
-            record.DenunciaEstadoTrabajador.ContextoDenuncia = request.EstTrabContextoDenuncia;
-            record.DenunciaEstadoTrabajador.EstaConsciente = request.EstTrabEstaConsciente;
-            record.DenunciaEstadoTrabajador.Color = request.EstTrabColor;
-            record.DenunciaEstadoTrabajador.Habla = request.EstTrabHabla;
-            record.DenunciaEstadoTrabajador.Gravedad = request.EstTrabGravedad;
-            record.DenunciaEstadoTrabajador.Respira = request.EstTrabRespira;
-            record.DenunciaEstadoTrabajador.Observaciones = request.EstTrabObservaciones;
-            record.DenunciaEstadoTrabajador.TieneHemorragia = request.EstTrabTieneHemorragia;
-            record.DenunciaEstadoTrabajador.VerificaContactoInicial = request.EstTrabVerificaContactoInicial;
-            record.DenunciaEstadoTrabajador.PrestadorTraslado = request.EstTrabPrestadorTraslado;
+            record.DenunciaEstadoTrabajador = await unitOfWork.Repository<DenunciaEstadoTrabajador>().GetFirstOrDefaultAsync(x => x.InternoDenuncia == record.Interno);
+            if (record.DenunciaEstadoTrabajador != null)
+            {
+                record.DenunciaEstadoTrabajador.ContextoDenuncia = request.EstTrabContextoDenuncia;
+                record.DenunciaEstadoTrabajador.EstaConsciente = request.EstTrabEstaConsciente;
+                record.DenunciaEstadoTrabajador.Color = request.EstTrabColor;
+                record.DenunciaEstadoTrabajador.Habla = request.EstTrabHabla;
+                record.DenunciaEstadoTrabajador.Gravedad = request.EstTrabGravedad;
+                record.DenunciaEstadoTrabajador.Respira = request.EstTrabRespira;
+                record.DenunciaEstadoTrabajador.Observaciones = request.EstTrabObservaciones;
+                record.DenunciaEstadoTrabajador.TieneHemorragia = request.EstTrabTieneHemorragia;
+                record.DenunciaEstadoTrabajador.VerificaContactoInicial = request.EstTrabVerificaContactoInicial;
+                record.DenunciaEstadoTrabajador.PrestadorTraslado = request.EstTrabPrestadorTraslado;
+            }
+            
 
             unitOfWork.Repository<Denuncia>().UpdateAsync(record);
 
