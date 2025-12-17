@@ -28,4 +28,8 @@ public class DenunciaEstadoTrabajador : AuditableModel
     public string? TieneHemorragia { get; set; }
 
     public string? ContextoDenuncia { get; set; }
+
+    public string? VerificaContactoInicial { get; set; }
+
+    public string? PrestadorTraslado { get; set; }
 }

@@ -21,4 +21,12 @@ public class DenunciaContactoInicial : AuditableModel
 
     [StringLength(100)]
     public string? TipoSiniestro { get; set; }
+
+    public int CodLocalidad { get; set; }
+
+    [StringLength(20)]
+    public string? CodPostal { get; set; }
+
+    [StringLength(200)]
+    public string? Localidad { get; set; }
 }
