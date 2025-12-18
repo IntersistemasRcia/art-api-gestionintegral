@@ -6,6 +6,7 @@ namespace APIArt.logic.Features.Denuncias.Queries.GetAll;
 
 public class DenunciasGetAllQuery : IRequest<Pagination<DenunciaGetAllVm>>, IPagination
 {
+    public long EmpCuit { get; set; }
     public int? Estado { get; set; }
     // Paginación (implementa IPagination)
     public int PageIndex { get; set; } = IPagination.DefaultPageIndex;
