@@ -10,6 +10,10 @@ permissions:
 
 jobs:
   build-and-deploy:
+    if: >
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/develop' &&
+      !contains(github.event.head_commit.message, 'from master')
     runs-on: [self-hosted, windows, art-api-develop]
     env:
       DOTNET_VERSION: '9.0.x'
