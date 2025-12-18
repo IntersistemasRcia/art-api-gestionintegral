@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build-and-deploy:
-    runs-on: [self-hosted, windows, art-api-auth-test]
+    runs-on: [self-hosted, windows, art-api-test]
     env:
       DOTNET_VERSION: '9.0.x'
       BUILD_CONFIGURATION: 'Release'
