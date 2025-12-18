@@ -23,4 +23,14 @@ public class AfiliadosController : BaseApiController
 
         return Ok(result);
     }
+
+    [HttpGet("CUIL2")]
+    [ProducesResponseType(typeof(IReadOnlyList<AfiliadoVm>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetByCUIL2Async([FromQuery] AfiliadosGetByCUILQuery query)
+    {
+        var result = await _mediator.Send(query);
+
+        return Ok(result);
+    }
 }
