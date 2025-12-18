@@ -11,6 +11,7 @@ using APIArt.logic.Features.FormulariosRAR.Commands.Update;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Create;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Patch;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Update;
+using APIArt.logic.Helpers;
 using ArtApiGestionIntegral.core.Vms;
 using ArtApiGestionIntegral.logic.Features.Denuncias.Commands.Update;
 using AutoMapper;
@@ -129,7 +130,8 @@ public class MappingProfile : Profile
 
         CreateMap<EmpleadorTrabajador, EmpleadorTrabajadorVm>();
 
-        CreateMap<DenunciaSiniestro, DenunciaSiniestroVm>();
+        CreateMap<DenunciaSiniestro, DenunciaSiniestroVm>()
+            .ForMember(s => s.FechaHoraSiniestro, d => d.MapFrom(x => DateTimeHelper.FromClarionDateTime(x.SiniestroFecha.Value, x.SiniestroHora.Value)));
 
         #endregion
 
