@@ -4,7 +4,7 @@ using APIArt.core.Vms;
 using AutoMapper;
 using MediatR;
 
-namespace APIArt.logic.Features.Prestadores.Queries;
+namespace ArtApiGestionIntegral.logic.Features.Prestadores.Queries.GetByRazonSocial;
 
 public class PrestadoresGetByRazonSocialHandler : IRequestHandler<PrestadoresGetByRazonSocialQuery, IReadOnlyCollection<PrestadorVm>>
 {

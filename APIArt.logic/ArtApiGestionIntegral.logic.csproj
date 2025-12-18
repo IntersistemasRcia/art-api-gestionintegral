@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="EntityFramework" Version="6.5.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.11" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.9">
       <PrivateAssets>all</PrivateAssets>
@@ -28,7 +28,6 @@
     <Folder Include="Features\Empleadores\" />
     <Folder Include="Features\Localidades\Queries\GetAll\" />
     <Folder Include="Features\Localidades\Queries\GetByCodigo\" />
-    <Folder Include="Features\Localidades\Queries\GetByNombre\" />
     <Folder Include="Features\TiposFormulariosRGRL\Commands\" />
     <Folder Include="Features\TiposFormulariosRGRL\Queries\GetById\" />
     <Folder Include="Features\Secciones\" />

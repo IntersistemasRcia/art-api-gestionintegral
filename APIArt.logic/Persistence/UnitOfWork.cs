@@ -5,7 +5,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Configuration;
 using System.Collections;
-using System.Data.Entity;
 
 namespace APIArt.logic.Persistence;
 

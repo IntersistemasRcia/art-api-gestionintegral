@@ -146,7 +146,7 @@ public partial class Denuncia : AuditableModel
 
     public bool? AvisoEmpleadorSinContratoVigente { get; set; }
 
-    public DenunciaEstadoEnum? Estado { get; set; }
+    public DenunciaEstadoEnum? Estado { get; set; } = 0;
 
     public int DenunciaCanalIngresoInterno { get; set; }
 

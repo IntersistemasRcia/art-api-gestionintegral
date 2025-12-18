@@ -18,7 +18,7 @@ namespace APIArt.logic.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .UseCollation("Modern_Spanish_CI_AS")
-                .HasAnnotation("ProductVersion", "9.0.9")
+                .HasAnnotation("ProductVersion", "9.0.11")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -339,6 +339,9 @@ namespace APIArt.logic.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
 
+                    b.Property<double?>("CUIL")
+                        .HasColumnType("float");
+
                     b.Property<int?>("CodLocalidadPostal")
                         .HasColumnType("int");
 
@@ -352,9 +355,6 @@ namespace APIArt.logic.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nchar(500)")
                         .IsFixedLength();
-
-                    b.Property<double?>("Cuil")
-                        .HasColumnType("float");
 
                     b.Property<double?>("DocNumero")
                         .HasColumnType("float");
@@ -433,9 +433,11 @@ namespace APIArt.logic.Migrations
                     b.HasKey("Interno")
                         .HasName("PorInternoAfiliadoDatos");
 
-                    b.HasIndex(new[] { "Cuil" }, "Afi_PorCUIL")
+                    b.HasIndex("Nacionalidad");
+
+                    b.HasIndex(new[] { "CUIL" }, "Afi_PorCUIL")
                         .IsUnique()
-                        .HasFilter("[Cuil] IS NOT NULL");
+                        .HasFilter("[CUIL] IS NOT NULL");
 
                     b.ToTable("AfiliadoDatos", t =>
                         {
@@ -1464,25 +1466,6 @@ namespace APIArt.logic.Migrations
                         .IsUnique();
 
                     b.ToTable("AutTarea", (string)null);
-                });
-
-            modelBuilder.Entity("APIArt.core.Models.Aux", b =>
-                {
-                    b.Property<double?>("Aux1")
-                        .HasColumnType("float");
-
-                    b.Property<string>("Aux2")
-                        .HasMaxLength(100)
-                        .HasColumnType("nchar(100)")
-                        .IsFixedLength();
-
-                    b.Property<double?>("Aux3")
-                        .HasColumnType("float");
-
-                    b.Property<double?>("Aux4")
-                        .HasColumnType("float");
-
-                    b.ToTable("Aux", (string)null);
                 });
 
             modelBuilder.Entity("APIArt.core.Models.AvisoObra", b =>
@@ -4770,15 +4753,15 @@ namespace APIArt.logic.Migrations
                         .HasColumnName("ROAM")
                         .IsFixedLength();
 
-                    b.Property<short?>("Roamanio")
+                    b.Property<short?>("RoamAnio")
                         .HasColumnType("smallint")
                         .HasColumnName("ROAMAnio");
 
-                    b.Property<short?>("Roaminterno")
+                    b.Property<short?>("RoamInterno")
                         .HasColumnType("smallint")
                         .HasColumnName("ROAMInterno");
 
-                    b.Property<int?>("Roamnumero")
+                    b.Property<int?>("RoamNumero")
                         .HasColumnType("int")
                         .HasColumnName("ROAMNumero");
 
@@ -5468,7 +5451,7 @@ namespace APIArt.logic.Migrations
                     b.ToTable("EmpleadorCuentaCorrientePresunta");
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.EmpleadorTrabajadore", b =>
+            modelBuilder.Entity("APIArt.core.Models.EmpleadorTrabajador", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
@@ -5479,11 +5462,11 @@ namespace APIArt.logic.Migrations
                     b.Property<DateTime?>("AltaFechaHora")
                         .HasColumnType("datetime");
 
-                    b.Property<double>("Cuil")
+                    b.Property<double>("CUIL")
                         .HasColumnType("float")
                         .HasColumnName("CUIL");
 
-                    b.Property<double>("Cuit")
+                    b.Property<double>("CUIT")
                         .HasColumnType("float")
                         .HasColumnName("CUIT");
 
@@ -5503,11 +5486,11 @@ namespace APIArt.logic.Migrations
                     b.HasKey("Interno")
                         .HasName("EmpTra_x_Interno");
 
-                    b.HasIndex(new[] { "Cuil" }, "EmpTra_x_CUIL");
+                    b.HasIndex(new[] { "CUIL" }, "EmpTra_x_CUIL");
 
-                    b.HasIndex(new[] { "Cuit" }, "EmpTra_x_CUIT");
+                    b.HasIndex(new[] { "CUIT" }, "EmpTra_x_CUIT");
 
-                    b.HasIndex(new[] { "Cuit", "Cuil", "Periodo", "OrigenTipo" }, "EmpTra_x_CUIT_CUIL_Periodo_Origen")
+                    b.HasIndex(new[] { "CUIT", "CUIL", "Periodo", "OrigenTipo" }, "EmpTra_x_CUIT_CUIL_Periodo_Origen")
                         .IsUnique();
 
                     b.HasIndex(new[] { "OrigenTipo", "OrigenInterno" }, "EmpTra_x_Origen")
@@ -8922,8 +8905,9 @@ namespace APIArt.logic.Migrations
 
             modelBuilder.Entity("APIArt.core.Models.RefCiiu4", b =>
                 {
-                    b.Property<int>("CiiuRev4")
-                        .HasColumnType("int");
+                    b.Property<int>("Interno")
+                        .HasColumnType("int")
+                        .HasColumnName("CiiuRev4");
 
                     b.Property<int?>("CiiuRev2")
                         .HasColumnType("int");
@@ -8938,7 +8922,7 @@ namespace APIArt.logic.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(500)");
 
-                    b.HasKey("CiiuRev4");
+                    b.HasKey("Interno");
 
                     b.ToTable("RefCIIU4", (string)null);
                 });
@@ -9642,6 +9626,8 @@ namespace APIArt.logic.Migrations
 
                     b.HasKey("Interno");
 
+                    b.HasIndex("Provincia");
+
                     b.ToTable("RefLocalidad", (string)null);
                 });
 
@@ -9870,7 +9856,7 @@ namespace APIArt.logic.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
 
-                    b.Property<string>("Cp")
+                    b.Property<string>("CP")
                         .HasMaxLength(50)
                         .IsUnicode(false)
                         .HasColumnType("varchar(50)")
@@ -9973,10 +9959,14 @@ namespace APIArt.logic.Migrations
                     b.ToTable("RefObrasTipos");
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.RefPai", b =>
+            modelBuilder.Entity("APIArt.core.Models.RefPais", b =>
                 {
-                    b.Property<int>("Codigo")
-                        .HasColumnType("int");
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("Codigo");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
 
                     b.Property<string>("Denominacion")
                         .HasMaxLength(500)
@@ -9988,7 +9978,7 @@ namespace APIArt.logic.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(500)");
 
-                    b.HasKey("Codigo");
+                    b.HasKey("Interno");
 
                     b.ToTable("RefPais");
                 });
@@ -10006,6 +9996,10 @@ namespace APIArt.logic.Migrations
 
                     b.Property<int?>("BajaMotivo")
                         .HasColumnType("int");
+
+                    b.Property<double?>("CUIT")
+                        .HasColumnType("float")
+                        .HasColumnName("CUIT");
 
                     b.Property<int?>("CertificadoDesde")
                         .HasColumnType("int");
@@ -10038,10 +10032,6 @@ namespace APIArt.logic.Migrations
                     b.Property<int?>("ContratoInicio")
                         .HasColumnType("int");
 
-                    b.Property<double?>("Cuit")
-                        .HasColumnType("float")
-                        .HasColumnName("CUIT");
-
                     b.Property<double?>("EfectorCuit")
                         .HasColumnType("float");
 
@@ -10072,7 +10062,7 @@ namespace APIArt.logic.Migrations
                     b.HasKey("Interno")
                         .HasName("PorInternoPrestador");
 
-                    b.HasIndex(new[] { "Cuit" }, "PorCUITPrestador");
+                    b.HasIndex(new[] { "CUIT" }, "PorCUITPrestador");
 
                     b.ToTable("RefPrestador", (string)null);
                 });
@@ -11478,7 +11468,7 @@ namespace APIArt.logic.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
 
-                    b.Property<string>("Roamdetalle")
+                    b.Property<string>("ROAMDetalle")
                         .HasMaxLength(500)
                         .HasColumnType("nchar(500)")
                         .HasColumnName("ROAMDetalle")
@@ -12049,6 +12039,31 @@ namespace APIArt.logic.Migrations
                     b.HasKey("Interno");
 
                     b.ToTable("SRTLocalidad", (string)null);
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.SRTProvincia", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(9)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(9)")
+                        .HasColumnName("NOMBRE");
+
+                    b.Property<int>("ProvinciaDGI")
+                        .HasColumnType("int")
+                        .HasColumnName("PROVINCIADGI");
+
+                    b.HasKey("Interno")
+                        .HasName("PK__SRTProvi__0A430DE8B22B81B4");
+
+                    b.ToTable("SRTProvincias", (string)null);
                 });
 
             modelBuilder.Entity("APIArt.core.Models.Sistema", b =>
@@ -14230,31 +14245,6 @@ namespace APIArt.logic.Migrations
                         .HasName("PK__SRTPrest__0A430DE8ED7A3B4F");
 
                     b.ToTable("SRTPrestacionesDinerariasTiposPrestaciones", (string)null);
-                });
-
-            modelBuilder.Entity("APIArt.core.Models.Srtprovincia", b =>
-                {
-                    b.Property<int>("Interno")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
-
-                    b.Property<string>("Nombre")
-                        .IsRequired()
-                        .HasMaxLength(9)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(9)")
-                        .HasColumnName("NOMBRE");
-
-                    b.Property<int>("Provinciadgi")
-                        .HasColumnType("int")
-                        .HasColumnName("PROVINCIADGI");
-
-                    b.HasKey("Interno")
-                        .HasName("PK__SRTProvi__0A430DE8B22B81B4");
-
-                    b.ToTable("SRTProvincias", (string)null);
                 });
 
             modelBuilder.Entity("APIArt.core.Models.SrtpublicacionesCiiu", b =>
@@ -31099,6 +31089,15 @@ namespace APIArt.logic.Migrations
                     b.ToTable("AspNetUserRoles", (string)null);
                 });
 
+            modelBuilder.Entity("APIArt.core.Models.AfiliadoDato", b =>
+                {
+                    b.HasOne("APIArt.core.Models.RefPais", "Pais")
+                        .WithMany()
+                        .HasForeignKey("Nacionalidad");
+
+                    b.Navigation("Pais");
+                });
+
             modelBuilder.Entity("APIArt.core.Models.AspNetRoleClaim", b =>
                 {
                     b.HasOne("APIArt.core.Models.AspNetRole", "Role")
@@ -31271,13 +31270,23 @@ namespace APIArt.logic.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("APIArt.core.Models.SRTLocalidad", "SRTocalidad")
+                    b.HasOne("APIArt.core.Models.SRTLocalidad", "SRTLocalidad")
                         .WithMany()
                         .HasForeignKey("SRTLocalidadInterno");
 
                     b.Navigation("ReferenteDatos");
 
-                    b.Navigation("SRTocalidad");
+                    b.Navigation("SRTLocalidad");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.RefLocalidad", b =>
+                {
+                    b.HasOne("APIArt.core.Models.SRTProvincia", "SRTProvincia")
+                        .WithMany()
+                        .HasForeignKey("Provincia")
+                        .HasConstraintName("FK_RefLocalidad_SRTProvincia");
+
+                    b.Navigation("SRTProvincia");
                 });
 
             modelBuilder.Entity("APIArt.core.Models.ReferenteDato", b =>

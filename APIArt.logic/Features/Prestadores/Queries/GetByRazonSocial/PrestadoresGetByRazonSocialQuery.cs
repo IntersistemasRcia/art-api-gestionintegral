@@ -1,7 +1,7 @@
 ﻿using APIArt.core.Vms;
 using MediatR;
 
-namespace APIArt.logic.Features.Prestadores.Queries;
+namespace ArtApiGestionIntegral.logic.Features.Prestadores.Queries.GetByRazonSocial;
 
 public class PrestadoresGetByRazonSocialQuery : IRequest<IReadOnlyCollection<PrestadorVm>>
 {

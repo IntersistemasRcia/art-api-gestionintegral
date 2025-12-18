@@ -1,15 +1,21 @@
-﻿using APIArt.core.Models.Denuncias;
+﻿using APIArt.core.Models.Common;
+using APIArt.core.Models.Denuncias;
 using APIArt.core.Models.FormulariosRAR;
 using APIArt.core.Models.FormulariosRGRL;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
 using System.Reflection;
 
 namespace APIArt.core.Models;
 
 public partial class APIArtDbContext : DbContext
 {
-    public APIArtDbContext()
+    private readonly IHttpContextAccessor _httpContextAccessor;
+
+    public APIArtDbContext(IHttpContextAccessor httpContextAccessor)
     {
+        _httpContextAccessor = httpContextAccessor;
     }
 
     public APIArtDbContext(DbContextOptions<APIArtDbContext> options)
@@ -17,12 +23,46 @@ public partial class APIArtDbContext : DbContext
     {
     }
 
-    //protected override void OnModelCreating(ModelBuilder modelBuilder)
-    //{
-    //    modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        //var userId = httpContextAccessor.HttpContext?.User?.Claims?.FirstOrDefault(x => x.Type == "userId")?.Value ?? "Sin Datos";
+        var userId = _httpContextAccessor?.HttpContext?.Items["User"]?.ToString() ?? "Sin Datos";
 
-    //    base.OnModelCreating(modelBuilder);
-    //}
+        foreach (var entry in ChangeTracker.Entries<AuditableModel>())
+        {
+            switch (entry.State)
+            {
+                case EntityState.Added:
+                    entry.Entity.CreatedAt = DateTime.UtcNow.Date;
+                    entry.Entity.CreatedBy = userId;
+                    //entry.Entity.GUID = Guid.NewGuid();
+                    //RegistrarAuditoriaDatos(entry, userId, EntityState.Added);
+
+                    break;
+                case EntityState.Modified:
+                    entry.Entity.UpdatedAt = DateTime.UtcNow.Date;
+                    entry.Entity.UpdatedBy = userId;
+                    //RegistrarAuditoriaDatos(entry, userId, EntityState.Modified);
+
+                    break;
+                case EntityState.Deleted:
+                    entry.State = EntityState.Modified;
+                    entry.Entity.DeletedAt = DateTime.Now;
+                    entry.Entity.DeletedBy = userId;
+                    //RegistrarAuditoriaDatos(entry, userId, EntityState.Modified);
+
+                    break;
+            }
+        }
+
+        var ret = await base.SaveChangesAsync(cancellationToken);
+
+        //Envio las auditorias
+        //if (!Debugger.IsAttached)
+        //    await GrabarAuditorias();
+
+        return ret;
+    }
 
     #region DbSet
 
@@ -84,7 +124,7 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<AutTarea> AutTareas { get; set; }
 
-    public virtual DbSet<Aux> Auxes { get; set; }
+    //public virtual DbSet<Aux> Auxes { get; set; }
 
     public virtual DbSet<AvisoObra> AvisoObras { get; set; }
 
@@ -1126,6 +1166,8 @@ public partial class APIArtDbContext : DbContext
 
     #endregion
 
+    #region Configurations
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.UseCollation("Modern_Spanish_CI_AS");
@@ -1576,16 +1618,16 @@ public partial class APIArtDbContext : DbContext
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<Aux>(entity =>
-        {
-            entity
-                .HasNoKey()
-                .ToTable("Aux");
+        //modelBuilder.Entity<Aux>(entity =>
+        //{
+        //    entity
+        //        .HasNoKey()
+        //        .ToTable("Aux");
 
-            entity.Property(e => e.Aux2)
-                .HasMaxLength(100)
-                .IsFixedLength();
-        });
+        //    entity.Property(e => e.Aux2)
+        //        .HasMaxLength(100)
+        //        .IsFixedLength();
+        //});
 
         modelBuilder.Entity<AvisoObra>(entity =>
         {
@@ -14731,6 +14773,9 @@ public partial class APIArtDbContext : DbContext
 
         //OnModelCreatingPartial(modelBuilder);
         base.OnModelCreating(modelBuilder);
+
+        #endregion
+
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);

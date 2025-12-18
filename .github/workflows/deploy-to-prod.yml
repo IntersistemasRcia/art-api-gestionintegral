@@ -1,21 +1,21 @@
-name: Deploy to Develop
+name: Deploy to Production
 
 on:
   push:
     branches:
-      - develop
+      - master
 
 permissions:
   contents: read
 
 jobs:
   build-and-deploy:
-    runs-on: [self-hosted, windows, iis-deploy]
+    runs-on: [self-hosted, windows, art-api-production]
     env:
       DOTNET_VERSION: '9.0.x'
       BUILD_CONFIGURATION: 'Release'
-      DOTNET_PROJECT: 'APIArt/APIArt.csproj'
-      BACKUP_SUBFOLDER: 'Backups'
+      DOTNET_PROJECT: 'APIArt/ArtApiGestionIntegral.csproj'
+      BACKUP_SUBFOLDER: 'releases'
       KEEP_BACKUPS: '5'
     steps:
       - name: Checkout
@@ -25,6 +25,7 @@ jobs:
         uses: actions/setup-dotnet@v3
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
+          install-dir: ${{ runner.temp }}/dotnet
 
       - name: Restore
         run: dotnet restore ${{ env.DOTNET_PROJECT }}
@@ -33,7 +34,15 @@ jobs:
         run: dotnet build ${{ env.DOTNET_PROJECT }} --no-restore --configuration ${{ env.BUILD_CONFIGURATION }}
 
       - name: Publish
-        run: dotnet publish ${{ env.DOTNET_PROJECT }} --no-restore --configuration ${{ env.BUILD_CONFIGURATION }} -o publish
+        run: dotnet publish ${{ env.DOTNET_PROJECT }} --no-restore --configuration ${{ env.BUILD_CONFIGURATION }} -o ${{ github.workspace }}/publish /p:DebugType=portable /p:DebugSymbols=true
+
+      - name: Debug publish contents
+        run: |
+          echo "## Environment"
+          echo "GITHUB_WORKSPACE=${GITHUB_WORKSPACE}"
+          echo "PWD=$(pwd)"
+          echo "Publish folder: ${{ github.workspace }}/publish"
+          powershell -Command "Get-ChildItem -Path '${{ github.workspace }}\publish' -Recurse -Force | Select-Object FullName, Length | Format-Table -AutoSize"
 
       - name: Deploy to IIS (self-hosted runner)
         shell: pwsh
@@ -43,7 +52,15 @@ jobs:
           APP_POOL: ${{ secrets.APP_POOL }}
           BACKUP_DIR: ${{ secrets.BACKUP_DIR }}
         run: |
-          $publishDir = Join-Path (Get-Location) 'publish'
+          # Use explicit workspace publish path (expanded at workflow runtime)
+          $publishDir = '${{ github.workspace }}\publish'
+          try {
+            $publishDir = (Resolve-Path -Path $publishDir -ErrorAction Stop).ProviderPath
+          } catch {
+            Write-Host "ERROR: publish folder not found at $publishDir"
+            exit 1
+          }
+
           $sitePath = $env:SITE_PATH
           $siteName = $env:SITE_NAME
           $appPool = $env:APP_POOL

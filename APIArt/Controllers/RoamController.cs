@@ -1,7 +1,8 @@
 ﻿using APIArt.core.Vms;
-using APIArt.logic.Features.ROAM.Queries;
+using ArtApiGestionIntegral.logic.Features.ROAM.Queries.GetAll;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace APIArt.Controllers;
 
@@ -14,11 +15,11 @@ public class RoamController : BaseApiController
         _mediator = mediator;
     }
 
-    [HttpGet("Detalle")]
+    [HttpGet]
     [ProducesResponseType(typeof(IReadOnlyList<RoamVm>), StatusCodes.Status200OK)]
-    public async Task<IActionResult> GetByRazonSocialAsync([FromQuery] RoamGetByDetalleQuery query)
+    public async Task<IActionResult> GetAllAsync()
     {
-        var result = await _mediator.Send(query);
+        var result = await _mediator.Send(new RoamGetAllQuery());
 
         return Ok(result);
     }

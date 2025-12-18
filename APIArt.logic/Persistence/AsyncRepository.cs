@@ -69,11 +69,13 @@ public class AsyncRepository<T> : IAsyncRepository<T> where T : BaseModel
         return entity;
     }
 
-    public virtual int GetLastInterno(T entity)
+    public virtual Task<T?> GetLastInternoAsync(Expression<Func<T, bool>> filter)
     {
         return context.Set<T>()
-            .AsNoTracking()            
-            .LastOrDefaultAsync().Id;
+            .AsNoTracking()          
+            .Where(filter)
+            .OrderBy(e => e.Interno)
+            .LastOrDefaultAsync();
     }
 
     public async Task<int> CountAsync(Expression<Func<T, bool>> criteria)

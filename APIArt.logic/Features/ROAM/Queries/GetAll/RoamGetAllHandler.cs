@@ -4,22 +4,22 @@ using APIArt.core.Vms;
 using AutoMapper;
 using MediatR;
 
-namespace APIArt.logic.Features.ROAM.Queries;
+namespace ArtApiGestionIntegral.logic.Features.ROAM.Queries.GetAll;
 
-public class RoamGetByDetalleHandler : IRequestHandler<RoamGetByDetalleQuery, IReadOnlyCollection<RoamVm>>
+public class RoamGetAllHandler : IRequestHandler<RoamGetAllQuery, IReadOnlyCollection<RoamVm>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
 
-    public RoamGetByDetalleHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public RoamGetAllHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
     }
 
-    public async Task<IReadOnlyCollection<RoamVm>> Handle(RoamGetByDetalleQuery request, CancellationToken cancellationToken)
+    public async Task<IReadOnlyCollection<RoamVm>> Handle(RoamGetAllQuery request, CancellationToken cancellationToken)
     {
-        var list = await _unitOfWork.Repository<RefRoam>().GetAllAsync(x => x.ROAMDetalle.Contains(request.Detalle));
+        var list = await _unitOfWork.Repository<RefRoam>().GetAllAsync();
         if (list is null || !list.Any())
         {
             return Array.Empty<RoamVm>();

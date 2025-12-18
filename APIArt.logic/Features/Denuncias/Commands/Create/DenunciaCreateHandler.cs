@@ -20,13 +20,17 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
 
     public async Task<DenunciaVm> Handle(DenunciaCreateCommand request, CancellationToken cancellationToken)
     {
-        var record = mapper.Map<Denuncia>(request);
+        try
+        {
+            var record = mapper.Map<Denuncia>(request);
 
-        await unitOfWork.BeginTransactionAsync();
+            await unitOfWork.BeginTransactionAsync();
 
-        record.DenunciaNro = unitOfWork.Repository<Denuncia>().GetLastInterno(record) + 1;
-        record.DenunciaSiniestros = new List<DenunciaSiniestro>
-                {
+            var last = await unitOfWork.Repository<Denuncia>().GetLastInternoAsync(x => x.DenunciaNro < 9000000);
+
+            record.DenunciaNro = last.DenunciaNro + 1;
+            record.DenunciaSiniestros = new List<DenunciaSiniestro>
+                    {
                     new DenunciaSiniestro
                     {
                         Denuncia = record.DenunciaNro.Value,
@@ -40,13 +44,20 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
                         RoamInterno = (short)request.RoamInterno,
                         Estado = "Pendiente"
                     }
-                };
+                    };
 
-        await unitOfWork.Repository<Denuncia>().AddAsync(record);
+            await unitOfWork.Repository<Denuncia>().AddAsync(record);
 
-        await unitOfWork.CommitAsync();
+            await unitOfWork.CommitAsync();
 
-        return mapper.Map<DenunciaVm>(record);
+            return mapper.Map<DenunciaVm>(record);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.InnerException?.Message);
+            throw;
+        }
+        
 
     }
 }
