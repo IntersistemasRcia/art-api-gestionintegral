@@ -47,6 +47,7 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
             };
 
             //Contacto inicial
+            record.DenunciaContactoInicial = new();
             record.DenunciaContactoInicial.Telefono = request.ConIniTelefono;
             record.DenunciaContactoInicial.ApellidoNombres = request.ConIniApellidoNombres;
             record.DenunciaContactoInicial.RelacionConFamiliar = request.ConIniRelacionConFamiliar;
@@ -57,6 +58,7 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
             record.DenunciaContactoInicial.Localidad = request.ConIniLocalidad;
 
             //Estado Trabajador
+            record.DenunciaEstadoTrabajador = new();
             record.DenunciaEstadoTrabajador.ContextoDenuncia = request.EstTrabContextoDenuncia;
             record.DenunciaEstadoTrabajador.EstaConsciente = request.EstTrabEstaConsciente;
             record.DenunciaEstadoTrabajador.Color = request.EstTrabColor;
