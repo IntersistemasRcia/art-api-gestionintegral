@@ -22,7 +22,7 @@ public class DenunciasGetAllHandler : IRequestHandler<DenunciasGetAllQuery, Pagi
 
     public async Task<Pagination<DenunciaGetAllVm>> Handle(DenunciasGetAllQuery request, CancellationToken cancellationToken)
     {
-        var totalRecords = await unitOfWork.Repository<Denuncia>().CountAsync(x => x.EmpCuit == request.EmpCuit && (!request.Estado.HasValue || (int)x.Estado! == request.Estado));
+        var totalRecords = await unitOfWork.Repository<Denuncia>().CountAsync(x => !request.EmpCuit.HasValue || x.EmpCuit == request.EmpCuit && !request.Estado.HasValue || (int)x.Estado! == request.Estado);
 
         // Implementación de paginación
         request.PageIndex = Math.Max(1, request.PageIndex);

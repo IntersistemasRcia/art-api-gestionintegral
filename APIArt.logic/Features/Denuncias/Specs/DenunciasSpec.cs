@@ -2,6 +2,7 @@
 using APIArt.core.Models.Denuncias;
 using APIArt.core.Specification;
 using APIArt.logic.Features.Denuncias.Queries.GetAll;
+using Azure.Core;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
@@ -10,7 +11,7 @@ namespace APIArt.logic.Features.Denuncias.Specs;
 public class DenunciasSpec : BaseSpecification<Denuncia>
 {
     public DenunciasSpec(DenunciasGetAllQuery query)
-        : base(x => x.EmpCuit == query.EmpCuit && (!query.Estado.HasValue || (int)x.Estado.Value == query.Estado))
+        : base(x => (!query.EmpCuit.HasValue || x.EmpCuit == query.EmpCuit) && (!query.Estado.HasValue || (int)x.Estado.Value == query.Estado))
     {
         AddInclude(x => x.Include(x => x.DenunciaCanalIngreso)!);
 
