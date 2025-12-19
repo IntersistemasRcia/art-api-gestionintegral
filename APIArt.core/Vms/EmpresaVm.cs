@@ -35,4 +35,22 @@ public class EmpresaVm : BaseModel
     public DateOnly? VigenciaHasta { get; set; }
 
     public int? ContratoNro { get; set; }
+
+    public string? DomicilioCalle { get; set; }
+
+    public string? DomicilioNro { get; set; }
+
+    public string? DomicilioPiso { get; set; }
+
+    public string? DomicilioDpto { get; set; }
+
+    public string? DomicilioEntreCalle1 { get; set; }
+
+    public string? DomicilioEntreCalle2 { get; set; }
+
+    public string? CodLocalidadSrt { get; set; }
+
+    public int? CodLocalidadPostal { get; set; }
+
+    public string? Telefonos { get; set; }
 }
