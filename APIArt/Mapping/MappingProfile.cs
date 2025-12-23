@@ -173,6 +173,12 @@ public class MappingProfile : Profile
 
         CreateMap<DenunciaInstanciaImagenCreateCommand, DenunciaInstanciaImagen>();
 
+        CreateMap<DenunciaInstanciaImagenUpdateCommand, DenunciaInstanciaImagen>();
+
+        CreateMap<DenunciaInstanciaImagenCreateCommand, DenunciaInstanciaImagenVm>();
+
+        CreateMap<DenunciaInstanciaImagenUpdateCommand, DenunciaInstanciaImagenVm>();
+
         #endregion
 
         CreateMap<EstablecimientoUpdateVms, RefEstablecimiento>()

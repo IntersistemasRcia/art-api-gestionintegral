@@ -4,6 +4,7 @@ using APIArt.core.Vms;
 using APIArt.logic.Features.Denuncias.Commands.Create;
 using APIArt.logic.Helpers;
 using ArtApiGestionIntegral.core.Models.Denuncias;
+using ArtApiGestionIntegral.core.Vms;
 using AutoMapper;
 using MediatR;
 using System;
@@ -58,14 +59,14 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
             if (record.DenunciaSiniestros.Any())
             {
                 record.DenunciaSiniestros[0] = denunciaSiniestro;
-            }                
+            }
             else
             {
                 record.DenunciaSiniestros.Add(denunciaSiniestro);
             }
 
-                //Contacto inicial
-                record.DenunciaContactoInicial = await unitOfWork.Repository<DenunciaContactoInicial>().GetFirstOrDefaultAsync(x => x.InternoDenuncia == record.Interno);
+            //Contacto inicial
+            record.DenunciaContactoInicial = await unitOfWork.Repository<DenunciaContactoInicial>().GetFirstOrDefaultAsync(x => x.InternoDenuncia == record.Interno);
             if (record.DenunciaContactoInicial != null)
             {
                 record.DenunciaContactoInicial.Telefono = request.ConIniTelefono;
@@ -77,7 +78,7 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
                 record.DenunciaContactoInicial.CodPostal = request.ConIniCodPostal;
                 record.DenunciaContactoInicial.Localidad = request.ConIniLocalidad;
             }
-            
+
 
             //Estado Trabajador
             record.DenunciaEstadoTrabajador = await unitOfWork.Repository<DenunciaEstadoTrabajador>().GetFirstOrDefaultAsync(x => x.InternoDenuncia == record.Interno);
@@ -94,13 +95,50 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
                 record.DenunciaEstadoTrabajador.VerificaContactoInicial = request.EstTrabVerificaContactoInicial;
                 record.DenunciaEstadoTrabajador.PrestadorTraslado = request.EstTrabPrestadorTraslado;
             }
-            
 
             unitOfWork.Repository<Denuncia>().UpdateAsync(record);
 
+            //Denuncia INstancia a imagenes
+            var denunciaInstancia = (await unitOfWork.Repository<DenunciaInstancia>().GetAllAsync(x => x.Denuncia == record.DenunciaNro))
+                .OrderBy(x => x.Interno)
+                .FirstOrDefault();
+
+            var existingRecords = await unitOfWork.Repository<DenunciaInstanciaImagen>().GetAllAsync(x => x.InternoDenInst == denunciaInstancia.Interno);
+            var existingRecordIds = existingRecords.Select(r => r.Interno).ToHashSet();
+
+            foreach (var incomingRecord in request.DenunciaInstanciaImagenes)
+            {
+                if (existingRecordIds.Contains(incomingRecord.Interno))
+                {
+                    //Actualizo registro existente
+                    var recordToUpdate = existingRecords.First(r => r.Interno == incomingRecord.Interno);
+                    recordToUpdate.ArchivoNombre = incomingRecord.ArchivoNombre;
+                    recordToUpdate.TipoDocumentacion = incomingRecord.TipoDocumentacion;
+                    recordToUpdate.Imagen = incomingRecord.Imagen;
+                }
+                else
+                {
+                    //Genero nuevos registros
+                    var denunciaInstanciaImagen = mapper.Map<DenunciaInstanciaImagen>(incomingRecord);
+                    await unitOfWork.Repository<DenunciaInstanciaImagen>().AddAsync(denunciaInstanciaImagen);
+                }
+            }
+
+            //Manejo el borrado de Internos que no vienen en el request
+            var incomingRecordIds = request.DenunciaInstanciaImagenes.Select(r => r.Interno).ToHashSet();
+            var recordsToDelete = existingRecords.Where(r => !incomingRecordIds.Contains(r.Interno)).ToList();
+            foreach (var recordToDelete in recordsToDelete)
+            {
+                unitOfWork.Repository<DenunciaInstanciaImagen>().DeleteAsync(recordToDelete);
+            }
+
             await unitOfWork.CommitAsync();
 
-            return mapper.Map<DenunciaVm>(record);
+            var data = mapper.Map<DenunciaVm>(record);
+
+            data.DenunciaInstanciaImagenes = mapper.Map<List<DenunciaInstanciaImagenVm>>(request.DenunciaInstanciaImagenes);
+
+            return data;
         }
         catch (Exception ex)
         {

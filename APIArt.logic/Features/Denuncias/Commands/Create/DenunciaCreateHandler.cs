@@ -2,6 +2,7 @@
 using APIArt.core.Models.Denuncias;
 using APIArt.core.Vms;
 using APIArt.logic.Helpers;
+using ArtApiGestionIntegral.core.Vms;
 using AutoMapper;
 using MediatR;
 using System.Globalization;
@@ -98,7 +99,11 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
             //Commit
             await unitOfWork.CommitAsync();
 
-            return mapper.Map<DenunciaVm>(record);
+            var data = mapper.Map<DenunciaVm>(record);
+
+            data.DenunciaInstanciaImagenes = mapper.Map<List<DenunciaInstanciaImagenVm>>(denunciaInstanciaImagenes);
+
+            return data;
         }
         catch (Exception ex)
         {

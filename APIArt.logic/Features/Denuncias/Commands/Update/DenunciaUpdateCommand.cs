@@ -210,4 +210,20 @@ public class DenunciaUpdateCommand : IRequest<DenunciaVm>
     public string? EstTrabVerificaContactoInicial { get; set; }
 
     public string? EstTrabPrestadorTraslado { get; set; }
+
+    public List<DenunciaInstanciaImagenUpdateCommand>? DenunciaInstanciaImagenes { get; set; }
+}
+
+
+public class DenunciaInstanciaImagenUpdateCommand
+{
+    public int Interno { get; set; }
+
+    public int? InternoRefDenImgTipo { get; set; } = 0;
+
+    public string? TipoDocumentacion { get; set; }
+
+    public string? ArchivoNombre { get; set; }
+
+    public byte[]? Imagen { get; set; }
 }
