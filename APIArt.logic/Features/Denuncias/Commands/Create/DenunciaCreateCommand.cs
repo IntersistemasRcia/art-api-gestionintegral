@@ -205,4 +205,18 @@ public class DenunciaCreateCommand : IRequest<DenunciaVm>
     public string? EstTrabVerificaContactoInicial { get; set; }
 
     public string? EstTrabPrestadorTraslado { get; set; }
+
+    public List<DenunciaInstanciaImagenCreateCommand>? DenunciaInstanciaImagenes { get; set; }
+}
+
+
+public class DenunciaInstanciaImagenCreateCommand
+{
+    public int? InternoRefDenImgTipo { get; set; } = 0;
+
+    public string? TipoDocumentacion { get; set; }
+
+    public string? ArchivoNombre { get; set; }
+
+    public byte[]? Imagen { get; set; }
 }

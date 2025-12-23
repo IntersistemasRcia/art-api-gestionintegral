@@ -4,6 +4,7 @@ using APIArt.core.Vms;
 using APIArt.logic.Helpers;
 using AutoMapper;
 using MediatR;
+using System.Globalization;
 
 namespace APIArt.logic.Features.Denuncias.Commands.Create;
 
@@ -72,6 +73,29 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
 
             await unitOfWork.Repository<Denuncia>().AddAsync(record);
 
+            //Denuncia Instancia e Imagenes
+            var denunciaInstancia = new DenunciaInstancia()
+            {
+                Denuncia = record.DenunciaNro.Value,
+                FechaHora = DateTime.Now,
+                TipoInstancia = "NotificacionDenuncia",
+                Comentario = "Denuncia creada desde sistema APIArt",
+                AutorizacionEstado = string.Empty
+            };
+            
+            record.DenunciaInstancia = [];
+            record.DenunciaInstancia.Add(denunciaInstancia);
+            await unitOfWork.Repository<DenunciaInstancia>().AddAsync(denunciaInstancia);
+
+            var denunciaInstanciaImagenes = mapper.Map<List<DenunciaInstanciaImagen>>(request.DenunciaInstanciaImagenes);
+            foreach (var imagen in denunciaInstanciaImagenes)
+            {
+                imagen.InternoDenInst = record.DenunciaNro;
+                imagen.InternoRefDenImgTipo = 0;
+                await unitOfWork.Repository<DenunciaInstanciaImagen>().AddAsync(imagen);
+            }
+
+            //Commit
             await unitOfWork.CommitAsync();
 
             return mapper.Map<DenunciaVm>(record);

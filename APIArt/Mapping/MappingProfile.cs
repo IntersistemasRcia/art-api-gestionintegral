@@ -133,6 +133,10 @@ public class MappingProfile : Profile
         CreateMap<DenunciaSiniestro, DenunciaSiniestroVm>()
             .ForMember(s => s.FechaHoraSiniestro, d => d.MapFrom(x => DateTimeHelper.FromClarionDateTime(x.SiniestroFecha.Value, x.SiniestroHora.Value)));
 
+        CreateMap<DenunciaInstancia, DenunciaInstanciaVm>();
+
+        CreateMap<DenunciaInstanciaImagen, DenunciaInstanciaImagenVm>();
+
         #endregion
 
         #region Commands to Models
@@ -166,6 +170,8 @@ public class MappingProfile : Profile
         CreateMap<DenunciaUpdateCommand, Denuncia>();
 
         CreateMap<DenunciaPatchCommand, Denuncia>();
+
+        CreateMap<DenunciaInstanciaImagenCreateCommand, DenunciaInstanciaImagen>();
 
         #endregion
 

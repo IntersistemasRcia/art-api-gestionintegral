@@ -1,13 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
 namespace APIArt.core.Models.Denuncias;
 
-public partial class DenunciaInstancium
+public partial class DenunciaInstancia : BaseModel
 {
-    public int Interno { get; set; }
-
-    public double? Denuncia { get; set; }
+    public int Denuncia { get; set; }
 
     public DateTime? FechaHora { get; set; }
 
@@ -80,4 +77,6 @@ public partial class DenunciaInstancium
     public string? TrasladoVueltaHastaDirEntreCalle2 { get; set; }
 
     public double? TrasladoVueltaDistanciaEstimadaKms { get; set; }
+
+    public List<DenunciaInstanciaImagen>? DenunciaInstanciaImagenes { get; set; }
 }

@@ -153,6 +153,8 @@ public partial class Denuncia : AuditableModel
 
     public DenunciaCanalIngreso? DenunciaCanalIngreso { get; set; }
 
+    public List<DenunciaInstancia>? DenunciaInstancia { get; set; }
+
     public DenunciaEstadoTrabajador? DenunciaEstadoTrabajador { get; set; }
 
     public DenunciaContactoInicial? DenunciaContactoInicial { get; set; }

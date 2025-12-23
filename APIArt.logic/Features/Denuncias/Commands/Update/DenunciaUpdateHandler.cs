@@ -56,10 +56,16 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
 
             record.DenunciaSiniestros = (await unitOfWork.Repository<DenunciaSiniestro>().GetAllAsync(d => d.Denuncia == record.DenunciaNro)).ToList();
             if (record.DenunciaSiniestros.Any())
+            {
                 record.DenunciaSiniestros[0] = denunciaSiniestro;
+            }                
+            else
+            {
+                record.DenunciaSiniestros.Add(denunciaSiniestro);
+            }
 
-            //Contacto inicial
-            record.DenunciaContactoInicial = await unitOfWork.Repository<DenunciaContactoInicial>().GetFirstOrDefaultAsync(x => x.InternoDenuncia == record.Interno);
+                //Contacto inicial
+                record.DenunciaContactoInicial = await unitOfWork.Repository<DenunciaContactoInicial>().GetFirstOrDefaultAsync(x => x.InternoDenuncia == record.Interno);
             if (record.DenunciaContactoInicial != null)
             {
                 record.DenunciaContactoInicial.Telefono = request.ConIniTelefono;
