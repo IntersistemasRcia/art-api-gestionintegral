@@ -72,10 +72,6 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
             record.DenunciaEstadoTrabajador.VerificaContactoInicial = request.EstTrabVerificaContactoInicial;
             record.DenunciaEstadoTrabajador.PrestadorTraslado = request.EstTrabPrestadorTraslado;
 
-            await unitOfWork.Repository<Denuncia>().AddAsync(record);
-
-            var data = mapper.Map<DenunciaVm>(record);
-
             //Denuncia Instancia e Imagenes
             var denunciaInstancia = new DenunciaInstancia()
             {
@@ -83,26 +79,30 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
                 FechaHora = DateTime.Now,
                 TipoInstancia = "NotificacionDenuncia",
                 Comentario = "Denuncia creada desde sistema APIArt",
-                AutorizacionEstado = string.Empty
+                AutorizacionEstado = string.Empty,
+                DenunciaInstanciaImagenes = new List<DenunciaInstanciaImagen>()
             };
 
-            record.DenunciaInstancia = [];
-            record.DenunciaInstancia.Add(denunciaInstancia);
-            await unitOfWork.Repository<DenunciaInstancia>().AddAsync(denunciaInstancia);
-
+            record.DenunciaInstancia = [];            
             foreach (var imagen in request.DenunciaInstanciaImagenes)
             {
                 var denunciaInstanciaImagen = mapper.Map<DenunciaInstanciaImagen>(imagen);
 
                 denunciaInstanciaImagen.InternoRefDenImgTipo = 0;
                 denunciaInstanciaImagen.Imagen = Convert.FromBase64String(imagen.Imagen);
-                await unitOfWork.Repository<DenunciaInstanciaImagen>().AddAsync(denunciaInstanciaImagen);
-            }
 
-            data.DenunciaInstanciaImagenes = mapper.Map<List<DenunciaInstanciaImagenVm>>(request.DenunciaInstanciaImagenes);
+                denunciaInstancia.DenunciaInstanciaImagenes.Add(denunciaInstanciaImagen);
+            }
+            record.DenunciaInstancia.Add(denunciaInstancia);
+
+            await unitOfWork.Repository<Denuncia>().AddAsync(record);
 
             //Commit
             await unitOfWork.CommitAsync();
+
+            var data = mapper.Map<DenunciaVm>(record);
+
+            data.DenunciaInstanciaImagenes = mapper.Map<List<DenunciaInstanciaImagenVm>>(request.DenunciaInstanciaImagenes);
 
             return data;
         }

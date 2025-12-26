@@ -10,7 +10,7 @@ public class DenunciaInstanciaImagenVm
 
     public string? ArchivoNombre { get; set; }
 
-    public byte[]? Imagen { get; set; }
+    public string? Imagen { get; set; }
 
     [StringLength(50)]
     public string? TipoDocumentacion { get; set; }

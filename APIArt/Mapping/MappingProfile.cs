@@ -135,7 +135,8 @@ public class MappingProfile : Profile
 
         CreateMap<DenunciaInstancia, DenunciaInstanciaVm>();
 
-        CreateMap<DenunciaInstanciaImagen, DenunciaInstanciaImagenVm>();
+        CreateMap<DenunciaInstanciaImagen, DenunciaInstanciaImagenVm>()
+            .ForMember(s => s.Imagen, opt => opt.Ignore());
 
         #endregion
 
@@ -171,20 +172,21 @@ public class MappingProfile : Profile
 
         CreateMap<DenunciaPatchCommand, Denuncia>();
 
-        CreateMap<DenunciaInstanciaImagenCreateCommand, DenunciaInstanciaImagen>();
-
-        CreateMap<DenunciaInstanciaImagenUpdateCommand, DenunciaInstanciaImagen>();
+        CreateMap<DenunciaInstanciaImagenCreateCommand, DenunciaInstanciaImagen>()
+            .ForMember(s => s.Imagen, opt => opt.Ignore());
 
         CreateMap<DenunciaInstanciaImagenCreateCommand, DenunciaInstanciaImagenVm>();
+
+        CreateMap<DenunciaInstanciaImagenUpdateCommand, DenunciaInstanciaImagen>();
 
         CreateMap<DenunciaInstanciaImagenUpdateCommand, DenunciaInstanciaImagenVm>();
 
         #endregion
 
         CreateMap<EstablecimientoUpdateVms, RefEstablecimiento>()
-    .ForMember(d => d.Interno, x => x.Ignore())
-    .ForMember(d => d.SRTLocalidad, x => x.Ignore()) 
-    .ForMember(d => d.SRTLocalidadInterno, x => x.Ignore()) 
-    .ForMember(d => d.FechaBaja, x => x.Ignore()); 
+        .ForMember(d => d.Interno, x => x.Ignore())
+        .ForMember(d => d.SRTLocalidad, x => x.Ignore()) 
+        .ForMember(d => d.SRTLocalidadInterno, x => x.Ignore()) 
+        .ForMember(d => d.FechaBaja, x => x.Ignore()); 
     }
 }
