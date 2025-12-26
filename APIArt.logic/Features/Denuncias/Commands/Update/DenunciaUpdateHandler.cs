@@ -96,14 +96,13 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
                 record.DenunciaEstadoTrabajador.PrestadorTraslado = request.EstTrabPrestadorTraslado;
             }
 
-            unitOfWork.Repository<Denuncia>().UpdateAsync(record);
+
 
             //Denuncia INstancia a imagenes
-            var denunciaInstancia = (await unitOfWork.Repository<DenunciaInstancia>().GetAllAsync(x => x.Denuncia == record.DenunciaNro))
-                .OrderBy(x => x.Interno)
-                .FirstOrDefault();
+            record.DenunciaInstancia = (List<DenunciaInstancia>?)await unitOfWork.Repository<DenunciaInstancia>().GetAllAsync(x => x.Denuncia == record.DenunciaNro);
+            record.DenunciaInstancia[0].DenunciaInstanciaImagenes = (List<DenunciaInstanciaImagen>?)await unitOfWork.Repository<DenunciaInstanciaImagen>().GetAllAsync(x => x.InternoDenInst == record.DenunciaInstancia[0].Interno);
 
-            var existingRecords = await unitOfWork.Repository<DenunciaInstanciaImagen>().GetAllAsync(x => x.InternoDenInst == denunciaInstancia.Interno);
+            var existingRecords = record.DenunciaInstancia[0].DenunciaInstanciaImagenes;
             var existingRecordIds = existingRecords.Select(r => r.Interno).ToHashSet();
 
             foreach (var incomingRecord in request.DenunciaInstanciaImagenes)
@@ -115,12 +114,15 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
                     recordToUpdate.ArchivoNombre = incomingRecord.ArchivoNombre;
                     recordToUpdate.TipoDocumentacion = incomingRecord.TipoDocumentacion;
                     recordToUpdate.Imagen = Convert.FromBase64String(incomingRecord.Imagen);
+
+                    var indexOf = existingRecords.IndexOf(recordToUpdate);
+                    record.DenunciaInstancia[0].DenunciaInstanciaImagenes[indexOf] = recordToUpdate;
                 }
                 else
                 {
                     //Genero nuevos registros
                     var denunciaInstanciaImagen = mapper.Map<DenunciaInstanciaImagen>(incomingRecord);
-                    await unitOfWork.Repository<DenunciaInstanciaImagen>().AddAsync(denunciaInstanciaImagen);
+                    record.DenunciaInstancia[0].DenunciaInstanciaImagenes.Add(denunciaInstanciaImagen);
                 }
             }
 
@@ -129,8 +131,10 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
             var recordsToDelete = existingRecords.Where(r => !incomingRecordIds.Contains(r.Interno)).ToList();
             foreach (var recordToDelete in recordsToDelete)
             {
-                unitOfWork.Repository<DenunciaInstanciaImagen>().DeleteAsync(recordToDelete);
+                record.DenunciaInstancia[0].DenunciaInstanciaImagenes.Remove(recordToDelete);
             }
+
+            unitOfWork.Repository<Denuncia>().UpdateAsync(record);
 
             await unitOfWork.CommitAsync();
 
