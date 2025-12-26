@@ -114,7 +114,7 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
                     var recordToUpdate = existingRecords.First(r => r.Interno == incomingRecord.Interno);
                     recordToUpdate.ArchivoNombre = incomingRecord.ArchivoNombre;
                     recordToUpdate.TipoDocumentacion = incomingRecord.TipoDocumentacion;
-                    recordToUpdate.Imagen = incomingRecord.Imagen;
+                    recordToUpdate.Imagen = Convert.FromBase64String(incomingRecord.Imagen);
                 }
                 else
                 {

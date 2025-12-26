@@ -85,25 +85,24 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
                 Comentario = "Denuncia creada desde sistema APIArt",
                 AutorizacionEstado = string.Empty
             };
-            
+
             record.DenunciaInstancia = [];
             record.DenunciaInstancia.Add(denunciaInstancia);
             await unitOfWork.Repository<DenunciaInstancia>().AddAsync(denunciaInstancia);
 
-            if (request.DenunciaInstanciaImagenes.Count > 0)
+            foreach (var imagen in request.DenunciaInstanciaImagenes)
             {
-                var denunciaInstanciaImagenes = mapper.Map<List<DenunciaInstanciaImagen>>(request.DenunciaInstanciaImagenes);
-                foreach (var imagen in denunciaInstanciaImagenes)
-                {
-                    imagen.InternoRefDenImgTipo = 0;
-                    await unitOfWork.Repository<DenunciaInstanciaImagen>().AddAsync(imagen);
-                }
+                var denunciaInstanciaImagen = mapper.Map<DenunciaInstanciaImagen>(imagen);
 
-                data.DenunciaInstanciaImagenes = mapper.Map<List<DenunciaInstanciaImagenVm>>(denunciaInstanciaImagenes);
-            }            
+                denunciaInstanciaImagen.InternoRefDenImgTipo = 0;
+                denunciaInstanciaImagen.Imagen = Convert.FromBase64String(imagen.Imagen);
+                await unitOfWork.Repository<DenunciaInstanciaImagen>().AddAsync(denunciaInstanciaImagen);
+            }
+
+            data.DenunciaInstanciaImagenes = mapper.Map<List<DenunciaInstanciaImagenVm>>(request.DenunciaInstanciaImagenes);
 
             //Commit
-            await unitOfWork.CommitAsync();                       
+            await unitOfWork.CommitAsync();
 
             return data;
         }
@@ -112,7 +111,7 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
             Console.WriteLine(ex.InnerException?.Message);
             throw;
         }
-        
+
 
     }
 }

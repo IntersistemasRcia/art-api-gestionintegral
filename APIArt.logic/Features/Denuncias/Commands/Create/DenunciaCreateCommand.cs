@@ -1,6 +1,5 @@
 ﻿using APIArt.core.Vms;
 using MediatR;
-using System.ComponentModel.DataAnnotations;
 
 namespace APIArt.logic.Features.Denuncias.Commands.Create;
 
@@ -218,5 +217,5 @@ public class DenunciaInstanciaImagenCreateCommand
 
     public string? ArchivoNombre { get; set; }
 
-    public byte[]? Imagen { get; set; }
+    public string? Imagen { get; set; }
 }
