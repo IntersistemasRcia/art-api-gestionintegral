@@ -74,6 +74,8 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
 
             await unitOfWork.Repository<Denuncia>().AddAsync(record);
 
+            var data = mapper.Map<DenunciaVm>(record);
+
             //Denuncia Instancia e Imagenes
             var denunciaInstancia = new DenunciaInstancia()
             {
@@ -88,20 +90,20 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
             record.DenunciaInstancia.Add(denunciaInstancia);
             await unitOfWork.Repository<DenunciaInstancia>().AddAsync(denunciaInstancia);
 
-            var denunciaInstanciaImagenes = mapper.Map<List<DenunciaInstanciaImagen>>(request.DenunciaInstanciaImagenes);
-            foreach (var imagen in denunciaInstanciaImagenes)
+            if (request.DenunciaInstanciaImagenes.Count > 0)
             {
-                imagen.InternoDenInst = record.DenunciaNro;
-                imagen.InternoRefDenImgTipo = 0;
-                await unitOfWork.Repository<DenunciaInstanciaImagen>().AddAsync(imagen);
-            }
+                var denunciaInstanciaImagenes = mapper.Map<List<DenunciaInstanciaImagen>>(request.DenunciaInstanciaImagenes);
+                foreach (var imagen in denunciaInstanciaImagenes)
+                {
+                    imagen.InternoRefDenImgTipo = 0;
+                    await unitOfWork.Repository<DenunciaInstanciaImagen>().AddAsync(imagen);
+                }
+
+                data.DenunciaInstanciaImagenes = mapper.Map<List<DenunciaInstanciaImagenVm>>(denunciaInstanciaImagenes);
+            }            
 
             //Commit
-            await unitOfWork.CommitAsync();
-
-            var data = mapper.Map<DenunciaVm>(record);
-
-            data.DenunciaInstanciaImagenes = mapper.Map<List<DenunciaInstanciaImagenVm>>(denunciaInstanciaImagenes);
+            await unitOfWork.CommitAsync();                       
 
             return data;
         }

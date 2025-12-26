@@ -3702,7 +3702,7 @@ namespace APIArt.logic.Migrations
                     b.Property<int>("DenunciaCanalIngresoInterno")
                         .HasColumnType("int");
 
-                    b.Property<int?>("DenunciaNro")
+                    b.Property<int>("DenunciaNro")
                         .HasColumnType("int");
 
                     b.Property<int?>("EmpCiiu")
@@ -4004,9 +4004,6 @@ namespace APIArt.logic.Migrations
                     b.Property<int>("Denuncia")
                         .HasColumnType("int");
 
-                    b.Property<int?>("DenunciaInterno")
-                        .HasColumnType("int");
-
                     b.Property<DateTime?>("FechaHora")
                         .HasColumnType("datetime");
 
@@ -4157,7 +4154,7 @@ namespace APIArt.logic.Migrations
                     b.HasKey("Interno")
                         .HasName("PorInternoDenunciaInstancia");
 
-                    b.HasIndex("DenunciaInterno");
+                    b.HasIndex("Denuncia");
 
                     b.ToTable("DenunciaInstancia");
                 });
@@ -4217,9 +4214,6 @@ namespace APIArt.logic.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(255)");
 
-                    b.Property<int?>("DenunciaInstanciaInterno")
-                        .HasColumnType("int");
-
                     b.Property<byte[]>("Imagen")
                         .HasColumnType("image");
 
@@ -4235,7 +4229,7 @@ namespace APIArt.logic.Migrations
 
                     b.HasKey("Interno");
 
-                    b.HasIndex("DenunciaInstanciaInterno");
+                    b.HasIndex("InternoDenInst");
 
                     b.ToTable("DenunciaInstanciaImagenes");
                 });
@@ -31318,14 +31312,17 @@ namespace APIArt.logic.Migrations
                 {
                     b.HasOne("APIArt.core.Models.Denuncias.Denuncia", null)
                         .WithMany("DenunciaInstancia")
-                        .HasForeignKey("DenunciaInterno");
+                        .HasForeignKey("Denuncia")
+                        .HasPrincipalKey("DenunciaNro")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstanciaImagen", b =>
                 {
                     b.HasOne("APIArt.core.Models.Denuncias.DenunciaInstancia", null)
                         .WithMany("DenunciaInstanciaImagenes")
-                        .HasForeignKey("DenunciaInstanciaInterno");
+                        .HasForeignKey("InternoDenInst");
                 });
 
             modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaSiniestro", b =>

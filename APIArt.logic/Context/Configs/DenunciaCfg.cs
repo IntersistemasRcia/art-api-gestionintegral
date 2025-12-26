@@ -193,11 +193,11 @@ public class DenunciaCfg : IEntityTypeConfiguration<Denuncia>
             .HasForeignKey<DenunciaEstadoTrabajador>(builder => builder.InternoDenuncia)
             .OnDelete(DeleteBehavior.Restrict);
 
-        //builder
-        //    .HasMany(e => e.DenunciaInstancia)
-        //    .WithOne()
-        //    .HasForeignKey(e => e.Denuncia)
-        //    .HasPrincipalKey(e => e.DenunciaNro)
-        //    .OnDelete(DeleteBehavior.Restrict);
+        builder
+            .HasMany(e => e.DenunciaInstancia)
+            .WithOne()
+            .HasForeignKey(e => e.Denuncia)
+            .HasPrincipalKey(e => e.DenunciaNro)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

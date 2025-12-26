@@ -90,9 +90,10 @@ public class DenunciaInstanciaCfg : IEntityTypeConfiguration<DenunciaInstancia>
             .HasMaxLength(10)
             .IsUnicode(false);
 
-        //builder.HasMany(e => e.DenunciaInstanciaImagenes)
-        //    .WithOne()
-        //    .HasForeignKey(di => di.InternoDenInst)
-        //    .OnDelete(DeleteBehavior.ClientSetNull);
+        builder.HasMany(e => e.DenunciaInstanciaImagenes)
+            .WithOne()
+            .HasPrincipalKey(di => di.Interno)
+            .HasForeignKey(di => di.InternoDenInst)
+            .OnDelete(DeleteBehavior.ClientSetNull);
     }
 }
