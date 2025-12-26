@@ -7,4 +7,6 @@ public class DenunciaInstanciaVm
     public string? TipoInstancia { get; set; }
 
     public string? Comentario { get; set; }
+
+    public List<DenunciaInstanciaImagenVm> DenunciaInstanciaImagenes { get; set; } = new();
 }

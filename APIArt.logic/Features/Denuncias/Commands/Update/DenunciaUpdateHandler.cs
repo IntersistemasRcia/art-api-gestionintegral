@@ -140,7 +140,7 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
 
             var data = mapper.Map<DenunciaVm>(record);
 
-            data.DenunciaInstanciaImagenes = mapper.Map<List<DenunciaInstanciaImagenVm>>(request.DenunciaInstanciaImagenes);
+            //data.DenunciaInstanciaImagenes = mapper.Map<List<DenunciaInstanciaImagenVm>>(request.DenunciaInstanciaImagenes);
 
             return data;
         }

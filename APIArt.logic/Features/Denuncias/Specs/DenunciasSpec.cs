@@ -64,5 +64,6 @@ public class DenunciasSpec : BaseSpecification<Denuncia>
         AddInclude(x => x.Include(x => x.DenunciaCanalIngreso)!);
         AddInclude(x => x.Include(x => x.DenunciaContactoInicial)!);
         AddInclude(x => x.Include(x => x.DenunciaEstadoTrabajador)!);
+        AddInclude(x => x.Include(x => x.DenunciaInstancia)!.ThenInclude(x => x.DenunciaInstanciaImagenes)!);
     }
 }

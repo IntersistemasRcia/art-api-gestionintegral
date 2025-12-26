@@ -191,7 +191,7 @@ public class DenunciaVm
 
     public string? EstTrabPrestadorTraslado { get; set; }
 
-    public List<DenunciaSiniestroVm> DenunciaSiniestros { get; set; } = new();
+    public List<DenunciaSiniestroVm> DenunciaSiniestros { get; set; } = new();    
 
-    public List<DenunciaInstanciaImagenVm> DenunciaInstanciaImagenes { get; set; } = new();
+    public List<DenunciaInstanciaVm> DenunciaInstancia { get; set; } = new();
 }
