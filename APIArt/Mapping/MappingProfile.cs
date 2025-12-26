@@ -136,7 +136,7 @@ public class MappingProfile : Profile
         CreateMap<DenunciaInstancia, DenunciaInstanciaVm>();
 
         CreateMap<DenunciaInstanciaImagen, DenunciaInstanciaImagenVm>()
-            .ForMember(s => s.Imagen, opt => opt.Ignore());
+            .ForMember(s => s.Imagen, d => d.MapFrom(x => Convert.ToBase64String(x.Imagen)));
 
         #endregion
 

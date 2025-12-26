@@ -30,6 +30,7 @@ public class DenunciasGetByIdHandler : IRequestHandler<DenunciasGetByIdQuery, De
 
         record.TrimAllStrings();
 
-        return mapper.Map<DenunciaVm>(record);
+        var data = mapper.Map<DenunciaVm>(record);
+        return data;
     }
 }
