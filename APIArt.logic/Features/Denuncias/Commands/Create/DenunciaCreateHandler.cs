@@ -30,6 +30,7 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
 
             var last = await unitOfWork.Repository<Denuncia>().GetLastInternoAsync(x => x.DenunciaNro < 9000000);
 
+            var dateTimeNow = DateTime.Now;
             record.DenunciaNro = last.DenunciaNro + 1;
             record.DenunciaSiniestros = new List<DenunciaSiniestro>
             {
@@ -37,8 +38,8 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
                 {
                     Denuncia = record.DenunciaNro.Value,
                     Descripcion = request.Descripcion,
-                    SiniestroFecha = DateTimeHelper.ToClarionDate(request.FechaHoraSiniestro),
-                    SiniestroHora = DateTimeHelper.ToClarionTime(request.FechaHoraSiniestro),
+                    SiniestroFecha = DateTimeHelper.ToClarionDate(dateTimeNow),
+                    SiniestroHora = DateTimeHelper.ToClarionTime(dateTimeNow),
                     EnViaPublica = request.EnViaPublica,
                     Roam = request.Roam,
                     RoamNumero = request.RoamNumero,

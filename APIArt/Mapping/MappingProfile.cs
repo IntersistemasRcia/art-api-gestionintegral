@@ -177,7 +177,8 @@ public class MappingProfile : Profile
 
         CreateMap<DenunciaInstanciaImagenCreateCommand, DenunciaInstanciaImagenVm>();
 
-        CreateMap<DenunciaInstanciaImagenUpdateCommand, DenunciaInstanciaImagen>();
+        CreateMap<DenunciaInstanciaImagenUpdateCommand, DenunciaInstanciaImagen>()
+            .ForMember(s => s.Imagen, opt => opt.Ignore());
 
         CreateMap<DenunciaInstanciaImagenUpdateCommand, DenunciaInstanciaImagenVm>();
 
