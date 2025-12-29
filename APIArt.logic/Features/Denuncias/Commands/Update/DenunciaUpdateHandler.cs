@@ -38,15 +38,14 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
 
             mapper.Map(request, record);
 
-            var dateTimeNow = DateTime.Now;
             record.DenunciaNro = request.DenunciaNro;
 
             //Denuncia Siniestro
             var denunciaSiniestro = new DenunciaSiniestro
             {
                 Descripcion = request.Descripcion,
-                SiniestroFecha = DateTimeHelper.ToClarionDate(dateTimeNow),
-                SiniestroHora = DateTimeHelper.ToClarionTime(dateTimeNow),
+                SiniestroFecha = DateTimeHelper.ToClarionDate(request.FechaHoraSiniestro),
+                SiniestroHora = DateTimeHelper.ToClarionTime(request.FechaHoraSiniestro),
                 EnViaPublica = request.EnViaPublica,
                 Roam = request.Roam,
                 RoamNumero = request.RoamNumero,
