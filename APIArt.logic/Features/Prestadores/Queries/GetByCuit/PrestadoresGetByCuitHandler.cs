@@ -25,6 +25,9 @@ public class PrestadoresGetByCuitHandler : IRequestHandler<PrestadoresGetByCuitQ
             throw new KeyNotFoundException($"No se encontró prestador con CUIT {request.CUIT}");
         }
 
-        return _mapper.Map<PrestadorVm>(record);
+        var data = _mapper.Map<PrestadorVm>(record);
+        data.RazonSocial = (await _unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == data.CUIT)).RazonSocial ?? string.Empty;
+
+        return data;
     }
 }
