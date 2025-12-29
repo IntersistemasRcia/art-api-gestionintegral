@@ -43,7 +43,6 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
             //Denuncia Siniestro
             var denunciaSiniestro = new DenunciaSiniestro
             {
-                Denuncia = record.DenunciaNro.Value,
                 Descripcion = request.Descripcion,
                 SiniestroFecha = DateTimeHelper.ToClarionDate(request.FechaHoraSiniestro),
                 SiniestroHora = DateTimeHelper.ToClarionTime(request.FechaHoraSiniestro),

@@ -31330,6 +31330,8 @@ namespace APIArt.logic.Migrations
                     b.HasOne("APIArt.core.Models.Denuncias.Denuncia", null)
                         .WithMany("DenunciaSiniestros")
                         .HasForeignKey("Denuncia")
+                        .HasPrincipalKey("DenunciaNro")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 

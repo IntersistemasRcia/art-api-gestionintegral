@@ -179,7 +179,8 @@ public class DenunciaCfg : IEntityTypeConfiguration<Denuncia>
         builder.HasMany(e => e.DenunciaSiniestros)
             .WithOne()
             .HasForeignKey(e => e.Denuncia)
-            .OnDelete(DeleteBehavior.ClientSetNull);
+            .HasPrincipalKey(e => e.DenunciaNro)
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder
             .HasOne(builder => builder.DenunciaContactoInicial)
