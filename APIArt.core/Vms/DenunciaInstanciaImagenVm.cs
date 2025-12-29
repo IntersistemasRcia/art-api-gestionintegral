@@ -4,6 +4,7 @@ namespace ArtApiGestionIntegral.core.Vms;
 
 public class DenunciaInstanciaImagenVm
 {
+    public int Interno { get; set; }
     public int? InternoDenInst { get; set; }
 
     public int? InternoRefDenImgTipo { get; set; }
