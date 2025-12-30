@@ -1,5 +1,6 @@
 ﻿using APIArt.core.Models.Common;
 using Microsoft.Data.SqlClient;
+using System.Data;
 
 namespace APIArt.core.Contracts;
 
@@ -12,4 +13,6 @@ public interface IUnitOfWork : IDisposable
     Task BeginTransactionAsync();
 
     SqlConnection SqlConnection { get; }
+
+    IDbTransaction DbTransaction { get; }
 }
