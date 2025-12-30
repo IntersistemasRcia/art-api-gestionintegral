@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Configuration;
 using System.Collections;
 using System.Data;
+using System.Data.Common;
 
 namespace APIArt.logic.Persistence;
 
@@ -89,11 +90,5 @@ public class UnitOfWork : IUnitOfWork
         }
     }
 
-    public IDbTransaction DbTransaction
-    {
-        get
-        {
-            return _transaction?.GetDbTransaction();
-        }
-    }
+    public IDbTransaction DbTransaction => _transaction.GetDbTransaction();
 }

@@ -1,6 +1,7 @@
 ﻿using APIArt.core.Models.Common;
 using Microsoft.Data.SqlClient;
 using System.Data;
+using System.Data.Common;
 
 namespace APIArt.core.Contracts;
 
