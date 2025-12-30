@@ -4,6 +4,7 @@ using APIArt.core.Vms;
 using APIArt.logic.Helpers;
 using ArtApiGestionIntegral.core.Vms;
 using AutoMapper;
+using Dapper;
 using MediatR;
 using System.Globalization;
 
@@ -32,6 +33,8 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
 
             var dateTimeNow = DateTime.Now;
             record.DenunciaNro = last.DenunciaNro + 1;
+            record.NroPreDenuncia = await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<int>("SELECT ISNULL(MAX(NroPreDenuncia), 0) + 1 FROM Denuncia");
+
             record.DenunciaSiniestros = new List<DenunciaSiniestro>
             {
                 new DenunciaSiniestro

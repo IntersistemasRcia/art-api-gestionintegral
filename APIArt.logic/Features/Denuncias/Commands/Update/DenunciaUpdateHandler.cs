@@ -38,7 +38,7 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
 
             mapper.Map(request, record);
 
-            record.DenunciaNro = request.DenunciaNro;
+            //record.DenunciaNro = request.DenunciaNro;
 
             //Denuncia Siniestro
             var denunciaSiniestro = new DenunciaSiniestro

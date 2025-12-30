@@ -3909,6 +3909,9 @@ namespace APIArt.logic.Migrations
                     b.Property<int?>("Estado")
                         .HasColumnType("int");
 
+                    b.Property<int>("NroPreDenuncia")
+                        .HasColumnType("int");
+
                     b.Property<string>("OrigenIngreso")
                         .HasMaxLength(30)
                         .HasColumnType("nchar(30)")

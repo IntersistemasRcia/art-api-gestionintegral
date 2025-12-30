@@ -1,6 +1,5 @@
 ﻿using APIArt.core.Models.Common;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage;
+using Microsoft.Data.SqlClient;
 
 namespace APIArt.core.Contracts;
 
@@ -11,4 +10,6 @@ public interface IUnitOfWork : IDisposable
     Task<int> CommitAsync();
 
     Task BeginTransactionAsync();
+
+    SqlConnection SqlConnection { get; }
 }
