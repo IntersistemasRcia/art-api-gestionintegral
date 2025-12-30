@@ -53,4 +53,6 @@ public class EmpresaVm : BaseModel
     public int? CodLocalidadPostal { get; set; }
 
     public string? Telefonos { get; set; }
+
+    public string? Email { get; set; }
 }
