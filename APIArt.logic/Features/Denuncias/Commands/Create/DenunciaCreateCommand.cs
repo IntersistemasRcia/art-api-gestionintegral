@@ -1,5 +1,6 @@
 ﻿using APIArt.core.Vms;
 using MediatR;
+using System.ComponentModel.DataAnnotations;
 
 namespace APIArt.logic.Features.Denuncias.Commands.Create;
 
@@ -182,6 +183,18 @@ public class DenunciaCreateCommand : IRequest<DenunciaVm>
     public string? ConIniCodPostal { get; set; }
 
     public string? ConIniLocalidad { get; set; }
+
+    public string? ConIniDomicilioCalle { get; set; }
+
+    public string? ConIniDomicilioNumero { get; set; }
+
+    public string? ConIniDomicilioPiso { get; set; }
+
+    public string? ConIniDomicilioDepartamento { get; set; }
+
+    public string? ConIniDomicilioEntreCalle { get; set; }
+
+    public string? ConIniDomicilioYCalle { get; set; }
 
 
     //DenunciaEstadoTrabajador

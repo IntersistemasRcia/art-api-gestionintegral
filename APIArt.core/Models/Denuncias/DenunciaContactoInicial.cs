@@ -29,4 +29,22 @@ public class DenunciaContactoInicial : AuditableModel
 
     [StringLength(200)]
     public string? Localidad { get; set; }
+
+    [StringLength(200)]
+    public string? DomicilioCalle { get; set; }
+
+    [StringLength(50)]
+    public string? DomicilioNumero { get; set; }
+
+    [StringLength(50)]
+    public string? DomicilioPiso { get; set; }
+
+    [StringLength(50)]
+    public string? DomicilioDepartamento { get; set; }
+
+    [StringLength(200)]
+    public string? DomicilioEntreCalle { get; set; }
+
+    [StringLength(200)]
+    public string? DomicilioYCalle { get; set; }
 }

@@ -189,6 +189,18 @@ public class DenunciaUpdateCommand : IRequest<DenunciaVm>
 
     public string? ConIniLocalidad { get; set; }
 
+    public string? ConIniDomicilioCalle { get; set; }
+
+    public string? ConIniDomicilioNumero { get; set; }
+
+    public string? ConIniDomicilioPiso { get; set; }
+
+    public string? ConIniDomicilioDepartamento { get; set; }
+
+    public string? ConIniDomicilioEntreCalle { get; set; }
+
+    public string? ConIniDomicilioYCalle { get; set; }
+
 
     //DenunciaEstadoTrabajador
     public string? EstTrabEstaConsciente { get; set; }
