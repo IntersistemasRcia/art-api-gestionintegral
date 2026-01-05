@@ -62,6 +62,12 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
             record.DenunciaContactoInicial.CodLocalidad = request.ConIniCodLocalidad;
             record.DenunciaContactoInicial.CodPostal = request.ConIniCodPostal;
             record.DenunciaContactoInicial.Localidad = request.ConIniLocalidad;
+            record.DenunciaContactoInicial.DomicilioCalle = request.ConIniDomicilioCalle;
+            record.DenunciaContactoInicial.DomicilioNumero = request.ConIniDomicilioNumero;
+            record.DenunciaContactoInicial.DomicilioPiso = request.ConIniDomicilioPiso;
+            record.DenunciaContactoInicial.DomicilioDepartamento = request.ConIniDomicilioDepartamento;
+            record.DenunciaContactoInicial.DomicilioEntreCalle = request.ConIniDomicilioEntreCalle;
+            record.DenunciaContactoInicial.DomicilioYCalle = request.ConIniDomicilioYCalle;
 
             //Estado Trabajador
             record.DenunciaEstadoTrabajador = new();
