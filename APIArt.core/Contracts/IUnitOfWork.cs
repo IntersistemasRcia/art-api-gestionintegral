@@ -1,6 +1,7 @@
 ﻿using APIArt.core.Models.Common;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage;
+using Microsoft.Data.SqlClient;
+using System.Data;
+using System.Data.Common;
 
 namespace APIArt.core.Contracts;
 
@@ -11,4 +12,8 @@ public interface IUnitOfWork : IDisposable
     Task<int> CommitAsync();
 
     Task BeginTransactionAsync();
+
+    SqlConnection SqlConnection { get; }
+
+    IDbTransaction DbTransaction { get; }
 }

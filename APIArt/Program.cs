@@ -1,15 +1,15 @@
 using APIArt.core.Contracts;
 using APIArt.core.Models;
+using APIArt.logic.Features.Denuncias.Commands.Create;
 using APIArt.logic.Persistence;
 using APIArt.logic.Services;
 using APIArt.Mapping;
 using APIArt.Middleware;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
+using ArtApiGestionIntegral.logic.Features.Denuncias.Commands.Update;
+using ArtApiGestionIntegral.logic.Validation;
+using FluentValidation;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.IdentityModel.Tokens;
-using System.Reflection;
-using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -64,6 +64,16 @@ builder.Services.AddCors(opt =>
 
 //Cache
 builder.Services.AddSingleton<ICacheService, CacheService>();
+
+//Validators
+var assemblies = new[]
+{
+    typeof(DenunciaCreateValidator).Assembly,
+    typeof(DenunciaUpdateValidator).Assembly,
+    // Agrega aquí otros assemblies si tienes más validadores en otros proyectos
+};
+builder.Services.AddValidatorsFromAssemblies(assemblies);
+builder.Services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
 
 var app = builder.Build();
 

@@ -4,12 +4,16 @@ using APIArt.core.Models.FormulariosRAR;
 using APIArt.core.Models.FormulariosRGRL;
 using APIArt.core.Vms;
 using APIArt.logic.Features.Denuncias.Commands.Create;
+using APIArt.logic.Features.Denuncias.Commands.Patch;
 using APIArt.logic.Features.FormulariosRAR.Commands.Create;
 using APIArt.logic.Features.FormulariosRAR.Commands.Patch;
 using APIArt.logic.Features.FormulariosRAR.Commands.Update;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Create;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Patch;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Update;
+using APIArt.logic.Helpers;
+using ArtApiGestionIntegral.core.Vms;
+using ArtApiGestionIntegral.logic.Features.Denuncias.Commands.Update;
 using AutoMapper;
 
 namespace APIArt.Mapping;
@@ -83,14 +87,38 @@ public class MappingProfile : Profile
 
         CreateMap<RefAgenteCausante, RefAgenteCausanteVm>();
 
-        CreateMap<Denuncia, DenunciaVm>();
+        CreateMap<Denuncia, DenunciaVm>()
+            .ForMember(s => s.ConIniTelefono, d => d.MapFrom(x => x.DenunciaContactoInicial.Telefono))
+            .ForMember(s => s.ConIniApellidoNombres, d => d.MapFrom(x => x.DenunciaContactoInicial.ApellidoNombres))
+            .ForMember(s => s.ConIniRelacionConFamiliar, d => d.MapFrom(x => x.DenunciaContactoInicial.RelacionConFamiliar))
+            .ForMember(s => s.ConIniTipoDenuncia, d => d.MapFrom(x => x.DenunciaContactoInicial.TipoDenuncia))
+            .ForMember(s => s.ConIniTipoSiniestro, d => d.MapFrom(x => x.DenunciaContactoInicial.TipoSiniestro))
+            .ForMember(s => s.ConIniCodLocalidad, d => d.MapFrom(x => x.DenunciaContactoInicial.CodLocalidad))
+            .ForMember(s => s.ConIniCodPostal, d => d.MapFrom(x => x.DenunciaContactoInicial.CodPostal))
+            .ForMember(s => s.ConIniLocalidad, d => d.MapFrom(x => x.DenunciaContactoInicial.Localidad))
+            .ForMember(s => s.ConIniDomicilioCalle, d => d.MapFrom(x => x.DenunciaContactoInicial.DomicilioCalle))
+            .ForMember(s => s.ConIniDomicilioNumero, d => d.MapFrom(x => x.DenunciaContactoInicial.DomicilioNumero))
+            .ForMember(s => s.ConIniDomicilioPiso, d => d.MapFrom(x => x.DenunciaContactoInicial.DomicilioPiso))
+            .ForMember(s => s.ConIniDomicilioDepartamento, d => d.MapFrom(x => x.DenunciaContactoInicial.DomicilioDepartamento))
+            .ForMember(s => s.ConIniDomicilioEntreCalle, d => d.MapFrom(x => x.DenunciaContactoInicial.DomicilioEntreCalle))
+            .ForMember(s => s.ConIniDomicilioYCalle, d => d.MapFrom(x => x.DenunciaContactoInicial.DomicilioYCalle))
+            .ForMember(s => s.EstTrabEstaConsciente, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.EstaConsciente))
+            .ForMember(s => s.EstTrabColor, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.Color))
+            .ForMember(s => s.EstTrabHabla, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.Habla))
+            .ForMember(s => s.EstTrabGravedad, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.Gravedad))
+            .ForMember(s => s.EstTrabRespira, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.Respira))
+            .ForMember(s => s.EstTrabObservaciones, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.Observaciones))
+            .ForMember(s => s.EstTrabTieneHemorragia, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.TieneHemorragia))
+            .ForMember(s => s.EstTrabContextoDenuncia, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.ContextoDenuncia))
+            .ForMember(s => s.EstTrabVerificaContactoInicial, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.VerificaContactoInicial))
+            .ForMember(s => s.EstTrabPrestadorTraslado, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.PrestadorTraslado));
 
         CreateMap<Denuncia, DenunciaGetAllVm>()
             .ForMember(s => s.EmpleadoNombre, d => d.MapFrom(x => x.AfiNombre != null ? x.AfiNombre.Trim() : string.Empty))
             .ForMember(s => s.EmpleadoCuil, d => d.MapFrom(x => x.AfiCuil))
             .ForMember(s => s.EmpleadorCUIT, d => d.MapFrom(x => x.EmpCuit))
             .ForMember(s => s.EmpleadorPoliza, d => d.MapFrom(x => x.EmpPoliza))
-            .ForMember(s => s.EmpleadorRazonSocial, d => d.MapFrom(x => x.EmpRazonSocial));
+            .ForMember(s => s.EmpleadorRazonSocial, d => d.MapFrom(x => x.EmpRazonSocial));            
 
         CreateMap<RefPais, PaisVm>()
             .ForMember(s => s.Codigo, d => d.MapFrom(x => x.Interno));
@@ -107,6 +135,14 @@ public class MappingProfile : Profile
         CreateMap<RefRoam, RoamVm>();
 
         CreateMap<EmpleadorTrabajador, EmpleadorTrabajadorVm>();
+
+        CreateMap<DenunciaSiniestro, DenunciaSiniestroVm>()
+            .ForMember(s => s.FechaHoraSiniestro, d => d.MapFrom(x => DateTimeHelper.FromClarionDateTime(x.SiniestroFecha.Value, x.SiniestroHora.Value)));
+
+        CreateMap<DenunciaInstancia, DenunciaInstanciaVm>();
+
+        CreateMap<DenunciaInstanciaImagen, DenunciaInstanciaImagenVm>()
+            .ForMember(s => s.Imagen, d => d.MapFrom(x => Convert.ToBase64String(x.Imagen)));
 
         #endregion
 
@@ -138,12 +174,26 @@ public class MappingProfile : Profile
 
         CreateMap<DenunciaCreateCommand, Denuncia>();
 
+        CreateMap<DenunciaUpdateCommand, Denuncia>();
+
+        CreateMap<DenunciaPatchCommand, Denuncia>();
+
+        CreateMap<DenunciaInstanciaImagenCreateCommand, DenunciaInstanciaImagen>()
+            .ForMember(s => s.Imagen, opt => opt.Ignore());
+
+        CreateMap<DenunciaInstanciaImagenCreateCommand, DenunciaInstanciaImagenVm>();
+
+        CreateMap<DenunciaInstanciaImagenUpdateCommand, DenunciaInstanciaImagen>()
+            .ForMember(s => s.Imagen, opt => opt.Ignore());
+
+        CreateMap<DenunciaInstanciaImagenUpdateCommand, DenunciaInstanciaImagenVm>();
+
         #endregion
 
         CreateMap<EstablecimientoUpdateVms, RefEstablecimiento>()
-    .ForMember(d => d.Interno, x => x.Ignore())
-    .ForMember(d => d.SRTLocalidad, x => x.Ignore()) 
-    .ForMember(d => d.SRTLocalidadInterno, x => x.Ignore()) 
-    .ForMember(d => d.FechaBaja, x => x.Ignore()); 
+        .ForMember(d => d.Interno, x => x.Ignore())
+        .ForMember(d => d.SRTLocalidad, x => x.Ignore()) 
+        .ForMember(d => d.SRTLocalidadInterno, x => x.Ignore()) 
+        .ForMember(d => d.FechaBaja, x => x.Ignore()); 
     }
 }

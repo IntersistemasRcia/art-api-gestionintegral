@@ -18,7 +18,7 @@ namespace APIArt.logic.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .UseCollation("Modern_Spanish_CI_AS")
-                .HasAnnotation("ProductVersion", "9.0.11")
+                .HasAnnotation("ProductVersion", "10.0.1")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -3702,7 +3702,7 @@ namespace APIArt.logic.Migrations
                     b.Property<int>("DenunciaCanalIngresoInterno")
                         .HasColumnType("int");
 
-                    b.Property<int?>("DenunciaNro")
+                    b.Property<int>("DenunciaNro")
                         .HasColumnType("int");
 
                     b.Property<int?>("EmpCiiu")
@@ -3909,6 +3909,9 @@ namespace APIArt.logic.Migrations
                     b.Property<int?>("Estado")
                         .HasColumnType("int");
 
+                    b.Property<int>("NroPreDenuncia")
+                        .HasColumnType("int");
+
                     b.Property<string>("OrigenIngreso")
                         .HasMaxLength(30)
                         .HasColumnType("nchar(30)")
@@ -3982,210 +3985,7 @@ namespace APIArt.logic.Migrations
                     b.ToTable("DenunciaCanalIngreso");
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstanciaAuditorium", b =>
-                {
-                    b.Property<int>("Interno")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
-
-                    b.Property<double?>("AuditorDocumento")
-                        .HasColumnType("float");
-
-                    b.Property<int?>("AuditorInterno")
-                        .HasColumnType("int");
-
-                    b.Property<string>("AuditorNombre")
-                        .HasMaxLength(30)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(30)");
-
-                    b.Property<string>("AutorizacionEstado")
-                        .HasMaxLength(1)
-                        .IsUnicode(false)
-                        .HasColumnType("char(1)")
-                        .IsFixedLength();
-
-                    b.Property<string>("Comentario")
-                        .HasMaxLength(1000)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(1000)");
-
-                    b.Property<int?>("DenInstInterno")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime?>("MovimientoFechaHora")
-                        .HasColumnType("datetime");
-
-                    b.HasKey("Interno")
-                        .HasName("DenInstAud_PorInterno");
-
-                    b.ToTable("DenunciaInstanciaAuditoria");
-                });
-
-            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstanciaImagene", b =>
-                {
-                    b.Property<int>("Interno")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
-
-                    b.Property<string>("ArchivoNombre")
-                        .HasMaxLength(255)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(255)");
-
-                    b.Property<byte[]>("Imagen")
-                        .HasColumnType("image");
-
-                    b.Property<int?>("InternoDenInst")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("InternoRefDenImgTipo")
-                        .HasColumnType("int");
-
-                    b.HasKey("Interno");
-
-                    b.ToTable("DenunciaInstanciaImagenes");
-                });
-
-            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstanciaReingreso", b =>
-                {
-                    b.Property<int>("Interno")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
-
-                    b.Property<int?>("DenInstInterno")
-                        .HasColumnType("int")
-                        .HasColumnName("DenInst_Interno");
-
-                    b.Property<byte?>("MotivoAceptacion")
-                        .HasColumnType("tinyint");
-
-                    b.Property<DateTime?>("MotivoAltaFechaHora")
-                        .HasColumnType("datetime");
-
-                    b.Property<string>("MotivoDenegacion")
-                        .HasMaxLength(255)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(255)");
-
-                    b.Property<string>("MotivoIndicaciones")
-                        .HasMaxLength(255)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(255)");
-
-                    b.HasKey("Interno")
-                        .HasName("DenInstRg_PorInterno");
-
-                    b.HasIndex(new[] { "DenInstInterno" }, "DenInstRg_PorDenInst_Interno");
-
-                    b.ToTable("DenunciaInstanciaReingreso", (string)null);
-                });
-
-            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstanciaReintegro", b =>
-                {
-                    b.Property<int>("Interno")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
-
-                    b.Property<DateOnly?>("AccidenteFecha")
-                        .HasColumnType("date");
-
-                    b.Property<byte?>("Acreditacion")
-                        .HasColumnType("tinyint");
-
-                    b.Property<string>("Beneficiario")
-                        .HasMaxLength(100)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(100)");
-
-                    b.Property<byte?>("Cheque")
-                        .HasColumnType("tinyint");
-
-                    b.Property<int?>("DenInstInterno")
-                        .HasColumnType("int")
-                        .HasColumnName("DenInst_Interno");
-
-                    b.Property<string>("NroCuenta")
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
-
-                    b.Property<double?>("SolicitanteCuit")
-                        .HasColumnType("float")
-                        .HasColumnName("SolicitanteCUIT");
-
-                    b.Property<string>("TipoDeCuenta")
-                        .HasMaxLength(100)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(100)");
-
-                    b.Property<decimal?>("Totales")
-                        .HasColumnType("decimal(14, 2)");
-
-                    b.HasKey("Interno")
-                        .HasName("DenInstRt_PorInterno");
-
-                    b.HasIndex(new[] { "DenInstInterno" }, "DenInstRt_PorDenInst_Interno");
-
-                    b.ToTable("DenunciaInstanciaReintegro", (string)null);
-                });
-
-            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstanciaReintegroDetalle", b =>
-                {
-                    b.Property<int>("Interno")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
-
-                    b.Property<int?>("DenInstInterno")
-                        .HasColumnType("int")
-                        .HasColumnName("DenInst_Interno");
-
-                    b.Property<int?>("DenInstRtInterno")
-                        .HasColumnType("int")
-                        .HasColumnName("DenInstRt_Interno");
-
-                    b.Property<string>("Descripcion")
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
-
-                    b.Property<string>("Factura")
-                        .HasMaxLength(50)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(50)");
-
-                    b.Property<DateOnly?>("Fecha")
-                        .HasColumnType("date");
-
-                    b.Property<decimal?>("Monto")
-                        .HasColumnType("decimal(14, 2)");
-
-                    b.Property<byte?>("Secuencia")
-                        .HasColumnType("tinyint");
-
-                    b.HasKey("Interno")
-                        .HasName("DenInstRtDet_PorInterno");
-
-                    b.HasIndex(new[] { "DenInstRtInterno", "Secuencia" }, "DenInstRtDet_PorDenInstRt_Interno")
-                        .IsUnique()
-                        .HasFilter("[DenInstRt_Interno] IS NOT NULL AND [Secuencia] IS NOT NULL");
-
-                    b.HasIndex(new[] { "DenInstInterno" }, "DenInstRtDet_PorDenInst_Interno");
-
-                    b.ToTable("DenunciaInstanciaReintegroDetalle", (string)null);
-                });
-
-            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstancium", b =>
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstancia", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
@@ -4204,8 +4004,8 @@ namespace APIArt.logic.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(2000)");
 
-                    b.Property<double?>("Denuncia")
-                        .HasColumnType("float");
+                    b.Property<int>("Denuncia")
+                        .HasColumnType("int");
 
                     b.Property<DateTime?>("FechaHora")
                         .HasColumnType("datetime");
@@ -4357,7 +4157,218 @@ namespace APIArt.logic.Migrations
                     b.HasKey("Interno")
                         .HasName("PorInternoDenunciaInstancia");
 
+                    b.HasIndex("Denuncia");
+
                     b.ToTable("DenunciaInstancia");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstanciaAuditorium", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<double?>("AuditorDocumento")
+                        .HasColumnType("float");
+
+                    b.Property<int?>("AuditorInterno")
+                        .HasColumnType("int");
+
+                    b.Property<string>("AuditorNombre")
+                        .HasMaxLength(30)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<string>("AutorizacionEstado")
+                        .HasMaxLength(1)
+                        .IsUnicode(false)
+                        .HasColumnType("char(1)")
+                        .IsFixedLength();
+
+                    b.Property<string>("Comentario")
+                        .HasMaxLength(1000)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<int?>("DenInstInterno")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("MovimientoFechaHora")
+                        .HasColumnType("datetime");
+
+                    b.HasKey("Interno")
+                        .HasName("DenInstAud_PorInterno");
+
+                    b.ToTable("DenunciaInstanciaAuditoria");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstanciaImagen", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<string>("ArchivoNombre")
+                        .HasMaxLength(255)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<byte[]>("Imagen")
+                        .HasColumnType("image");
+
+                    b.Property<int?>("InternoDenInst")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("InternoRefDenImgTipo")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TipoDocumentacion")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Interno");
+
+                    b.HasIndex("InternoDenInst");
+
+                    b.ToTable("DenunciaInstanciaImagenes");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstanciaReingreso", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<int?>("DenInstInterno")
+                        .HasColumnType("int")
+                        .HasColumnName("DenInst_Interno");
+
+                    b.Property<byte?>("MotivoAceptacion")
+                        .HasColumnType("tinyint");
+
+                    b.Property<DateTime?>("MotivoAltaFechaHora")
+                        .HasColumnType("datetime");
+
+                    b.Property<string>("MotivoDenegacion")
+                        .HasMaxLength(255)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("MotivoIndicaciones")
+                        .HasMaxLength(255)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(255)");
+
+                    b.HasKey("Interno")
+                        .HasName("DenInstRg_PorInterno");
+
+                    b.HasIndex(new[] { "DenInstInterno" }, "DenInstRg_PorDenInst_Interno");
+
+                    b.ToTable("DenunciaInstanciaReingreso", (string)null);
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstanciaReintegro", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<DateOnly?>("AccidenteFecha")
+                        .HasColumnType("date");
+
+                    b.Property<byte?>("Acreditacion")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("Beneficiario")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<byte?>("Cheque")
+                        .HasColumnType("tinyint");
+
+                    b.Property<int?>("DenInstInterno")
+                        .HasColumnType("int")
+                        .HasColumnName("DenInst_Interno");
+
+                    b.Property<string>("NroCuenta")
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<double?>("SolicitanteCuit")
+                        .HasColumnType("float")
+                        .HasColumnName("SolicitanteCUIT");
+
+                    b.Property<string>("TipoDeCuenta")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<decimal?>("Totales")
+                        .HasColumnType("decimal(14, 2)");
+
+                    b.HasKey("Interno")
+                        .HasName("DenInstRt_PorInterno");
+
+                    b.HasIndex(new[] { "DenInstInterno" }, "DenInstRt_PorDenInst_Interno");
+
+                    b.ToTable("DenunciaInstanciaReintegro", (string)null);
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstanciaReintegroDetalle", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<int?>("DenInstInterno")
+                        .HasColumnType("int")
+                        .HasColumnName("DenInst_Interno");
+
+                    b.Property<int?>("DenInstRtInterno")
+                        .HasColumnType("int")
+                        .HasColumnName("DenInstRt_Interno");
+
+                    b.Property<string>("Descripcion")
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("Factura")
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<DateOnly?>("Fecha")
+                        .HasColumnType("date");
+
+                    b.Property<decimal?>("Monto")
+                        .HasColumnType("decimal(14, 2)");
+
+                    b.Property<byte?>("Secuencia")
+                        .HasColumnType("tinyint");
+
+                    b.HasKey("Interno")
+                        .HasName("DenInstRtDet_PorInterno");
+
+                    b.HasIndex(new[] { "DenInstRtInterno", "Secuencia" }, "DenInstRtDet_PorDenInstRt_Interno")
+                        .IsUnique()
+                        .HasFilter("[DenInstRt_Interno] IS NOT NULL AND [Secuencia] IS NOT NULL");
+
+                    b.HasIndex(new[] { "DenInstInterno" }, "DenInstRtDet_PorDenInst_Interno");
+
+                    b.ToTable("DenunciaInstanciaReintegroDetalle", (string)null);
                 });
 
             modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaSiniestro", b =>
@@ -31074,6 +31085,177 @@ namespace APIArt.logic.Migrations
                     b.ToTable("xDeterminativa", (string)null);
                 });
 
+            modelBuilder.Entity("ArtApiGestionIntegral.core.Models.Denuncias.DenunciaContactoInicial", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<string>("ApellidoNombres")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("CodLocalidad")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CodPostal")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DeletedObs")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DomicilioCalle")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("DomicilioDepartamento")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("DomicilioEntreCalle")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("DomicilioNumero")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("DomicilioPiso")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("DomicilioYCalle")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("InternoDenuncia")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Localidad")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("RelacionConFamiliar")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Telefono")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("TipoDenuncia")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("TipoSiniestro")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Interno");
+
+                    b.HasIndex("InternoDenuncia")
+                        .IsUnique();
+
+                    b.ToTable("DenunciaContactoInicial");
+                });
+
+            modelBuilder.Entity("ArtApiGestionIntegral.core.Models.Denuncias.DenunciaEstadoTrabajador", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<string>("Color")
+                        .HasMaxLength(2)
+                        .HasColumnType("nvarchar(2)");
+
+                    b.Property<string>("ContextoDenuncia")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DeletedObs")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("EstaConsciente")
+                        .HasMaxLength(2)
+                        .HasColumnType("nvarchar(2)");
+
+                    b.Property<string>("Gravedad")
+                        .HasMaxLength(2)
+                        .HasColumnType("nvarchar(2)");
+
+                    b.Property<string>("Habla")
+                        .HasMaxLength(2)
+                        .HasColumnType("nvarchar(2)");
+
+                    b.Property<int>("InternoDenuncia")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Observaciones")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PrestadorTraslado")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Respira")
+                        .HasMaxLength(2)
+                        .HasColumnType("nvarchar(2)");
+
+                    b.Property<string>("TieneHemorragia")
+                        .HasMaxLength(2)
+                        .HasColumnType("nvarchar(2)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("VerificaContactoInicial")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Interno");
+
+                    b.HasIndex("InternoDenuncia")
+                        .IsUnique();
+
+                    b.ToTable("DenunciaEstadoTrabajador");
+                });
+
             modelBuilder.Entity("AspNetUserRole", b =>
                 {
                     b.Property<string>("UserId")
@@ -31153,11 +31335,30 @@ namespace APIArt.logic.Migrations
                     b.Navigation("DenunciaCanalIngreso");
                 });
 
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstancia", b =>
+                {
+                    b.HasOne("APIArt.core.Models.Denuncias.Denuncia", null)
+                        .WithMany("DenunciaInstancia")
+                        .HasForeignKey("Denuncia")
+                        .HasPrincipalKey("DenunciaNro")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstanciaImagen", b =>
+                {
+                    b.HasOne("APIArt.core.Models.Denuncias.DenunciaInstancia", null)
+                        .WithMany("DenunciaInstanciaImagenes")
+                        .HasForeignKey("InternoDenInst");
+                });
+
             modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaSiniestro", b =>
                 {
                     b.HasOne("APIArt.core.Models.Denuncias.Denuncia", null)
                         .WithMany("DenunciaSiniestros")
                         .HasForeignKey("Denuncia")
+                        .HasPrincipalKey("DenunciaNro")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
@@ -31301,6 +31502,24 @@ namespace APIArt.logic.Migrations
                     b.Navigation("RefEmpleador");
                 });
 
+            modelBuilder.Entity("ArtApiGestionIntegral.core.Models.Denuncias.DenunciaContactoInicial", b =>
+                {
+                    b.HasOne("APIArt.core.Models.Denuncias.Denuncia", null)
+                        .WithOne("DenunciaContactoInicial")
+                        .HasForeignKey("ArtApiGestionIntegral.core.Models.Denuncias.DenunciaContactoInicial", "InternoDenuncia")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ArtApiGestionIntegral.core.Models.Denuncias.DenunciaEstadoTrabajador", b =>
+                {
+                    b.HasOne("APIArt.core.Models.Denuncias.Denuncia", null)
+                        .WithOne("DenunciaEstadoTrabajador")
+                        .HasForeignKey("ArtApiGestionIntegral.core.Models.Denuncias.DenunciaEstadoTrabajador", "InternoDenuncia")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("AspNetUserRole", b =>
                 {
                     b.HasOne("APIArt.core.Models.AspNetRole", null)
@@ -31332,7 +31551,18 @@ namespace APIArt.logic.Migrations
 
             modelBuilder.Entity("APIArt.core.Models.Denuncias.Denuncia", b =>
                 {
+                    b.Navigation("DenunciaContactoInicial");
+
+                    b.Navigation("DenunciaEstadoTrabajador");
+
+                    b.Navigation("DenunciaInstancia");
+
                     b.Navigation("DenunciaSiniestros");
+                });
+
+            modelBuilder.Entity("APIArt.core.Models.Denuncias.DenunciaInstancia", b =>
+                {
+                    b.Navigation("DenunciaInstanciaImagenes");
                 });
 
             modelBuilder.Entity("APIArt.core.Models.FormulariosRAR.FormularioRAR", b =>

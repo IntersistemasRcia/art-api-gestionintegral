@@ -13,7 +13,7 @@ public class EmpresaSpec : BaseSpecification<ReferenteDato>
         AddInclude(x => x.Include(x => x.RefEmpleador)!);
     }
 
-    public EmpresaSpec(EmpresasGetByCUITQuery query) : base()
+    public EmpresaSpec(EmpresasGetByCUITQuery query) : base(x => x.CUIT == query.CUIT)
     {
         AddInclude(x => x.Include(x => x.RefEmpleador)!);
     }

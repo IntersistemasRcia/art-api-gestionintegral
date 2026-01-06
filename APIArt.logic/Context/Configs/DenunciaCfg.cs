@@ -1,4 +1,5 @@
 ﻿using APIArt.core.Models.Denuncias;
+using ArtApiGestionIntegral.core.Models.Denuncias;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -178,6 +179,26 @@ public class DenunciaCfg : IEntityTypeConfiguration<Denuncia>
         builder.HasMany(e => e.DenunciaSiniestros)
             .WithOne()
             .HasForeignKey(e => e.Denuncia)
-            .OnDelete(DeleteBehavior.ClientSetNull);
+            .HasPrincipalKey(e => e.DenunciaNro)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder
+            .HasOne(builder => builder.DenunciaContactoInicial)
+            .WithOne()
+            .HasForeignKey<DenunciaContactoInicial>(builder => builder.InternoDenuncia)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder
+            .HasOne(builder => builder.DenunciaEstadoTrabajador)
+            .WithOne()
+            .HasForeignKey<DenunciaEstadoTrabajador>(builder => builder.InternoDenuncia)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder
+            .HasMany(e => e.DenunciaInstancia)
+            .WithOne()
+            .HasForeignKey(e => e.Denuncia)
+            .HasPrincipalKey(e => e.DenunciaNro)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

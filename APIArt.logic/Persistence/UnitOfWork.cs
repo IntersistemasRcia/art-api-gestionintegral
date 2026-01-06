@@ -1,10 +1,13 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Models;
 using APIArt.core.Models.Common;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Configuration;
 using System.Collections;
+using System.Data;
+using System.Data.Common;
 
 namespace APIArt.logic.Persistence;
 
@@ -78,4 +81,14 @@ public class UnitOfWork : IUnitOfWork
 
         return (IAsyncRepository<TEntity>)repositories[type];
     }
+
+    public SqlConnection SqlConnection
+    {
+        get
+        {
+            return (SqlConnection)context.Database.GetDbConnection();
+        }
+    }
+
+    public IDbTransaction DbTransaction => _transaction.GetDbTransaction();
 }

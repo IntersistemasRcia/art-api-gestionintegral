@@ -1,8 +1,8 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Models.Denuncias;
-using APIArt.core.Models.FormulariosRAR;
 using APIArt.core.Specification;
 using APIArt.logic.Features.Denuncias.Queries.GetAll;
+using Azure.Core;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
@@ -11,7 +11,7 @@ namespace APIArt.logic.Features.Denuncias.Specs;
 public class DenunciasSpec : BaseSpecification<Denuncia>
 {
     public DenunciasSpec(DenunciasGetAllQuery query)
-        : base(x => !query.Estado.HasValue || (int)x.Estado.Value == query.Estado)
+        : base(x => (!query.EmpCuit.HasValue || x.EmpCuit == query.EmpCuit) && (!query.Estado.HasValue || (int)x.Estado.Value == query.Estado))
     {
         AddInclude(x => x.Include(x => x.DenunciaCanalIngreso)!);
 
@@ -55,5 +55,15 @@ public class DenunciasSpec : BaseSpecification<Denuncia>
             if (orderSet.Count > 0)
                 Order = orderSet;
         }
+    }
+
+    public DenunciasSpec(int interno)
+        : base(x => x.Interno == interno)
+    {
+        AddInclude(x => x.Include(x => x.DenunciaSiniestros)!);
+        AddInclude(x => x.Include(x => x.DenunciaCanalIngreso)!);
+        AddInclude(x => x.Include(x => x.DenunciaContactoInicial)!);
+        AddInclude(x => x.Include(x => x.DenunciaEstadoTrabajador)!);
+        AddInclude(x => x.Include(x => x.DenunciaInstancia)!.ThenInclude(x => x.DenunciaInstanciaImagenes)!);
     }
 }

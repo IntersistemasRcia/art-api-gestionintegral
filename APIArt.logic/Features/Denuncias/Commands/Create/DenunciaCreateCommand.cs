@@ -1,5 +1,6 @@
 ﻿using APIArt.core.Vms;
 using MediatR;
+using System.ComponentModel.DataAnnotations;
 
 namespace APIArt.logic.Features.Denuncias.Commands.Create;
 
@@ -147,10 +148,12 @@ public class DenunciaCreateCommand : IRequest<DenunciaVm>
 
     public int Estado { get; set; } = 0;
 
+    public int DenunciaCanalIngresoInterno { get; set; }
+
     //DenunciaSiniestro
     public string? Descripcion { get; set; }
 
-    public DateTime FechaHoraSiniestro { get; set; }
+    //public DateTime FechaHoraSiniestro { get; set; }
 
     public string? EnViaPublica { get; set; }
 
@@ -161,4 +164,71 @@ public class DenunciaCreateCommand : IRequest<DenunciaVm>
     public int RoamInterno { get; set; }
 
     public int RoamAnio { get; set; }
+
+    public string? TipoAccidente { get; set; }
+
+    //DenunciaContectoInicial
+    public string? ConIniTelefono { get; set; }
+
+    public string? ConIniApellidoNombres { get; set; }
+
+    public string? ConIniRelacionConFamiliar { get; set; }
+
+    public string? ConIniTipoDenuncia { get; set; }
+
+    public string? ConIniTipoSiniestro { get; set; }
+
+    public int ConIniCodLocalidad { get; set; }
+
+    public string? ConIniCodPostal { get; set; }
+
+    public string? ConIniLocalidad { get; set; }
+
+    public string? ConIniDomicilioCalle { get; set; }
+
+    public string? ConIniDomicilioNumero { get; set; }
+
+    public string? ConIniDomicilioPiso { get; set; }
+
+    public string? ConIniDomicilioDepartamento { get; set; }
+
+    public string? ConIniDomicilioEntreCalle { get; set; }
+
+    public string? ConIniDomicilioYCalle { get; set; }
+
+
+    //DenunciaEstadoTrabajador
+    public string? EstTrabEstaConsciente { get; set; }
+
+    public string? EstTrabColor { get; set; }
+
+    public string? EstTrabHabla { get; set; }
+
+    public string? EstTrabGravedad { get; set; }
+
+    public string? EstTrabRespira { get; set; }
+
+    public string? EstTrabObservaciones { get; set; }
+
+    public string? EstTrabTieneHemorragia { get; set; }
+
+    public string? EstTrabContextoDenuncia { get; set; }
+
+    public string? EstTrabVerificaContactoInicial { get; set; }
+
+    public string? EstTrabPrestadorTraslado { get; set; }
+
+    public List<DenunciaInstanciaImagenCreateCommand>? DenunciaInstanciaImagenes { get; set; }
+}
+
+
+public class DenunciaInstanciaImagenCreateCommand
+{
+    public int? InternoRefDenImgTipo { get; set; } = 0;
+
+    public string? TipoDocumentacion { get; set; }
+
+    public string? ArchivoNombre { get; set; }
+
+    public string? Imagen { get; set; }
 }

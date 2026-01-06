@@ -47,6 +47,8 @@ public class FormulariosRARController : BaseApiController
     }
 
     [HttpPost]
+    [ProducesResponseType(typeof(IReadOnlyList<AfiliadoVm>), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<FormularioRARVm>> CreateAsync([FromBody] FormRARCreateCommand command)
     {
         var result = await _mediator.Send(command);
@@ -54,6 +56,9 @@ public class FormulariosRARController : BaseApiController
     }
 
     [HttpPut("{id}")]
+    [ProducesResponseType(typeof(IReadOnlyList<AfiliadoVm>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<FormularioRARVm>> UpdateAsync(int id, [FromBody] FormRARUpdateCommand command)
     {
         command.Interno = id;
@@ -61,6 +66,9 @@ public class FormulariosRARController : BaseApiController
     }
 
     [HttpPatch("{id}")]
+    [ProducesResponseType(typeof(IReadOnlyList<AfiliadoVm>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<FormularioRARVm>> PatchAsync(int id, [FromBody] JsonPatchDocument<FormularioRAR> patchDoc)
     {
         var command = new FormRARPatchCommand(id, patchDoc);
@@ -68,6 +76,8 @@ public class FormulariosRARController : BaseApiController
     }
 
     [HttpDelete("{id}")]
+    [ProducesResponseType(typeof(IReadOnlyList<AfiliadoVm>), StatusCodes.Status200OK)]   
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<bool>> DeleteAsync(int id)
     {
         var command = new FormRARDeleteCommand(id);
