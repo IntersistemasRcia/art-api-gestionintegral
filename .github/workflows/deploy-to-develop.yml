@@ -13,7 +13,8 @@ jobs:
     if: >
       github.event_name == 'push' &&
       github.ref == 'refs/heads/develop' &&
-      !contains(github.event.head_commit.message, 'Merge branch \'master\' into develop')
+      !startsWith(github.event.head_commit.message, 'Merge branch \'master\'') &&
+      !startsWith(github.event.head_commit.message, 'Merge remote-tracking branch \'master\'')
     runs-on: [self-hosted, windows, art-api-develop]
     env:
       DOTNET_VERSION: '10.0.x'
