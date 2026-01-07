@@ -55,7 +55,7 @@ public class DenunciaPatchHandler : IRequestHandler<DenunciaPatchCommand, Denunc
             }
         }
 
-        if (entity.Estado == DenunciaEstadoEnum.Borrador && nuevoEstadoEnum != DenunciaEstadoEnum.Borrador)
+        if (entity.NroPreDenuncia == 0 && entity.Estado == DenunciaEstadoEnum.Borrador && nuevoEstadoEnum != DenunciaEstadoEnum.Borrador)
         {
             entity.NroPreDenuncia = await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<int>("SELECT ISNULL(MAX(NroPreDenuncia), 0) + 1 FROM Denuncia", transaction: unitOfWork.DbTransaction);
 
