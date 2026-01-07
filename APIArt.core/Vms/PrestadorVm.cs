@@ -6,5 +6,5 @@ public class PrestadorVm
 
     public double CUIT { get; set; }
 
-    public string? NombreFantasia { get; set; }
+    public string? RazonSocial { get; set; }
 }

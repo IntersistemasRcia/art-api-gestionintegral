@@ -1,4 +1,5 @@
 ﻿using APIArt.core.Contracts;
+using APIArt.core.Helpers;
 using APIArt.core.Models;
 using APIArt.core.Vms;
 using APIArt.logic.Features.Empresas.Specs;
@@ -23,6 +24,8 @@ public class EmpresasGetByCUITHandler : IRequestHandler<EmpresasGetByCUITQuery, 
         var record = await _unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(new EmpresaSpec(request));
         if (record == null)
             throw new KeyNotFoundException($"No se encuentra Empresas con CUIT {request.CUIT}");
+
+        record.TrimAllStrings();
 
         return _mapper.Map<EmpresaVm>(record);
     }

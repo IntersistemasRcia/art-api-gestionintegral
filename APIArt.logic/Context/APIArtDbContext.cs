@@ -1,7 +1,9 @@
 ﻿using APIArt.core.Models.Common;
+using APIArt.core.Models.Common;
 using APIArt.core.Models.Denuncias;
 using APIArt.core.Models.FormulariosRAR;
 using APIArt.core.Models.FormulariosRGRL;
+using ArtApiGestionIntegral.core.Models.Denuncias;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
@@ -178,7 +180,7 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<DenunciaInstanciaAuditorium> DenunciaInstanciaAuditoria { get; set; }
 
-    public virtual DbSet<DenunciaInstanciaImagene> DenunciaInstanciaImagenes { get; set; }
+    public virtual DbSet<DenunciaInstanciaImagen> DenunciaInstanciaImagenes { get; set; }
 
     public virtual DbSet<DenunciaInstanciaReingreso> DenunciaInstanciaReingresos { get; set; }
 
@@ -186,7 +188,7 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<DenunciaInstanciaReintegroDetalle> DenunciaInstanciaReintegroDetalles { get; set; }
 
-    public virtual DbSet<DenunciaInstancium> DenunciaInstancia { get; set; }
+    public virtual DbSet<DenunciaInstancia> DenunciaInstancia { get; set; }
 
     public virtual DbSet<DenunciaSiniestro> DenunciaSiniestro { get; set; }
 
@@ -1163,6 +1165,10 @@ public partial class APIArtDbContext : DbContext
     public virtual DbSet<XC4> XC4s { get; set; }
 
     public virtual DbSet<XDeterminativa> XDeterminativas { get; set; }
+
+    public virtual DbSet<DenunciaContactoInicial> DenunciaContactoInicial { get; set; }
+
+    public virtual DbSet<DenunciaEstadoTrabajador> DenunciaEstadoTrabajador { get; set; }
 
     #endregion
 
@@ -2579,7 +2585,7 @@ public partial class APIArtDbContext : DbContext
             entity.Property(e => e.MovimientoFechaHora).HasColumnType("datetime");
         });
 
-        modelBuilder.Entity<DenunciaInstanciaImagene>(entity =>
+        modelBuilder.Entity<DenunciaInstanciaImagen>(entity =>
         {
             entity.HasKey(e => e.Interno);
 
@@ -2650,93 +2656,9 @@ public partial class APIArtDbContext : DbContext
             entity.Property(e => e.Monto).HasColumnType("decimal(14, 2)");
         });
 
-        modelBuilder.Entity<DenunciaInstancium>(entity =>
+        modelBuilder.Entity<DenunciaInstancia>(entity =>
         {
-            entity.HasKey(e => e.Interno).HasName("PorInternoDenunciaInstancia");
-
-            entity.Property(e => e.AutorizacionEstado)
-                .HasMaxLength(1)
-                .IsUnicode(false)
-                .IsFixedLength();
-            entity.Property(e => e.Comentario)
-                .HasMaxLength(2000)
-                .IsUnicode(false);
-            entity.Property(e => e.FechaHora).HasColumnType("datetime");
-            entity.Property(e => e.Formulario).HasColumnType("image");
-            entity.Property(e => e.ProximoControlMedicoFechaHora).HasColumnType("datetime");
-            entity.Property(e => e.TipoInstancia)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoFechaHora).HasColumnType("datetime");
-            entity.Property(e => e.TrasladoIdaDesdeDirBarrio)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoIdaDesdeDirCalle)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoIdaDesdeDirEntreCalle1)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoIdaDesdeDirEntreCalle2)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoIdaDesdeDirNro)
-                .HasMaxLength(10)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoIdaHastaDirBarrio)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoIdaHastaDirCalle)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoIdaHastaDirEntreCalle1)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoIdaHastaDirEntreCalle2)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoIdaHastaDirNro)
-                .HasMaxLength(10)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoPrestadorCuit).HasColumnName("TrasladoPrestadorCUIT");
-            entity.Property(e => e.TrasladoTipo)
-                .HasMaxLength(30)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoVueltaDesdeDirBarrio)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoVueltaDesdeDirCalle)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoVueltaDesdeDirEntreCalle1)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoVueltaDesdeDirEntreCalle2)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoVueltaDesdeDirNro)
-                .HasMaxLength(10)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoVueltaHastaDirBarrio)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoVueltaHastaDirCalle)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoVueltaHastaDirEntreCalle1)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoVueltaHastaDirEntreCalle2)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.TrasladoVueltaHastaDirNro)
-                .HasMaxLength(10)
-                .IsUnicode(false);
-        });
-
-        modelBuilder.Entity<DenunciaSiniestro>(entity =>
-        {
-
+            
         });
 
         modelBuilder.Entity<DenunciaSiniestroPractica>(entity =>

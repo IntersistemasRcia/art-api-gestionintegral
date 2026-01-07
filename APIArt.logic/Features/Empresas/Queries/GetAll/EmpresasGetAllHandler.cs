@@ -1,5 +1,6 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Exceptions;
+using APIArt.core.Helpers;
 using APIArt.core.Models;
 using APIArt.core.Vms;
 using APIArt.logic.Features.Empresas.Specs;
@@ -25,11 +26,10 @@ public class EmpresasGetAllHandler : IRequestHandler<EmpresasGetAllQuery, IReadO
         if (list == null || !list.Any())
             throw new NotFoundException("No se encontraron Empresas");
 
-        //foreach (var item in list)
-        //{
-        //    var refEmpleador = await _unitOfWork.Repository<RefEmpleador>().GetFirstOrDefaultAsync(new BaseSpecification<RefEmpleador>(x => x.CUIT == item.CUIT));
-        //    if 
-        //}
+        foreach (var item in list)
+        {
+            item.TrimAllStrings();
+        }
 
         return _mapper.Map<List<EmpresaVm>>(list.OrderBy(x => x.RazonSocial));
     }

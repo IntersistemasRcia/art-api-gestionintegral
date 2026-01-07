@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
+using System.ComponentModel.DataAnnotations;
 
 namespace APIArt.core.Models.Denuncias;
 
-public partial class DenunciaInstanciaImagene
+public partial class DenunciaInstanciaImagen : BaseModel
 {
-    public int Interno { get; set; }
-
     public int? InternoDenInst { get; set; }
 
     public int? InternoRefDenImgTipo { get; set; }
@@ -14,4 +12,7 @@ public partial class DenunciaInstanciaImagene
     public string? ArchivoNombre { get; set; }
 
     public byte[]? Imagen { get; set; }
+
+    [StringLength(50)]
+    public string? TipoDocumentacion { get; set; }
 }
