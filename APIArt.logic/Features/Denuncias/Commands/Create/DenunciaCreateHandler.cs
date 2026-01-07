@@ -33,7 +33,9 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
 
             var dateTimeNow = DateTime.Now;
             record.DenunciaNro = last.DenunciaNro + 1;
-            record.NroPreDenuncia = 0; // await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<int>("SELECT ISNULL(MAX(NroPreDenuncia), 0) + 1 FROM Denuncia", transaction: unitOfWork.DbTransaction);
+
+
+            record.NroPreDenuncia = request.Estado == (int)DenunciaEstadoEnum.Borrador ? 0 : await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<int>("SELECT ISNULL(MAX(NroPreDenuncia), 0) + 1 FROM Denuncia", transaction: unitOfWork.DbTransaction);
 
             record.DenunciaSiniestros = new List<DenunciaSiniestro>
             {
