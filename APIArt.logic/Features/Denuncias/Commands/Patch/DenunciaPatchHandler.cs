@@ -28,36 +28,20 @@ public class DenunciaPatchHandler : IRequestHandler<DenunciaPatchCommand, Denunc
             throw new NotFoundException("Denuncia no encontrada");
 
         // Obtener el valor de Estado del PatchDocument (si existe)
-        object? nuevoEstado = null;
-        var estadoOp = request.PatchDocument.Operations.FirstOrDefault(op => op.path.Equals("/Estado", StringComparison.OrdinalIgnoreCase));
+        long nuevoEstado = 0;
+        var estadoOp = request.PatchDocument.Operations.FirstOrDefault(op => op.path.ToLower().Equals("estado", StringComparison.OrdinalIgnoreCase));
         if (estadoOp != null)
         {
-            nuevoEstado = estadoOp.value;
+            nuevoEstado = (long)estadoOp.value;
         }
+        var estadoAnt = entity.Estado;
 
         mapper.Map(request, entity);
-        request.PatchDocument.ApplyTo(entity);
+        request.PatchDocument.ApplyTo(entity);        
 
-        DenunciaEstadoEnum? nuevoEstadoEnum = null;
-        if (nuevoEstado != null)
+        if (entity.NroPreDenuncia == 0 && estadoAnt == DenunciaEstadoEnum.Borrador && nuevoEstado != (int)DenunciaEstadoEnum.Borrador)
         {
-            if (nuevoEstado is DenunciaEstadoEnum estadoEnum)
-            {
-                nuevoEstadoEnum = estadoEnum;
-            }
-            else if (nuevoEstado is int estadoInt)
-            {
-                nuevoEstadoEnum = (DenunciaEstadoEnum)estadoInt;
-            }
-            else if (nuevoEstado is string estadoStr && Enum.TryParse<DenunciaEstadoEnum>(estadoStr, true, out var parsedEnum))
-            {
-                nuevoEstadoEnum = parsedEnum;
-            }
-        }
-
-        if (entity.NroPreDenuncia == 0 && entity.Estado == DenunciaEstadoEnum.Borrador && nuevoEstadoEnum != DenunciaEstadoEnum.Borrador)
-        {
-            entity.NroPreDenuncia = await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<int>("SELECT ISNULL(MAX(NroPreDenuncia), 0) + 1 FROM Denuncia", transaction: unitOfWork.DbTransaction);
+            entity.NroPreDenuncia = await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<int>("SELECT ISNULL(MAX(NroPreDenuncia), 0) + 1 FROM Denuncia");
 
             unitOfWork.Repository<Denuncia>().UpdateAsync(entity);
         }
