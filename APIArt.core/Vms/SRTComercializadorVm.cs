@@ -1,11 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
+﻿namespace ArtApiGestionIntegral.core.Vms;
 
-namespace APIArt.core.Models;
-
-public partial class Srtcomercializador
+public class SRTComercializadorVm
 {
-    public int SrtcomercializadorInterno { get; set; }
+    public int Interno { get; set; }
 
     public double? Cuil { get; set; }
 
@@ -19,6 +16,8 @@ public partial class Srtcomercializador
 
     public int? ReferenteDatosInterno { get; set; }
 
+    public string? ReferenteDatosRazonSocial { get; set; }
+
     public string? CanalInterviniente { get; set; }
 
     public DateOnly? InicioFecha { get; set; }
@@ -30,4 +29,12 @@ public partial class Srtcomercializador
     public byte? AplicaIva { get; set; }
 
     public double? ServiciosAdicionales { get; set; }
+        
+    public int SRTOrganizadorComercializadorInterno { get; set; }
+
+    public string? SRTOrganizadorComercializadorDescripcion { get; set; }
+
+    public int SRTGrupoOrganizadorInterno { get; set; }
+
+    public string? SRTGrupoOrganizadorDescripcion { get; set; }
 }

@@ -12232,74 +12232,6 @@ namespace APIArt.logic.Migrations
                     b.ToTable("SRTCnoEstado", (string)null);
                 });
 
-            modelBuilder.Entity("APIArt.core.Models.Srtcomercializador", b =>
-                {
-                    b.Property<int>("SrtcomercializadorInterno")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("SRTComercializadorInterno");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SrtcomercializadorInterno"));
-
-                    b.Property<byte?>("AplicaIva")
-                        .HasColumnType("tinyint")
-                        .HasColumnName("AplicaIVA");
-
-                    b.Property<DateOnly?>("BajaFecha")
-                        .HasColumnType("date");
-
-                    b.Property<string>("CanalInterviniente")
-                        .HasMaxLength(1)
-                        .IsUnicode(false)
-                        .HasColumnType("char(1)")
-                        .IsFixedLength();
-
-                    b.Property<double?>("Comision")
-                        .HasColumnType("float");
-
-                    b.Property<double?>("Cuil")
-                        .HasColumnType("float")
-                        .HasColumnName("CUIL");
-
-                    b.Property<string>("Email")
-                        .HasMaxLength(63)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(63)");
-
-                    b.Property<DateOnly?>("InicioFecha")
-                        .HasColumnType("date");
-
-                    b.Property<string>("Matricula")
-                        .HasMaxLength(31)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(31)");
-
-                    b.Property<string>("Movil")
-                        .HasMaxLength(31)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(31)");
-
-                    b.Property<int?>("ReferenteDatosInterno")
-                        .HasColumnType("int");
-
-                    b.Property<double?>("ServiciosAdicionales")
-                        .HasColumnType("float");
-
-                    b.Property<string>("Telefono")
-                        .HasMaxLength(31)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(31)");
-
-                    b.HasKey("SrtcomercializadorInterno")
-                        .HasName("SRTCom_PorSRTComercializadorInterno");
-
-                    b.HasIndex(new[] { "Cuil" }, "SRTCom_PorCUIL");
-
-                    b.HasIndex(new[] { "ReferenteDatosInterno" }, "SRTCom_PorReferenteDatosInterno");
-
-                    b.ToTable("SRTComercializador", (string)null);
-                });
-
             modelBuilder.Entity("APIArt.core.Models.SrtcomercializadorAdicionalPoliza", b =>
                 {
                     b.Property<int>("SrtcomercializadorAdicionalPolizaInterno")
@@ -13897,221 +13829,6 @@ namespace APIArt.logic.Migrations
                     b.HasIndex(new[] { "Codigo" }, "PorCodigoPDOperacion");
 
                     b.ToTable("SRTPDOperacion", (string)null);
-                });
-
-            modelBuilder.Entity("APIArt.core.Models.Srtpoliza", b =>
-                {
-                    b.Property<int>("SrtpolizaInterno")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("SRTPolizaInterno");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SrtpolizaInterno"));
-
-                    b.Property<double?>("AlicuotaCuotaVariable")
-                        .HasColumnType("float")
-                        .HasColumnName("Alicuota_CuotaVariable");
-
-                    b.Property<double?>("AlicuotaFfe")
-                        .HasColumnType("float")
-                        .HasColumnName("Alicuota_FFE");
-
-                    b.Property<byte?>("AlicuotaNivel")
-                        .HasColumnType("tinyint")
-                        .HasColumnName("Alicuota_Nivel");
-
-                    b.Property<byte?>("AlicuotaPagoIlt")
-                        .HasColumnType("tinyint")
-                        .HasColumnName("Alicuota_PagoILT");
-
-                    b.Property<double?>("AlicuotaSumaFija")
-                        .HasColumnType("float")
-                        .HasColumnName("Alicuota_SumaFija");
-
-                    b.Property<byte[]>("Archivo")
-                        .HasColumnType("varbinary(max)");
-
-                    b.Property<string>("Bonificacion")
-                        .HasMaxLength(31)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(31)");
-
-                    b.Property<int?>("CantTrabajadores")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("Ciiu")
-                        .HasColumnType("int")
-                        .HasColumnName("CIIU");
-
-                    b.Property<string>("ClausulaPenal")
-                        .HasMaxLength(255)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(255)");
-
-                    b.Property<int?>("CodigoMotivoSorteo")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("CodigoOperacion")
-                        .HasColumnType("int");
-
-                    b.Property<double?>("Cuit")
-                        .HasColumnType("float")
-                        .HasColumnName("CUIT");
-
-                    b.Property<double?>("CuotaResultante")
-                        .HasColumnType("float");
-
-                    b.Property<string>("EmpleadorDenominacion")
-                        .HasMaxLength(127)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(127)")
-                        .HasColumnName("Empleador_Denominacion");
-
-                    b.Property<string>("EmpleadorDomicilioAltura")
-                        .HasMaxLength(31)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(31)")
-                        .HasColumnName("Empleador_Domicilio_Altura");
-
-                    b.Property<string>("EmpleadorDomicilioCalle")
-                        .HasMaxLength(127)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(127)")
-                        .HasColumnName("Empleador_Domicilio_Calle");
-
-                    b.Property<short?>("EmpleadorDomicilioCp")
-                        .HasColumnType("smallint")
-                        .HasColumnName("Empleador_Domicilio_CP");
-
-                    b.Property<string>("EmpleadorDomicilioDepto")
-                        .HasMaxLength(31)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(31)")
-                        .HasColumnName("Empleador_Domicilio_Depto");
-
-                    b.Property<int?>("EmpleadorDomicilioLocalidadCodigo")
-                        .HasColumnType("int")
-                        .HasColumnName("Empleador_Domicilio_Localidad_Codigo");
-
-                    b.Property<string>("EmpleadorDomicilioLocalidadDescripcion")
-                        .HasMaxLength(127)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(127)")
-                        .HasColumnName("Empleador_Domicilio_Localidad_Descripcion");
-
-                    b.Property<string>("EmpleadorDomicilioPiso")
-                        .HasMaxLength(31)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(31)")
-                        .HasColumnName("Empleador_Domicilio_Piso");
-
-                    b.Property<int?>("EmpleadorDomicilioProvinciaCodigo")
-                        .HasColumnType("int")
-                        .HasColumnName("Empleador_Domicilio_Provincia_Codigo");
-
-                    b.Property<string>("EmpleadorDomicilioProvinciaDescripcion")
-                        .HasMaxLength(127)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(127)")
-                        .HasColumnName("Empleador_Domicilio_Provincia_Descripcion");
-
-                    b.Property<string>("EmpleadorEmail")
-                        .HasMaxLength(63)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(63)")
-                        .HasColumnName("Empleador_Email");
-
-                    b.Property<string>("EmpleadorMovil")
-                        .HasMaxLength(31)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(31)")
-                        .HasColumnName("Empleador_Movil");
-
-                    b.Property<string>("EmpleadorTelefono")
-                        .HasMaxLength(31)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(31)")
-                        .HasColumnName("Empleador_Telefono");
-
-                    b.Property<byte?>("EsPrestadorMedico")
-                        .HasColumnType("tinyint");
-
-                    b.Property<int?>("EstadoCodigo")
-                        .HasColumnType("int")
-                        .HasColumnName("Estado_Codigo");
-
-                    b.Property<DateTime?>("EstadoFecha")
-                        .HasColumnType("datetime")
-                        .HasColumnName("Estado_Fecha");
-
-                    b.Property<int?>("FirmanteArtinterno")
-                        .HasColumnType("int")
-                        .HasColumnName("FirmanteARTInterno");
-
-                    b.Property<int?>("FirmanteEmpleadorInterno")
-                        .HasColumnType("int");
-
-                    b.Property<double?>("MasaSalarial")
-                        .HasColumnType("float");
-
-                    b.Property<int?>("MovimientoCodigoOperacion")
-                        .HasColumnType("int")
-                        .HasColumnName("Movimiento_CodigoOperacion");
-
-                    b.Property<DateTime?>("MovimientoFecha")
-                        .HasColumnType("datetime")
-                        .HasColumnName("Movimiento_Fecha");
-
-                    b.Property<int?>("MovimientoPdmId")
-                        .HasColumnType("int")
-                        .HasColumnName("Movimiento_PdmId");
-
-                    b.Property<int?>("Numero")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("NumeroSolicitud")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("RefEmpleadorInterno")
-                        .HasColumnType("int");
-
-                    b.Property<string>("ReferenciaArt")
-                        .HasMaxLength(31)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(31)")
-                        .HasColumnName("ReferenciaART");
-
-                    b.Property<int?>("SrtcomercializadorInterno")
-                        .HasColumnType("int")
-                        .HasColumnName("SRTComercializadorInterno");
-
-                    b.Property<byte?>("UnicoEstablecimiento")
-                        .HasColumnType("tinyint");
-
-                    b.Property<DateOnly?>("VigenciaDesde")
-                        .HasColumnType("date")
-                        .HasColumnName("Vigencia_Desde");
-
-                    b.Property<DateOnly?>("VigenciaHasta")
-                        .HasColumnType("date")
-                        .HasColumnName("Vigencia_Hasta");
-
-                    b.HasKey("SrtpolizaInterno")
-                        .HasName("SRTPol_PorSRTPolizaInterno");
-
-                    b.HasIndex(new[] { "Cuit" }, "SRTPol_PorCUIT");
-
-                    b.HasIndex(new[] { "FirmanteArtinterno" }, "SRTPol_PorFirmanteARTInterno");
-
-                    b.HasIndex(new[] { "FirmanteEmpleadorInterno" }, "SRTPol_PorFirmanteEmpleadorInterno");
-
-                    b.HasIndex(new[] { "Numero" }, "SRTPol_PorNumero");
-
-                    b.HasIndex(new[] { "RefEmpleadorInterno" }, "SRTPol_PorRefEmpleadorInterno");
-
-                    b.HasIndex(new[] { "SrtcomercializadorInterno" }, "SRTPol_PorSRTComercializadorInterno");
-
-                    b.ToTable("SRTPoliza", (string)null);
                 });
 
             modelBuilder.Entity("APIArt.core.Models.SrtpolizaMovimiento", b =>
@@ -31256,6 +30973,415 @@ namespace APIArt.logic.Migrations
                     b.ToTable("DenunciaEstadoTrabajador");
                 });
 
+            modelBuilder.Entity("ArtApiGestionIntegral.core.Models.SRT.SRTComercializador", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("SRTComercializadorInterno");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<byte?>("AplicaIva")
+                        .HasColumnType("tinyint")
+                        .HasColumnName("AplicaIVA");
+
+                    b.Property<DateOnly?>("BajaFecha")
+                        .HasColumnType("date");
+
+                    b.Property<string>("CanalInterviniente")
+                        .HasMaxLength(1)
+                        .IsUnicode(false)
+                        .HasColumnType("char(1)")
+                        .IsFixedLength();
+
+                    b.Property<double?>("Comision")
+                        .HasColumnType("float");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<double?>("Cuil")
+                        .HasColumnType("float")
+                        .HasColumnName("CUIL");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DeletedObs")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(63)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(63)");
+
+                    b.Property<DateOnly?>("InicioFecha")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Matricula")
+                        .HasMaxLength(31)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(31)");
+
+                    b.Property<string>("Movil")
+                        .HasMaxLength(31)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(31)");
+
+                    b.Property<int?>("ReferenteDatosInterno")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SRTOrganizadorComercializadorInterno")
+                        .HasColumnType("int");
+
+                    b.Property<double?>("ServiciosAdicionales")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Telefono")
+                        .HasMaxLength(31)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(31)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Interno")
+                        .HasName("SRTCom_PorSRTComercializadorInterno");
+
+                    b.HasIndex("SRTOrganizadorComercializadorInterno");
+
+                    b.HasIndex(new[] { "Cuil" }, "SRTCom_PorCUIL");
+
+                    b.HasIndex(new[] { "ReferenteDatosInterno" }, "SRTCom_PorReferenteDatosInterno");
+
+                    b.ToTable("SRTComercializador", (string)null);
+                });
+
+            modelBuilder.Entity("ArtApiGestionIntegral.core.Models.SRT.SRTGrupoOrganizador", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DeletedObs")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Descripcion")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Interno");
+
+                    b.ToTable("SRTGruposOrganizadores");
+                });
+
+            modelBuilder.Entity("ArtApiGestionIntegral.core.Models.SRT.SRTOrganizadorComercializador", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DeletedObs")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Observaciones")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("SRTGrupoOrganizadorInterno")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Interno");
+
+                    b.HasIndex("SRTGrupoOrganizadorInterno");
+
+                    b.ToTable("SRTOrganizadoresComercializadores");
+                });
+
+            modelBuilder.Entity("ArtApiGestionIntegral.core.Models.SRT.SRTPoliza", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("SRTPolizaInterno");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<double?>("AlicuotaCuotaVariable")
+                        .HasColumnType("float")
+                        .HasColumnName("Alicuota_CuotaVariable");
+
+                    b.Property<double?>("AlicuotaFfe")
+                        .HasColumnType("float")
+                        .HasColumnName("Alicuota_FFE");
+
+                    b.Property<byte?>("AlicuotaNivel")
+                        .HasColumnType("tinyint")
+                        .HasColumnName("Alicuota_Nivel");
+
+                    b.Property<byte?>("AlicuotaPagoIlt")
+                        .HasColumnType("tinyint")
+                        .HasColumnName("Alicuota_PagoILT");
+
+                    b.Property<double?>("AlicuotaSumaFija")
+                        .HasColumnType("float")
+                        .HasColumnName("Alicuota_SumaFija");
+
+                    b.Property<byte[]>("Archivo")
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<string>("Bonificacion")
+                        .HasMaxLength(31)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(31)");
+
+                    b.Property<int?>("CantTrabajadores")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Ciiu")
+                        .HasColumnType("int")
+                        .HasColumnName("CIIU");
+
+                    b.Property<string>("ClausulaPenal")
+                        .HasMaxLength(255)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<int?>("CodigoMotivoSorteo")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CodigoOperacion")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<double?>("Cuit")
+                        .HasColumnType("float")
+                        .HasColumnName("CUIT");
+
+                    b.Property<double?>("CuotaResultante")
+                        .HasColumnType("float");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DeletedObs")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("EmpleadorDenominacion")
+                        .HasMaxLength(127)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(127)")
+                        .HasColumnName("Empleador_Denominacion");
+
+                    b.Property<string>("EmpleadorDomicilioAltura")
+                        .HasMaxLength(31)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(31)")
+                        .HasColumnName("Empleador_Domicilio_Altura");
+
+                    b.Property<string>("EmpleadorDomicilioCalle")
+                        .HasMaxLength(127)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(127)")
+                        .HasColumnName("Empleador_Domicilio_Calle");
+
+                    b.Property<short?>("EmpleadorDomicilioCp")
+                        .HasColumnType("smallint")
+                        .HasColumnName("Empleador_Domicilio_CP");
+
+                    b.Property<string>("EmpleadorDomicilioDepto")
+                        .HasMaxLength(31)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(31)")
+                        .HasColumnName("Empleador_Domicilio_Depto");
+
+                    b.Property<int?>("EmpleadorDomicilioLocalidadCodigo")
+                        .HasColumnType("int")
+                        .HasColumnName("Empleador_Domicilio_Localidad_Codigo");
+
+                    b.Property<string>("EmpleadorDomicilioLocalidadDescripcion")
+                        .HasMaxLength(127)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(127)")
+                        .HasColumnName("Empleador_Domicilio_Localidad_Descripcion");
+
+                    b.Property<string>("EmpleadorDomicilioPiso")
+                        .HasMaxLength(31)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(31)")
+                        .HasColumnName("Empleador_Domicilio_Piso");
+
+                    b.Property<int?>("EmpleadorDomicilioProvinciaCodigo")
+                        .HasColumnType("int")
+                        .HasColumnName("Empleador_Domicilio_Provincia_Codigo");
+
+                    b.Property<string>("EmpleadorDomicilioProvinciaDescripcion")
+                        .HasMaxLength(127)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(127)")
+                        .HasColumnName("Empleador_Domicilio_Provincia_Descripcion");
+
+                    b.Property<string>("EmpleadorEmail")
+                        .HasMaxLength(63)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(63)")
+                        .HasColumnName("Empleador_Email");
+
+                    b.Property<string>("EmpleadorMovil")
+                        .HasMaxLength(31)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(31)")
+                        .HasColumnName("Empleador_Movil");
+
+                    b.Property<string>("EmpleadorTelefono")
+                        .HasMaxLength(31)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(31)")
+                        .HasColumnName("Empleador_Telefono");
+
+                    b.Property<byte?>("EsPrestadorMedico")
+                        .HasColumnType("tinyint");
+
+                    b.Property<int?>("EstadoCodigo")
+                        .HasColumnType("int")
+                        .HasColumnName("Estado_Codigo");
+
+                    b.Property<DateTime?>("EstadoFecha")
+                        .HasColumnType("datetime")
+                        .HasColumnName("Estado_Fecha");
+
+                    b.Property<int?>("FirmanteArtinterno")
+                        .HasColumnType("int")
+                        .HasColumnName("FirmanteARTInterno");
+
+                    b.Property<int?>("FirmanteEmpleadorInterno")
+                        .HasColumnType("int");
+
+                    b.Property<double?>("MasaSalarial")
+                        .HasColumnType("float");
+
+                    b.Property<int?>("MovimientoCodigoOperacion")
+                        .HasColumnType("int")
+                        .HasColumnName("Movimiento_CodigoOperacion");
+
+                    b.Property<DateTime?>("MovimientoFecha")
+                        .HasColumnType("datetime")
+                        .HasColumnName("Movimiento_Fecha");
+
+                    b.Property<int?>("MovimientoPdmId")
+                        .HasColumnType("int")
+                        .HasColumnName("Movimiento_PdmId");
+
+                    b.Property<int?>("Numero")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("NumeroSolicitud")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("RefEmpleadorInterno")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ReferenciaArt")
+                        .HasMaxLength(31)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(31)")
+                        .HasColumnName("ReferenciaART");
+
+                    b.Property<int?>("SrtcomercializadorInterno")
+                        .HasColumnType("int")
+                        .HasColumnName("SRTComercializadorInterno");
+
+                    b.Property<byte?>("UnicoEstablecimiento")
+                        .HasColumnType("tinyint");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateOnly?>("VigenciaDesde")
+                        .HasColumnType("date")
+                        .HasColumnName("Vigencia_Desde");
+
+                    b.Property<DateOnly?>("VigenciaHasta")
+                        .HasColumnType("date")
+                        .HasColumnName("Vigencia_Hasta");
+
+                    b.HasKey("Interno")
+                        .HasName("SRTPol_PorSRTPolizaInterno");
+
+                    b.HasIndex(new[] { "Cuit" }, "SRTPol_PorCUIT");
+
+                    b.HasIndex(new[] { "FirmanteArtinterno" }, "SRTPol_PorFirmanteARTInterno");
+
+                    b.HasIndex(new[] { "FirmanteEmpleadorInterno" }, "SRTPol_PorFirmanteEmpleadorInterno");
+
+                    b.HasIndex(new[] { "Numero" }, "SRTPol_PorNumero");
+
+                    b.HasIndex(new[] { "RefEmpleadorInterno" }, "SRTPol_PorRefEmpleadorInterno");
+
+                    b.HasIndex(new[] { "SrtcomercializadorInterno" }, "SRTPol_PorSRTComercializadorInterno");
+
+                    b.ToTable("SRTPoliza", (string)null);
+                });
+
             modelBuilder.Entity("AspNetUserRole", b =>
                 {
                     b.Property<string>("UserId")
@@ -31518,6 +31644,28 @@ namespace APIArt.logic.Migrations
                         .HasForeignKey("ArtApiGestionIntegral.core.Models.Denuncias.DenunciaEstadoTrabajador", "InternoDenuncia")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("ArtApiGestionIntegral.core.Models.SRT.SRTComercializador", b =>
+                {
+                    b.HasOne("ArtApiGestionIntegral.core.Models.SRT.SRTOrganizadorComercializador", "SRTOrganizadorComercializador")
+                        .WithMany()
+                        .HasForeignKey("SRTOrganizadorComercializadorInterno")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SRTOrganizadorComercializador");
+                });
+
+            modelBuilder.Entity("ArtApiGestionIntegral.core.Models.SRT.SRTOrganizadorComercializador", b =>
+                {
+                    b.HasOne("ArtApiGestionIntegral.core.Models.SRT.SRTGrupoOrganizador", "SRTGrupoOrganizador")
+                        .WithMany()
+                        .HasForeignKey("SRTGrupoOrganizadorInterno")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SRTGrupoOrganizador");
                 });
 
             modelBuilder.Entity("AspNetUserRole", b =>

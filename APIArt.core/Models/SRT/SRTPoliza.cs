@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
-namespace APIArt.core.Models;
+namespace ArtApiGestionIntegral.core.Models.SRT;
 
-public partial class Srtpoliza
+public class SRTPoliza : AuditableModel
 {
-    public int SrtpolizaInterno { get; set; }
-
     public double? Cuit { get; set; }
 
     public int? Numero { get; set; }

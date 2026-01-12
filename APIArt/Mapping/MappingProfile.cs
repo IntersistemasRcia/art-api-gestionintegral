@@ -12,6 +12,7 @@ using APIArt.logic.Features.FormulariosRGRL.Commands.Create;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Patch;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Update;
 using APIArt.logic.Helpers;
+using ArtApiGestionIntegral.core.Models.SRT;
 using ArtApiGestionIntegral.core.Vms;
 using ArtApiGestionIntegral.logic.Features.Denuncias.Commands.Update;
 using AutoMapper;
@@ -143,6 +144,19 @@ public class MappingProfile : Profile
 
         CreateMap<DenunciaInstanciaImagen, DenunciaInstanciaImagenVm>()
             .ForMember(s => s.Imagen, d => d.MapFrom(x => Convert.ToBase64String(x.Imagen)));
+
+        CreateMap<SRTPoliza, SRTPolizaVm>();
+
+        CreateMap<SRTComercializador, SRTComercializadorVm>()
+            .ForMember(n => n.SRTOrganizadorComercializadorDescripcion, x => x.MapFrom(s => s.SRTOrganizadorComercializador.Observaciones))
+            .ForMember(n => n.SRTGrupoOrganizadorInterno, x => x.MapFrom(s => s.SRTOrganizadorComercializador.SRTGrupoOrganizador.Interno))
+            .ForMember(n => n.SRTGrupoOrganizadorDescripcion, x => x.MapFrom(s => s.SRTOrganizadorComercializador.SRTGrupoOrganizador.Descripcion));
+
+        CreateMap<SRTGrupoOrganizador, SRTGrupoOrganizadorVm>();
+
+        CreateMap<SRTOrganizadorComercializador, SRTOrganizadorComercializadorVm>()
+            .ForMember(s => s.SRTGrupoOrganizadorInterno, x => x.MapFrom(s => s.SRTGrupoOrganizador.Interno))
+            .ForMember(s => s.SRTGrupoOrganizadorDescripcion, x => x.MapFrom(s => s.SRTGrupoOrganizador.Descripcion));
 
         #endregion
 
