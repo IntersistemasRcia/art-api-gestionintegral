@@ -145,10 +145,15 @@ public class MappingProfile : Profile
         CreateMap<DenunciaInstanciaImagen, DenunciaInstanciaImagenVm>()
             .ForMember(s => s.Imagen, d => d.MapFrom(x => Convert.ToBase64String(x.Imagen)));
 
-        CreateMap<SRTPoliza, SRTPolizaVm>();
+        CreateMap<SRTPoliza, SRTPolizaVm>()
+            .ForMember(n => n.SRTComercializadorDenominacion, x => x.MapFrom(s => s.SRTComercializador.ReferenteDatos.RazonSocial))
+            .ForMember(n => n.SRTOrganizadorComercializadorInterno, x => x.MapFrom(s => s.SRTComercializador.SRTOrganizadorComercializador.Interno))
+            .ForMember(n => n.SRTOrganizadorComercializadorDescripcion, x => x.MapFrom(s => s.SRTComercializador.ReferenteDatos.RazonSocial))
+            .ForMember(n => n.SRTGrupoOrganizadorInterno, x => x.MapFrom(s => s.SRTComercializador.SRTOrganizadorComercializador.SRTGrupoOrganizador.Interno))
+            .ForMember(n => n.SRTGrupoOrganizadorDescripcion, x => x.MapFrom(s => s.SRTComercializador.SRTOrganizadorComercializador.SRTGrupoOrganizador.Descripcion));
 
         CreateMap<SRTComercializador, SRTComercializadorVm>()
-            .ForMember(n => n.SRTOrganizadorComercializadorDescripcion, x => x.MapFrom(s => s.SRTOrganizadorComercializador.Observaciones))
+            .ForMember(n => n.SRTOrganizadorComercializadorDescripcion, x => x.MapFrom(s => s.ReferenteDatos.RazonSocial))
             .ForMember(n => n.SRTGrupoOrganizadorInterno, x => x.MapFrom(s => s.SRTOrganizadorComercializador.SRTGrupoOrganizador.Interno))
             .ForMember(n => n.SRTGrupoOrganizadorDescripcion, x => x.MapFrom(s => s.SRTOrganizadorComercializador.SRTGrupoOrganizador.Descripcion));
 
