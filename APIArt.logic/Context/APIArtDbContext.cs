@@ -4,6 +4,7 @@ using APIArt.core.Models.Denuncias;
 using APIArt.core.Models.FormulariosRAR;
 using APIArt.core.Models.FormulariosRGRL;
 using ArtApiGestionIntegral.core.Models.Denuncias;
+using ArtApiGestionIntegral.core.Models.SRT;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
@@ -506,7 +507,7 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<SrtcnoEstado> SrtcnoEstados { get; set; }
 
-    public virtual DbSet<Srtcomercializador> Srtcomercializadors { get; set; }
+    public virtual DbSet<SRTComercializador> SRTComercializador { get; set; }
 
     public virtual DbSet<SrtcomercializadorAdicionalPoliza> SrtcomercializadorAdicionalPolizas { get; set; }
 
@@ -612,7 +613,7 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<Srtpdoperacion> Srtpdoperacions { get; set; }
 
-    public virtual DbSet<Srtpoliza> Srtpolizas { get; set; }
+    public virtual DbSet<SRTPoliza> SRTPoliza { get; set; }
 
     public virtual DbSet<SrtpolizaMovimiento> SrtpolizaMovimientos { get; set; }
 
@@ -1169,6 +1170,10 @@ public partial class APIArtDbContext : DbContext
     public virtual DbSet<DenunciaContactoInicial> DenunciaContactoInicial { get; set; }
 
     public virtual DbSet<DenunciaEstadoTrabajador> DenunciaEstadoTrabajador { get; set; }
+
+    public virtual DbSet<SRTOrganizadorComercializador> SRTOrganizadoresComercializadores { get; set; }
+
+    public virtual DbSet<SRTGrupoOrganizador> SRTGruposOrganizadores { get; set; }
 
     #endregion
 
@@ -5413,37 +5418,6 @@ public partial class APIArtDbContext : DbContext
                 .HasColumnName("NOMBRE");
         });
 
-        modelBuilder.Entity<Srtcomercializador>(entity =>
-        {
-            entity.HasKey(e => e.SrtcomercializadorInterno).HasName("SRTCom_PorSRTComercializadorInterno");
-
-            entity.ToTable("SRTComercializador");
-
-            entity.HasIndex(e => e.Cuil, "SRTCom_PorCUIL");
-
-            entity.HasIndex(e => e.ReferenteDatosInterno, "SRTCom_PorReferenteDatosInterno");
-
-            entity.Property(e => e.SrtcomercializadorInterno).HasColumnName("SRTComercializadorInterno");
-            entity.Property(e => e.AplicaIva).HasColumnName("AplicaIVA");
-            entity.Property(e => e.CanalInterviniente)
-                .HasMaxLength(1)
-                .IsUnicode(false)
-                .IsFixedLength();
-            entity.Property(e => e.Cuil).HasColumnName("CUIL");
-            entity.Property(e => e.Email)
-                .HasMaxLength(63)
-                .IsUnicode(false);
-            entity.Property(e => e.Matricula)
-                .HasMaxLength(31)
-                .IsUnicode(false);
-            entity.Property(e => e.Movil)
-                .HasMaxLength(31)
-                .IsUnicode(false);
-            entity.Property(e => e.Telefono)
-                .HasMaxLength(31)
-                .IsUnicode(false);
-        });
-
         modelBuilder.Entity<SrtcomercializadorAdicionalPoliza>(entity =>
         {
             entity.HasKey(e => e.SrtcomercializadorAdicionalPolizaInterno).HasName("SRTComAdi_PorSRTComercializadorAdicionalPolizaInterno");
@@ -6315,101 +6289,7 @@ public partial class APIArtDbContext : DbContext
                 .IsUnicode(false)
                 .HasColumnName("TIPOOPERACION");
         });
-
-        modelBuilder.Entity<Srtpoliza>(entity =>
-        {
-            entity.HasKey(e => e.SrtpolizaInterno).HasName("SRTPol_PorSRTPolizaInterno");
-
-            entity.ToTable("SRTPoliza");
-
-            entity.HasIndex(e => e.Cuit, "SRTPol_PorCUIT");
-
-            entity.HasIndex(e => e.FirmanteArtinterno, "SRTPol_PorFirmanteARTInterno");
-
-            entity.HasIndex(e => e.FirmanteEmpleadorInterno, "SRTPol_PorFirmanteEmpleadorInterno");
-
-            entity.HasIndex(e => e.Numero, "SRTPol_PorNumero");
-
-            entity.HasIndex(e => e.RefEmpleadorInterno, "SRTPol_PorRefEmpleadorInterno");
-
-            entity.HasIndex(e => e.SrtcomercializadorInterno, "SRTPol_PorSRTComercializadorInterno");
-
-            entity.Property(e => e.SrtpolizaInterno).HasColumnName("SRTPolizaInterno");
-            entity.Property(e => e.AlicuotaCuotaVariable).HasColumnName("Alicuota_CuotaVariable");
-            entity.Property(e => e.AlicuotaFfe).HasColumnName("Alicuota_FFE");
-            entity.Property(e => e.AlicuotaNivel).HasColumnName("Alicuota_Nivel");
-            entity.Property(e => e.AlicuotaPagoIlt).HasColumnName("Alicuota_PagoILT");
-            entity.Property(e => e.AlicuotaSumaFija).HasColumnName("Alicuota_SumaFija");
-            entity.Property(e => e.Bonificacion)
-                .HasMaxLength(31)
-                .IsUnicode(false);
-            entity.Property(e => e.Ciiu).HasColumnName("CIIU");
-            entity.Property(e => e.ClausulaPenal)
-                .HasMaxLength(255)
-                .IsUnicode(false);
-            entity.Property(e => e.Cuit).HasColumnName("CUIT");
-            entity.Property(e => e.EmpleadorDenominacion)
-                .HasMaxLength(127)
-                .IsUnicode(false)
-                .HasColumnName("Empleador_Denominacion");
-            entity.Property(e => e.EmpleadorDomicilioAltura)
-                .HasMaxLength(31)
-                .IsUnicode(false)
-                .HasColumnName("Empleador_Domicilio_Altura");
-            entity.Property(e => e.EmpleadorDomicilioCalle)
-                .HasMaxLength(127)
-                .IsUnicode(false)
-                .HasColumnName("Empleador_Domicilio_Calle");
-            entity.Property(e => e.EmpleadorDomicilioCp).HasColumnName("Empleador_Domicilio_CP");
-            entity.Property(e => e.EmpleadorDomicilioDepto)
-                .HasMaxLength(31)
-                .IsUnicode(false)
-                .HasColumnName("Empleador_Domicilio_Depto");
-            entity.Property(e => e.EmpleadorDomicilioLocalidadCodigo).HasColumnName("Empleador_Domicilio_Localidad_Codigo");
-            entity.Property(e => e.EmpleadorDomicilioLocalidadDescripcion)
-                .HasMaxLength(127)
-                .IsUnicode(false)
-                .HasColumnName("Empleador_Domicilio_Localidad_Descripcion");
-            entity.Property(e => e.EmpleadorDomicilioPiso)
-                .HasMaxLength(31)
-                .IsUnicode(false)
-                .HasColumnName("Empleador_Domicilio_Piso");
-            entity.Property(e => e.EmpleadorDomicilioProvinciaCodigo).HasColumnName("Empleador_Domicilio_Provincia_Codigo");
-            entity.Property(e => e.EmpleadorDomicilioProvinciaDescripcion)
-                .HasMaxLength(127)
-                .IsUnicode(false)
-                .HasColumnName("Empleador_Domicilio_Provincia_Descripcion");
-            entity.Property(e => e.EmpleadorEmail)
-                .HasMaxLength(63)
-                .IsUnicode(false)
-                .HasColumnName("Empleador_Email");
-            entity.Property(e => e.EmpleadorMovil)
-                .HasMaxLength(31)
-                .IsUnicode(false)
-                .HasColumnName("Empleador_Movil");
-            entity.Property(e => e.EmpleadorTelefono)
-                .HasMaxLength(31)
-                .IsUnicode(false)
-                .HasColumnName("Empleador_Telefono");
-            entity.Property(e => e.EstadoCodigo).HasColumnName("Estado_Codigo");
-            entity.Property(e => e.EstadoFecha)
-                .HasColumnType("datetime")
-                .HasColumnName("Estado_Fecha");
-            entity.Property(e => e.FirmanteArtinterno).HasColumnName("FirmanteARTInterno");
-            entity.Property(e => e.MovimientoCodigoOperacion).HasColumnName("Movimiento_CodigoOperacion");
-            entity.Property(e => e.MovimientoFecha)
-                .HasColumnType("datetime")
-                .HasColumnName("Movimiento_Fecha");
-            entity.Property(e => e.MovimientoPdmId).HasColumnName("Movimiento_PdmId");
-            entity.Property(e => e.ReferenciaArt)
-                .HasMaxLength(31)
-                .IsUnicode(false)
-                .HasColumnName("ReferenciaART");
-            entity.Property(e => e.SrtcomercializadorInterno).HasColumnName("SRTComercializadorInterno");
-            entity.Property(e => e.VigenciaDesde).HasColumnName("Vigencia_Desde");
-            entity.Property(e => e.VigenciaHasta).HasColumnName("Vigencia_Hasta");
-        });
-
+        
         modelBuilder.Entity<SrtpolizaMovimiento>(entity =>
         {
             entity.HasKey(e => e.Interno).HasName("SRTPolMov_PorInterno");
