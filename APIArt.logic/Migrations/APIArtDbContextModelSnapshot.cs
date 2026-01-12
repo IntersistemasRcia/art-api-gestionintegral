@@ -31343,7 +31343,7 @@ namespace APIArt.logic.Migrations
                         .HasColumnType("varchar(31)")
                         .HasColumnName("ReferenciaART");
 
-                    b.Property<int?>("SrtcomercializadorInterno")
+                    b.Property<int>("SRTComercializadorInterno")
                         .HasColumnType("int")
                         .HasColumnName("SRTComercializadorInterno");
 
@@ -31377,7 +31377,7 @@ namespace APIArt.logic.Migrations
 
                     b.HasIndex(new[] { "RefEmpleadorInterno" }, "SRTPol_PorRefEmpleadorInterno");
 
-                    b.HasIndex(new[] { "SrtcomercializadorInterno" }, "SRTPol_PorSRTComercializadorInterno");
+                    b.HasIndex(new[] { "SRTComercializadorInterno" }, "SRTPol_PorSRTComercializadorInterno");
 
                     b.ToTable("SRTPoliza", (string)null);
                 });
@@ -31648,11 +31648,17 @@ namespace APIArt.logic.Migrations
 
             modelBuilder.Entity("ArtApiGestionIntegral.core.Models.SRT.SRTComercializador", b =>
                 {
+                    b.HasOne("APIArt.core.Models.ReferenteDato", "ReferenteDatos")
+                        .WithMany()
+                        .HasForeignKey("ReferenteDatosInterno");
+
                     b.HasOne("ArtApiGestionIntegral.core.Models.SRT.SRTOrganizadorComercializador", "SRTOrganizadorComercializador")
                         .WithMany()
                         .HasForeignKey("SRTOrganizadorComercializadorInterno")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("ReferenteDatos");
 
                     b.Navigation("SRTOrganizadorComercializador");
                 });
@@ -31666,6 +31672,17 @@ namespace APIArt.logic.Migrations
                         .IsRequired();
 
                     b.Navigation("SRTGrupoOrganizador");
+                });
+
+            modelBuilder.Entity("ArtApiGestionIntegral.core.Models.SRT.SRTPoliza", b =>
+                {
+                    b.HasOne("ArtApiGestionIntegral.core.Models.SRT.SRTComercializador", "SRTComercializador")
+                        .WithMany()
+                        .HasForeignKey("SRTComercializadorInterno")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SRTComercializador");
                 });
 
             modelBuilder.Entity("AspNetUserRole", b =>

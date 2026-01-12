@@ -1,4 +1,5 @@
-﻿using APIArt.core.Models.Common;
+﻿using APIArt.core.Models;
+using APIArt.core.Models.Common;
 
 namespace ArtApiGestionIntegral.core.Models.SRT;
 
@@ -15,6 +16,8 @@ public class SRTComercializador : AuditableModel
     public string? Movil { get; set; }
 
     public int? ReferenteDatosInterno { get; set; }
+
+    public ReferenteDato? ReferenteDatos { get; set; }
 
     public string? CanalInterviniente { get; set; }
 

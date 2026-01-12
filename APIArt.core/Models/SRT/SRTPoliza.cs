@@ -34,7 +34,9 @@ public class SRTPoliza : AuditableModel
 
     public int? RefEmpleadorInterno { get; set; }
 
-    public int? SrtcomercializadorInterno { get; set; }
+    public int? SRTComercializadorInterno { get; set; }
+
+    public SRTComercializador? SRTComercializador { get; set; }
 
     public int? FirmanteEmpleadorInterno { get; set; }
 

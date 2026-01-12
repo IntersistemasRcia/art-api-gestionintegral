@@ -24,7 +24,7 @@ public class SRTPolizaCfg : IEntityTypeConfiguration<SRTPoliza>
 
         builder.HasIndex(e => e.RefEmpleadorInterno, "SRTPol_PorRefEmpleadorInterno");
 
-        builder.HasIndex(e => e.SrtcomercializadorInterno, "SRTPol_PorSRTComercializadorInterno");
+        builder.HasIndex(e => e.SRTComercializadorInterno, "SRTPol_PorSRTComercializadorInterno");
 
         builder.Property(e => e.AlicuotaCuotaVariable).HasColumnName("Alicuota_CuotaVariable");
         builder.Property(e => e.AlicuotaFfe).HasColumnName("Alicuota_FFE");
@@ -96,8 +96,13 @@ public class SRTPolizaCfg : IEntityTypeConfiguration<SRTPoliza>
             .HasMaxLength(31)
             .IsUnicode(false)
             .HasColumnName("ReferenciaART");
-        builder.Property(e => e.SrtcomercializadorInterno).HasColumnName("SRTComercializadorInterno");
+        builder.Property(e => e.SRTComercializadorInterno).HasColumnName("SRTComercializadorInterno");
         builder.Property(e => e.VigenciaDesde).HasColumnName("Vigencia_Desde");
         builder.Property(e => e.VigenciaHasta).HasColumnName("Vigencia_Hasta");
+
+        builder.HasOne(x => x.SRTComercializador)
+            .WithMany()
+            .HasForeignKey(x => x.SRTComercializadorInterno)
+            .IsRequired(true);
     }
 }

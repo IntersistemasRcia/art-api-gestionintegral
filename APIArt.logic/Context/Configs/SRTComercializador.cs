@@ -35,5 +35,9 @@ public class SRTComercializadorCfg : IEntityTypeConfiguration<SRTComercializador
         builder.Property(e => e.Telefono)
             .HasMaxLength(31)
             .IsUnicode(false);
+
+        builder.HasOne(x => x.ReferenteDatos)
+            .WithMany()
+            .HasForeignKey(x => x.ReferenteDatosInterno);
     }
 }
