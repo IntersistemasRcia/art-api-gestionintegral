@@ -8,7 +8,7 @@ namespace ArtApiGestionIntegral.logic.Features.SRTOrganizadoresComercializadores
 public class SRTOrganizadoresComercializadoresSpec : BaseSpecification<SRTComercializadorOrganizador>
 {
     public SRTOrganizadoresComercializadoresSpec(SRTComercializadoresOrganizadoresGetAllQuery query) : base(x =>
-        (!query.SRTGrupoOrganizadorInterno.HasValue || x.SRTComercializadorGOrganizadorInterno == query.SRTGrupoOrganizadorInterno) &&
+        (!query.SRTComercializadorGOrganizadorInterno.HasValue || x.SRTComercializadorGOrganizadorInterno == query.SRTComercializadorGOrganizadorInterno) &&
         (!query.CUIL.HasValue || x.CUIL == query.CUIL)
     )
     {
