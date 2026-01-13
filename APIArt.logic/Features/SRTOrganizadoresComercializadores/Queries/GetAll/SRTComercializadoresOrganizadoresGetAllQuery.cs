@@ -5,7 +5,7 @@ namespace ArtApiGestionIntegral.logic.Features.SRTOrganizadoresComercializadores
 
 public class SRTComercializadoresOrganizadoresGetAllQuery : IRequest<List<SRTComercializadorOrganizadorVm>>
 {
-    public int? SRTGrupoOrganizadorInterno { get; set; }
+    public int? SRTComercializadorGOrganizadorInterno { get; set; }
 
     public long? CUIL { get; set; }
 }
