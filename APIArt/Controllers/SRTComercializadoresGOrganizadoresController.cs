@@ -19,9 +19,9 @@ public class SRTComercializadoresGOrganizadoresController : BaseApiController
     [HttpGet]
     [ProducesResponseType(typeof(IReadOnlyList<SRTComercializadorGOrganizadorVm>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetAllAsync()
+    public async Task<IActionResult> GetAllAsync([FromQuery] SRTComercializadoresGOrganizadoresGetAllQuery query)
     {
-        var result = await _mediator.Send(new SRTComercializadoresGOrganizadoresGetAllQuery());
+        var result = await _mediator.Send(query);
         return Ok(result);
     }
 }
