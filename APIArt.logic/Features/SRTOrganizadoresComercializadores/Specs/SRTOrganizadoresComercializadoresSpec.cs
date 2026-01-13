@@ -5,12 +5,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ArtApiGestionIntegral.logic.Features.SRTOrganizadoresComercializadores.Specs;
 
-public class SRTOrganizadoresComercializadoresSpec : BaseSpecification<SRTOrganizadorComercializador>
+public class SRTOrganizadoresComercializadoresSpec : BaseSpecification<SRTComercializadorOrganizador>
 {
-    public SRTOrganizadoresComercializadoresSpec(SRTOrganizadoresComercializadoresGetAllQuery query) : base(x =>
-        (!query.SRTGrupoOrganizadorInterno.HasValue || x.SRTGrupoOrganizadorInterno == query.SRTGrupoOrganizadorInterno)
+    public SRTOrganizadoresComercializadoresSpec(SRTComercializadoresOrganizadoresGetAllQuery query) : base(x =>
+        (!query.SRTGrupoOrganizadorInterno.HasValue || x.SRTComercializadorGOrganizadorInterno == query.SRTGrupoOrganizadorInterno) &&
+        (!query.CUIL.HasValue || x.CUIL == query.CUIL)
     )
     {
-        AddInclude(x => x.Include(y => y.SRTGrupoOrganizador)!);
+        AddInclude(x => x.Include(y => y.SRTComercializadorGOrganizador)!);
     }
 }

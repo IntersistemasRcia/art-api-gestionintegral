@@ -31038,7 +31038,7 @@ namespace APIArt.logic.Migrations
                     b.Property<int?>("ReferenteDatosInterno")
                         .HasColumnType("int");
 
-                    b.Property<int>("SRTOrganizadorComercializadorInterno")
+                    b.Property<int>("SRTComercializadorOrganizadorInterno")
                         .HasColumnType("int");
 
                     b.Property<double?>("ServiciosAdicionales")
@@ -31058,7 +31058,7 @@ namespace APIArt.logic.Migrations
                     b.HasKey("Interno")
                         .HasName("SRTCom_PorSRTComercializadorInterno");
 
-                    b.HasIndex("SRTOrganizadorComercializadorInterno");
+                    b.HasIndex("SRTComercializadorOrganizadorInterno");
 
                     b.HasIndex(new[] { "Cuil" }, "SRTCom_PorCUIL");
 
@@ -31067,13 +31067,16 @@ namespace APIArt.logic.Migrations
                     b.ToTable("SRTComercializador", (string)null);
                 });
 
-            modelBuilder.Entity("ArtApiGestionIntegral.core.Models.SRT.SRTGrupoOrganizador", b =>
+            modelBuilder.Entity("ArtApiGestionIntegral.core.Models.SRT.SRTComercializadorGOrganizador", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<long>("CUIL")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -31093,6 +31096,15 @@ namespace APIArt.logic.Migrations
                     b.Property<string>("Descripcion")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ReferenteDatosInterno")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Telefono")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
@@ -31101,16 +31113,19 @@ namespace APIArt.logic.Migrations
 
                     b.HasKey("Interno");
 
-                    b.ToTable("SRTGruposOrganizadores");
+                    b.ToTable("SRTComercializadoresGOrganizadores");
                 });
 
-            modelBuilder.Entity("ArtApiGestionIntegral.core.Models.SRT.SRTOrganizadorComercializador", b =>
+            modelBuilder.Entity("ArtApiGestionIntegral.core.Models.SRT.SRTComercializadorOrganizador", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<long>("CUIL")
+                        .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -31127,11 +31142,20 @@ namespace APIArt.logic.Migrations
                     b.Property<string>("DeletedObs")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Observaciones")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("SRTGrupoOrganizadorInterno")
+                    b.Property<int>("ReferenteDatosInterno")
                         .HasColumnType("int");
+
+                    b.Property<int>("SRTComercializadorGOrganizadorInterno")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Telefono")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -31141,9 +31165,9 @@ namespace APIArt.logic.Migrations
 
                     b.HasKey("Interno");
 
-                    b.HasIndex("SRTGrupoOrganizadorInterno");
+                    b.HasIndex("SRTComercializadorGOrganizadorInterno");
 
-                    b.ToTable("SRTOrganizadoresComercializadores");
+                    b.ToTable("SRTComercializadoresOrganizadores");
                 });
 
             modelBuilder.Entity("ArtApiGestionIntegral.core.Models.SRT.SRTPoliza", b =>
@@ -31652,26 +31676,26 @@ namespace APIArt.logic.Migrations
                         .WithMany()
                         .HasForeignKey("ReferenteDatosInterno");
 
-                    b.HasOne("ArtApiGestionIntegral.core.Models.SRT.SRTOrganizadorComercializador", "SRTOrganizadorComercializador")
+                    b.HasOne("ArtApiGestionIntegral.core.Models.SRT.SRTComercializadorOrganizador", "SRTComercializadorOrganizador")
                         .WithMany()
-                        .HasForeignKey("SRTOrganizadorComercializadorInterno")
+                        .HasForeignKey("SRTComercializadorOrganizadorInterno")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("ReferenteDatos");
 
-                    b.Navigation("SRTOrganizadorComercializador");
+                    b.Navigation("SRTComercializadorOrganizador");
                 });
 
-            modelBuilder.Entity("ArtApiGestionIntegral.core.Models.SRT.SRTOrganizadorComercializador", b =>
+            modelBuilder.Entity("ArtApiGestionIntegral.core.Models.SRT.SRTComercializadorOrganizador", b =>
                 {
-                    b.HasOne("ArtApiGestionIntegral.core.Models.SRT.SRTGrupoOrganizador", "SRTGrupoOrganizador")
+                    b.HasOne("ArtApiGestionIntegral.core.Models.SRT.SRTComercializadorGOrganizador", "SRTComercializadorGOrganizador")
                         .WithMany()
-                        .HasForeignKey("SRTGrupoOrganizadorInterno")
+                        .HasForeignKey("SRTComercializadorGOrganizadorInterno")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("SRTGrupoOrganizador");
+                    b.Navigation("SRTComercializadorGOrganizador");
                 });
 
             modelBuilder.Entity("ArtApiGestionIntegral.core.Models.SRT.SRTPoliza", b =>

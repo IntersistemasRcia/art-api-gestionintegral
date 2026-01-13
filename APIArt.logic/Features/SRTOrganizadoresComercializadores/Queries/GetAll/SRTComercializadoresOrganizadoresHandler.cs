@@ -8,23 +8,23 @@ using MediatR;
 
 namespace ArtApiGestionIntegral.logic.Features.SRTOrganizadoresComercializadores.Queries.GetAll;
 
-public class SRTOrganizadoresComercializadoresHandler : IRequestHandler<SRTOrganizadoresComercializadoresGetAllQuery, List<SRTOrganizadorComercializadorVm>>
+public class SRTComercializadoresOrganizadoresHandler : IRequestHandler<SRTComercializadoresOrganizadoresGetAllQuery, List<SRTComercializadorOrganizadorVm>>
 {
     private readonly IUnitOfWork unitOfWork;
     private readonly IMapper mapper;
 
-    public SRTOrganizadoresComercializadoresHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public SRTComercializadoresOrganizadoresHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         this.unitOfWork = unitOfWork;
         this.mapper = mapper;
     }
 
-    public async Task<List<SRTOrganizadorComercializadorVm>> Handle(SRTOrganizadoresComercializadoresGetAllQuery request, CancellationToken cancellationToken)
+    public async Task<List<SRTComercializadorOrganizadorVm>> Handle(SRTComercializadoresOrganizadoresGetAllQuery request, CancellationToken cancellationToken)
     {
-        var list = await unitOfWork.Repository<SRTOrganizadorComercializador>().GetAllAsync(new SRTOrganizadoresComercializadoresSpec(request));
+        var list = await unitOfWork.Repository<SRTComercializadorOrganizador>().GetAllAsync(new SRTOrganizadoresComercializadoresSpec(request));
         if (list == null || !list.Any())
             throw new NotFoundException("No se encontraron SRTOrganizadoresComercializadores");     
 
-        return mapper.Map<List<SRTOrganizadorComercializadorVm>>(list);
+        return mapper.Map<List<SRTComercializadorOrganizadorVm>>(list);
     }
 }
