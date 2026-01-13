@@ -1171,9 +1171,9 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<DenunciaEstadoTrabajador> DenunciaEstadoTrabajador { get; set; }
 
-    public virtual DbSet<SRTOrganizadorComercializador> SRTOrganizadoresComercializadores { get; set; }
+    public virtual DbSet<SRTComercializadorOrganizador> SRTComercializadoresOrganizadores { get; set; }
 
-    public virtual DbSet<SRTGrupoOrganizador> SRTGruposOrganizadores { get; set; }
+    public virtual DbSet<SRTComercializadorGOrganizador> SRTComercializadoresGOrganizadores { get; set; }
 
     #endregion
 

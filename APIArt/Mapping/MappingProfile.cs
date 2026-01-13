@@ -147,21 +147,21 @@ public class MappingProfile : Profile
 
         CreateMap<SRTPoliza, SRTPolizaVm>()
             .ForMember(n => n.SRTComercializadorDenominacion, x => x.MapFrom(s => s.SRTComercializador.ReferenteDatos.RazonSocial))
-            .ForMember(n => n.SRTOrganizadorComercializadorInterno, x => x.MapFrom(s => s.SRTComercializador.SRTOrganizadorComercializador.Interno))
+            .ForMember(n => n.SRTOrganizadorComercializadorInterno, x => x.MapFrom(s => s.SRTComercializador.SRTComercializadorOrganizador.Interno))
             .ForMember(n => n.SRTOrganizadorComercializadorDescripcion, x => x.MapFrom(s => s.SRTComercializador.ReferenteDatos.RazonSocial))
-            .ForMember(n => n.SRTGrupoOrganizadorInterno, x => x.MapFrom(s => s.SRTComercializador.SRTOrganizadorComercializador.SRTGrupoOrganizador.Interno))
-            .ForMember(n => n.SRTGrupoOrganizadorDescripcion, x => x.MapFrom(s => s.SRTComercializador.SRTOrganizadorComercializador.SRTGrupoOrganizador.Descripcion));
+            .ForMember(n => n.SRTGrupoOrganizadorInterno, x => x.MapFrom(s => s.SRTComercializador.SRTComercializadorOrganizador.SRTComercializadorGOrganizador.Interno))
+            .ForMember(n => n.SRTGrupoOrganizadorDescripcion, x => x.MapFrom(s => s.SRTComercializador.SRTComercializadorOrganizador.SRTComercializadorGOrganizador.Descripcion));
 
         CreateMap<SRTComercializador, SRTComercializadorVm>()
-            .ForMember(n => n.SRTOrganizadorComercializadorDescripcion, x => x.MapFrom(s => s.ReferenteDatos.RazonSocial))
-            .ForMember(n => n.SRTGrupoOrganizadorInterno, x => x.MapFrom(s => s.SRTOrganizadorComercializador.SRTGrupoOrganizador.Interno))
-            .ForMember(n => n.SRTGrupoOrganizadorDescripcion, x => x.MapFrom(s => s.SRTOrganizadorComercializador.SRTGrupoOrganizador.Descripcion));
+            .ForMember(n => n.SRTComercializadorOrganizadorDescripcion, x => x.MapFrom(s => s.ReferenteDatos.RazonSocial))
+            .ForMember(n => n.SRTComercializadorGOrganizadorInterno, x => x.MapFrom(s => s.SRTComercializadorOrganizador.SRTComercializadorGOrganizador.Interno))
+            .ForMember(n => n.SRTComercializadorGOrganizadorDescripcion, x => x.MapFrom(s => s.SRTComercializadorOrganizador.SRTComercializadorGOrganizador.Descripcion));
 
-        CreateMap<SRTGrupoOrganizador, SRTGrupoOrganizadorVm>();
+        CreateMap<SRTComercializadorGOrganizador, SRTComercializadorGOrganizadorVm>();
 
-        CreateMap<SRTOrganizadorComercializador, SRTOrganizadorComercializadorVm>()
-            .ForMember(s => s.SRTGrupoOrganizadorInterno, x => x.MapFrom(s => s.SRTGrupoOrganizador.Interno))
-            .ForMember(s => s.SRTGrupoOrganizadorDescripcion, x => x.MapFrom(s => s.SRTGrupoOrganizador.Descripcion));
+        CreateMap<SRTComercializadorOrganizador, SRTComercializadorOrganizadorVm>()
+            .ForMember(s => s.SRTComercializadorGOrganizadorInterno, x => x.MapFrom(s => s.SRTComercializadorGOrganizador.Interno))
+            .ForMember(s => s.SRTComercializadorGOrganizadorDescripcion, x => x.MapFrom(s => s.SRTComercializadorGOrganizador.Descripcion));
 
         #endregion
 
