@@ -7,18 +7,18 @@ using MediatR;
 
 namespace ArtApiGestionIntegral.logic.Features.SRTGruposOrganizadores.Queries.GetAll;
 
-public class SRTOrganizadoresGComercializadoresGetAllHandler : IRequestHandler<SRTOrganizadoresGComercializadoresGetAllQuery, List<SRTComercializadorGOrganizadorVm>>
+public class SRTComercializadoresGOrganizadoresGetAllHandler : IRequestHandler<SRTComercializadoresGOrganizadoresGetAllQuery, List<SRTComercializadorGOrganizadorVm>>
 {
     private readonly IUnitOfWork unitOfWork;
     private readonly IMapper mapper;
 
-    public SRTOrganizadoresGComercializadoresGetAllHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public SRTComercializadoresGOrganizadoresGetAllHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         this.unitOfWork = unitOfWork;
         this.mapper = mapper;
     }
 
-    public async Task<List<SRTComercializadorGOrganizadorVm>> Handle(SRTOrganizadoresGComercializadoresGetAllQuery request, CancellationToken cancellationToken)
+    public async Task<List<SRTComercializadorGOrganizadorVm>> Handle(SRTComercializadoresGOrganizadoresGetAllQuery request, CancellationToken cancellationToken)
     {
         var list = await unitOfWork.Repository<SRTComercializadorGOrganizador>().GetAllAsync();
         if (list == null || !list.Any())
