@@ -31,7 +31,7 @@ public class SRTComercializador : AuditableModel
 
     public double? ServiciosAdicionales { get; set; }
 
-    public int SRTOrganizadorComercializadorInterno { get; set; }
+    public int SRTComercializadorOrganizadorInterno { get; set; }
 
-    public SRTOrganizadorComercializador? SRTOrganizadorComercializador { get; set; }
+    public SRTComercializadorOrganizador? SRTComercializadorOrganizador { get; set; }
 }

@@ -3,7 +3,9 @@ using MediatR;
 
 namespace ArtApiGestionIntegral.logic.Features.SRTOrganizadoresComercializadores.Queries.GetAll;
 
-public class SRTOrganizadoresComercializadoresGetAllQuery : IRequest<List<SRTOrganizadorComercializadorVm>>
+public class SRTComercializadoresOrganizadoresGetAllQuery : IRequest<List<SRTComercializadorOrganizadorVm>>
 {
     public int? SRTGrupoOrganizadorInterno { get; set; }
+
+    public long? CUIL { get; set; }
 }

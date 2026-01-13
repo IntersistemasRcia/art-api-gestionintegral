@@ -7,21 +7,21 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ArtApiGestionIntegral.Controllers;
 
-public class SRTGruposOrganizadoresController : BaseApiController
+public class SRTComercializadoresGOrganizadoresController : BaseApiController
 {
     private readonly IMediator _mediator;
 
-    public SRTGruposOrganizadoresController(IMediator mediator)
+    public SRTComercializadoresGOrganizadoresController(IMediator mediator)
     {
         _mediator = mediator;
     }
 
     [HttpGet]
-    [ProducesResponseType(typeof(IReadOnlyList<SRTGrupoOrganizadorVm>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(IReadOnlyList<SRTComercializadorGOrganizadorVm>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetAllAsync()
     {
-        var result = await _mediator.Send(new SRTGruposOrganizadoresGetAllQuery());
+        var result = await _mediator.Send(new SRTOrganizadoresGComercializadoresGetAllQuery());
         return Ok(result);
     }
 }
