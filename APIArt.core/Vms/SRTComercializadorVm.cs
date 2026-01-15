@@ -16,7 +16,7 @@ public class SRTComercializadorVm
 
     public int? ReferenteDatosInterno { get; set; }
 
-    public string? ReferenteDatosRazonSocial { get; set; }
+    public string? ReferenteRazonSocial { get; set; }
 
     public string? CanalInterviniente { get; set; }
 
@@ -29,12 +29,12 @@ public class SRTComercializadorVm
     public byte? AplicaIva { get; set; }
 
     public double? ServiciosAdicionales { get; set; }
-        
-    public int SRTComercializadorOrganizadorInterno { get; set; }
 
-    public string? SRTComercializadorOrganizadorDescripcion { get; set; }
+    public int ComercializadorOrganizadorInterno { get; set; }
 
-    public int SRTComercializadorGOrganizadorInterno { get; set; }
+    public string? ComercializadorOrganizadorDescripcion { get; set; }
 
-    public string? SRTComercializadorGOrganizadorDescripcion { get; set; }
+    public int ComercializadorGOrganizadorInterno { get; set; }
+
+    public string? ComercializadorGOrganizadorDescripcion { get; set; }
 }

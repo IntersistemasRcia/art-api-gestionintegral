@@ -22,16 +22,16 @@ public class SRTComercializadoresGetAllHandler : IRequestHandler<SRTComercializa
 
     public async Task<IReadOnlyList<SRTComercializadorVm>> Handle(SRTComercializadoresGetAllQuery request, CancellationToken cancellationToken)
     {
-        var list = await unitOfWork.Repository<SRTComercializador>().GetAllAsync(new SRTComercializadoresSpec(request));
+        var list = await unitOfWork.Repository<VComercializador>().GetAllAsync(new SRTComercializadoresSpec(request));
         if (list == null || !list.Any())
             throw new NotFoundException("No se encontraron SRTComercializadores");
 
-        var data = mapper.Map<List<SRTComercializadorVm>>(list);
-        foreach (var item in data.Where(x => x.ReferenteDatosInterno > 0))
-        {
-            item.ReferenteDatosRazonSocial = (await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.Interno == item.ReferenteDatosInterno))?.RazonSocial ?? string.Empty;
-        }
+        return mapper.Map<List<SRTComercializadorVm>>(list);
+        //foreach (var item in data.Where(x => x.ReferenteDatosInterno > 0))
+        //{
+        //    item.ReferenteDatosRazonSocial = (await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.Interno == item.ReferenteDatosInterno))?.RazonSocial ?? string.Empty;
+        //}
 
-        return data;
+        //return data;
     }
 }
