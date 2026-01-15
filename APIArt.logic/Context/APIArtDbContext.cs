@@ -12124,7 +12124,7 @@ public partial class APIArtDbContext : DbContext
                 .HasMaxLength(19)
                 .IsUnicode(false)
                 .HasColumnName("Referente_TipoPersona");
-            entity.Property(e => e.SrtcomercializadorInterno).HasColumnName("SRTComercializadorInterno");
+            entity.Property(e => e.Interno).HasColumnName("SRTComercializadorInterno");
             entity.Property(e => e.Telefono)
                 .HasMaxLength(31)
                 .IsUnicode(false);
@@ -12924,7 +12924,7 @@ public partial class APIArtDbContext : DbContext
                 .IsUnicode(false)
                 .HasColumnName("ReferenciaART");
             entity.Property(e => e.SrtcomercializadorInterno).HasColumnName("SRTComercializadorInterno");
-            entity.Property(e => e.SrtpolizaInterno).HasColumnName("SRTPolizaInterno");
+            entity.Property(e => e.Interno).HasColumnName("SRTPolizaInterno");
             entity.Property(e => e.VigenciaDesde).HasColumnName("Vigencia_Desde");
             entity.Property(e => e.VigenciaHasta).HasColumnName("Vigencia_Hasta");
         });

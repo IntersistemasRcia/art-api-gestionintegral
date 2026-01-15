@@ -8,6 +8,4 @@ public class SRTComercializadoresGetAllQuery : IRequest<IReadOnlyList<SRTComerci
 {
     public long? CUIL { get; set; }
     public int? SRTOrganizadorComercializadorInterno { get; set; }
-
-    public int? SRTGrupoOrganizadorInterno { get; set; }
 }

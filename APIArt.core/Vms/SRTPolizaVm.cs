@@ -42,7 +42,7 @@ public class SRTPolizaVm
 
     public int? FirmanteArtinterno { get; set; }
 
-    public string? EmpleadorDenominacion { get; set; }
+    public string? Empleador_Denominacion { get; set; }
 
     public string? EmpleadorEmail { get; set; }
 
@@ -92,11 +92,11 @@ public class SRTPolizaVm
 
     public int? MovimientoPdmId { get; set; }
 
-    public int SRTOrganizadorComercializadorInterno { get; set; }
+    public int ComercializadorOrganizadorInterno { get; set; }
 
-    public string? SRTOrganizadorComercializadorDescripcion { get; set; }
+    public string? ComercializadorOrganizadorDescripcion { get; set; }
 
-    public int SRTGrupoOrganizadorInterno { get; set; }
+    public int ComercializadorGOrganizadorInterno { get; set; }
 
-    public string? SRTGrupoOrganizadorDescripcion { get; set; }
+    public string? ComercializadorGOrganizadorDescripcion { get; set; }
 }
