@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
 namespace APIArt.core.Models;
 
-public partial class VComercializador
+public partial class VComercializador : BaseModel
 {
-    public int SrtcomercializadorInterno { get; set; }
-
     public double? Cuil { get; set; }
 
     public string? Matricula { get; set; }
@@ -72,4 +69,12 @@ public partial class VComercializador
     public string? ReferenteTipoClave { get; set; }
 
     public int? ReferenteSrtlocalidadInterno { get; set; }
+
+    public int ComercializadorOrganizadorInterno { get; set; }
+
+    public string? ComercializadorOrganizadorDescripcion { get; set; }
+
+    public int ComercializadorGOrganizadorInterno { get; set; }
+
+    public string? ComercializadorGOrganizadorDescripcion { get; set; }
 }
