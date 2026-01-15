@@ -42,7 +42,7 @@ public class SRTPolizaVm
 
     public int? FirmanteArtinterno { get; set; }
 
-    public string? EmpleadorDenominacion { get; set; }
+    public string? Empleador_Denominacion { get; set; }
 
     public string? EmpleadorEmail { get; set; }
 
