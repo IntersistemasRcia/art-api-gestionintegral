@@ -27,4 +27,10 @@
     <ProjectReference Include="..\APIArt.logic\ArtApiGestionIntegral.logic.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Assets\InterSistemas.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>
