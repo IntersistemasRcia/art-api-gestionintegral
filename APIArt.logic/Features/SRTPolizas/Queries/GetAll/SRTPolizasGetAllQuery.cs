@@ -8,5 +8,5 @@ public class SRTPolizasGetAllQuery : IRequest<IReadOnlyList<SRTPolizaVm>>
 {
     public long? CUIT { get; set; }
 
-    public int? ComercializadorInterno { get; set; }    
+    public string? ComercializadoresInternos { get; set; }    
 }
