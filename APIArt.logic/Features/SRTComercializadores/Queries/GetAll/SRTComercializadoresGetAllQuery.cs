@@ -7,5 +7,5 @@ namespace ArtApiGestionIntegral.logic.Features.SRTComercializadores.Queries.GetA
 public class SRTComercializadoresGetAllQuery : IRequest<IReadOnlyList<SRTComercializadorVm>>
 {
     public long? CUIL { get; set; }
-    public int? SRTOrganizadorComercializadorInterno { get; set; }
+    public string? ComercializadoresOrganizadoresInternos { get; set; }
 }
