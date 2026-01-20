@@ -24946,6 +24946,18 @@ namespace APIArt.logic.Migrations
                         .HasColumnType("char(1)")
                         .IsFixedLength();
 
+                    b.Property<string>("ComercializadorGOrganizadorDescripcion")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ComercializadorGOrganizadorInterno")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ComercializadorOrganizadorDescripcion")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ComercializadorOrganizadorInterno")
+                        .HasColumnType("int");
+
                     b.Property<double?>("Comision")
                         .HasColumnType("float");
 
@@ -24960,6 +24972,10 @@ namespace APIArt.logic.Migrations
 
                     b.Property<DateOnly?>("InicioFecha")
                         .HasColumnType("date");
+
+                    b.Property<int>("Interno")
+                        .HasColumnType("int")
+                        .HasColumnName("SRTComercializadorInterno");
 
                     b.Property<string>("Matricula")
                         .HasMaxLength(31)
@@ -25090,10 +25106,6 @@ namespace APIArt.logic.Migrations
 
                     b.Property<double?>("ServiciosAdicionales")
                         .HasColumnType("float");
-
-                    b.Property<int>("SrtcomercializadorInterno")
-                        .HasColumnType("int")
-                        .HasColumnName("SRTComercializadorInterno");
 
                     b.Property<string>("Telefono")
                         .HasMaxLength(31)
@@ -26999,6 +27011,12 @@ namespace APIArt.logic.Migrations
                         .HasColumnType("varchar(63)")
                         .HasColumnName("Comercializador_Email");
 
+                    b.Property<string>("ComercializadorGOrganizadorDescripcion")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ComercializadorGOrganizadorInterno")
+                        .HasColumnType("int");
+
                     b.Property<string>("ComercializadorMatricula")
                         .HasMaxLength(31)
                         .IsUnicode(false)
@@ -27010,6 +27028,12 @@ namespace APIArt.logic.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(31)")
                         .HasColumnName("Comercializador_Movil");
+
+                    b.Property<string>("ComercializadorOrganizadorDescripcion")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ComercializadorOrganizadorInterno")
+                        .HasColumnType("int");
 
                     b.Property<string>("ComercializadorReferenteRazonSocial")
                         .HasMaxLength(100)
@@ -27143,6 +27167,10 @@ namespace APIArt.logic.Migrations
                     b.Property<int?>("FirmanteEmpleadorInterno")
                         .HasColumnType("int");
 
+                    b.Property<int>("Interno")
+                        .HasColumnType("int")
+                        .HasColumnName("SRTPolizaInterno");
+
                     b.Property<double?>("MasaSalarial")
                         .HasColumnType("float");
 
@@ -27176,10 +27204,6 @@ namespace APIArt.logic.Migrations
                     b.Property<int?>("SrtcomercializadorInterno")
                         .HasColumnType("int")
                         .HasColumnName("SRTComercializadorInterno");
-
-                    b.Property<int>("SrtpolizaInterno")
-                        .HasColumnType("int")
-                        .HasColumnName("SRTPolizaInterno");
 
                     b.Property<byte?>("UnicoEstablecimiento")
                         .HasColumnType("tinyint");
