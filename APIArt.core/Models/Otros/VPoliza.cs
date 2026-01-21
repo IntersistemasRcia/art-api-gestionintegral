@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
 namespace APIArt.core.Models;
 
-public partial class VPoliza
+public partial class VPoliza : BaseModel
 {
-    public int SrtpolizaInterno { get; set; }
-
     public double? Cuit { get; set; }
 
     public int? Numero { get; set; }
@@ -118,4 +115,12 @@ public partial class VPoliza
     public double? FirmanteEmpleadorCuil { get; set; }
 
     public string? FirmanteEmpleadorDenominacion { get; set; }
+
+    public int ComercializadorOrganizadorInterno { get; set; }
+
+    public string? ComercializadorOrganizadorDescripcion { get; set; }
+
+    public int ComercializadorGOrganizadorInterno { get; set; }
+
+    public string? ComercializadorGOrganizadorDescripcion { get; set; }
 }

@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models;
+using APIArt.core.Models.Common;
 
-namespace APIArt.core.Models;
+namespace ArtApiGestionIntegral.core.Models.SRT;
 
-public partial class Srtcomercializador
+public class SRTComercializador : AuditableModel
 {
-    public int SrtcomercializadorInterno { get; set; }
-
     public double? Cuil { get; set; }
 
     public string? Matricula { get; set; }
@@ -19,6 +17,8 @@ public partial class Srtcomercializador
 
     public int? ReferenteDatosInterno { get; set; }
 
+    public ReferenteDato? ReferenteDatos { get; set; }
+
     public string? CanalInterviniente { get; set; }
 
     public DateOnly? InicioFecha { get; set; }
@@ -30,4 +30,8 @@ public partial class Srtcomercializador
     public byte? AplicaIva { get; set; }
 
     public double? ServiciosAdicionales { get; set; }
+
+    public int SRTComercializadorOrganizadorInterno { get; set; }
+
+    public SRTComercializadorOrganizador? SRTComercializadorOrganizador { get; set; }
 }

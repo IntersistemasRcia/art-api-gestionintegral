@@ -1,11 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
+﻿namespace ArtApiGestionIntegral.core.Vms;
 
-namespace APIArt.core.Models;
-
-public partial class Srtpoliza
+public class SRTPolizaVm
 {
-    public int SrtpolizaInterno { get; set; }
+    public int Interno { get; set; }
 
     public double? Cuit { get; set; }
 
@@ -38,6 +35,8 @@ public partial class Srtpoliza
     public int? RefEmpleadorInterno { get; set; }
 
     public int? SrtcomercializadorInterno { get; set; }
+
+    public string? SRTComercializadorDenominacion { get; set; }
 
     public int? FirmanteEmpleadorInterno { get; set; }
 
@@ -93,5 +92,11 @@ public partial class Srtpoliza
 
     public int? MovimientoPdmId { get; set; }
 
-    public byte[]? Archivo { get; set; }
+    public int ComercializadorOrganizadorInterno { get; set; }
+
+    public string? ComercializadorOrganizadorDescripcion { get; set; }
+
+    public int ComercializadorGOrganizadorInterno { get; set; }
+
+    public string? ComercializadorGOrganizadorDescripcion { get; set; }
 }
