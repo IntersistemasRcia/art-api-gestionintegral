@@ -18,17 +18,7 @@ public class SendEmailHandler : IRequestHandler<SendEmailCommand, bool>
 
     public async Task<bool> Handle(SendEmailCommand request, CancellationToken cancellationToken)
     {
-        var message = new EmailMessage(
-             request.To,
-            _config.GetSection("ConsultaReclamoEmailConfiguration:EnviarEmailAsunto").Value,
-            _config.GetSection("ConsultaReclamoEmailConfiguration:EnviarEmailCabecera").Value,
-            request.Cuerpo,
-            _config.GetSection("ConsultaReclamoEmailConfiguration:EnviarEmailLinkDesc").Value,
-            _config.GetSection("ConsultaReclamoEmailConfiguration:EnviarEmailPie").Value,
-            request.Attachments,
-            null,
-            _config.GetSection("ConsultaReclamoEmailConfiguration:From").Value
-            );
+        var message = new EmailMessage(request.To, request.Cuerpo, request.Attachments);
 
         try
         {
