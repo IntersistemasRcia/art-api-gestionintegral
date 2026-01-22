@@ -5,7 +5,9 @@ using APIArt.logic.Persistence;
 using APIArt.logic.Services;
 using APIArt.Mapping;
 using APIArt.Middleware;
+using ArtApiGestionIntegral.core.Contracts;
 using ArtApiGestionIntegral.logic.Features.Denuncias.Commands.Update;
+using ArtApiGestionIntegral.logic.Services.Email;
 using ArtApiGestionIntegral.logic.Validation;
 using FluentValidation;
 using MediatR;
@@ -74,6 +76,9 @@ var assemblies = new[]
 };
 builder.Services.AddValidatorsFromAssemblies(assemblies);
 builder.Services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+
+//Email
+builder.Services.AddTransient<IEmailService, EmailService>();
 
 var app = builder.Build();
 
