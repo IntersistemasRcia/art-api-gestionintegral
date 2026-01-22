@@ -12,6 +12,7 @@ using APIArt.logic.Features.FormulariosRGRL.Commands.Create;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Patch;
 using APIArt.logic.Features.FormulariosRGRL.Commands.Update;
 using APIArt.logic.Helpers;
+using ArtApiGestionIntegral.core.Models.SRT;
 using ArtApiGestionIntegral.core.Vms;
 using ArtApiGestionIntegral.logic.Features.Denuncias.Commands.Update;
 using AutoMapper;
@@ -143,6 +144,16 @@ public class MappingProfile : Profile
 
         CreateMap<DenunciaInstanciaImagen, DenunciaInstanciaImagenVm>()
             .ForMember(s => s.Imagen, d => d.MapFrom(x => Convert.ToBase64String(x.Imagen)));
+
+        CreateMap<VPoliza, SRTPolizaVm>();            
+
+        CreateMap<VComercializador, SRTComercializadorVm>();
+
+        CreateMap<SRTComercializadorGOrganizador, SRTComercializadorGOrganizadorVm>();
+
+        CreateMap<SRTComercializadorOrganizador, SRTComercializadorOrganizadorVm>()
+            .ForMember(s => s.SRTComercializadorGOrganizadorInterno, x => x.MapFrom(s => s.SRTComercializadorGOrganizador.Interno))
+            .ForMember(s => s.SRTComercializadorGOrganizadorDescripcion, x => x.MapFrom(s => s.SRTComercializadorGOrganizador.Descripcion));
 
         #endregion
 
