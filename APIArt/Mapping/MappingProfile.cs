@@ -17,6 +17,8 @@ using ArtApiGestionIntegral.core.Vms;
 using ArtApiGestionIntegral.logic.Features.Denuncias.Commands.Update;
 using ArtApiGestionIntegral.logic.Features.SRTComercializadores.Commands.Create;
 using ArtApiGestionIntegral.logic.Features.SRTComercializadores.Commands.Update;
+using ArtApiGestionIntegral.logic.Features.SRTGruposOrganizadores.Commands.Create;
+using ArtApiGestionIntegral.logic.Features.SRTGruposOrganizadores.Commands.Update;
 using AutoMapper;
 
 namespace APIArt.Mapping;
@@ -207,7 +209,9 @@ public class MappingProfile : Profile
 
         CreateMap<SRTComercializadorUpdateCommand, SRTComercializador>();
 
-        //CreateMap<SRTComercializadorCreateCommand, SRTComercializador>();
+        CreateMap<SRTComercializadorGOrganizadorCreateCommand, SRTComercializadorGOrganizador>();
+
+        CreateMap<SRTComercializadorGOrganizadorUpdateCommand, SRTComercializadorGOrganizador>();
 
         #endregion
 
