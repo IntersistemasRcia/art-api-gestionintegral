@@ -16,7 +16,7 @@ public class SRTComercializadorCreateCommand : IRequest<SRTComercializadorVm>
 
     public string? Movil { get; set; }
 
-    public int? ReferenteDatosInterno { get; set; }
+    //public int? ReferenteDatosInterno { get; set; }
 
     public string? CanalInterviniente { get; set; }
 
@@ -31,4 +31,23 @@ public class SRTComercializadorCreateCommand : IRequest<SRTComercializadorVm>
     public double? ServiciosAdicionales { get; set; }
 
     public int SRTComercializadorOrganizadorInterno { get; set; }
+
+    public string? RazonSocial { get; set; }
+
+    public DateTime? FechaNacimiento { get; set; }
+
+    public string? DomocilioCalle { get; set; }
+
+    public string? DomicilioNumero { get; set; }
+
+    public string? DomicilioPiso { get; set; }
+
+    public string? DomicilioEntreCalle { get; set; }
+
+    public string? DomicilioYCalle { get; set; }
+
+    public string? CodLocalidad { get; set; }
+
+    public int CodPostal { get; set; }
+
 }
