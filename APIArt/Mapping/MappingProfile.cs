@@ -151,6 +151,8 @@ public class MappingProfile : Profile
 
         CreateMap<VComercializador, SRTComercializadorVm>();
 
+        CreateMap<SRTComercializador, SRTComercializadorVm>();
+
         CreateMap<SRTComercializadorGOrganizador, SRTComercializadorGOrganizadorVm>();
 
         CreateMap<SRTComercializadorOrganizador, SRTComercializadorOrganizadorVm>()
