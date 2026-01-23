@@ -29,9 +29,6 @@
   <ItemGroup>
     <Folder Include="Features\Empleadores\" />
     <Folder Include="Features\Localidades\Queries\GetAll\" />
-    <Folder Include="Features\SRTGruposOrganizadores\Commands\Create\" />
-    <Folder Include="Features\SRTGruposOrganizadores\Commands\Delete\" />
-    <Folder Include="Features\SRTGruposOrganizadores\Commands\Update\" />
     <Folder Include="Features\SRTOrganizadoresComercializadores\Commands\Create\" />
     <Folder Include="Features\SRTOrganizadoresComercializadores\Commands\Delete\" />
     <Folder Include="Features\SRTOrganizadoresComercializadores\Commands\Update\" />
