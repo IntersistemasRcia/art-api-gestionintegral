@@ -7,7 +7,7 @@ using MediatR;
 
 namespace ArtApiGestionIntegral.logic.Features.SRTComercializadores.Commands.Delete;
 
-public class SRTComercializadorDeleteHandler : IRequestHandler<SRTComercializadorDeleteCommand, SRTComercializadorVm>
+public class SRTComercializadorDeleteHandler : IRequestHandler<SRTComercializadorDeleteCommand, bool>
 {
     private readonly IUnitOfWork unitOfWork;
     private readonly IMapper mapper;
@@ -18,7 +18,7 @@ public class SRTComercializadorDeleteHandler : IRequestHandler<SRTComercializado
         this.mapper = mapper;
     }
 
-    public async Task<SRTComercializadorVm> Handle(SRTComercializadorDeleteCommand request, CancellationToken cancellationToken)
+    public async Task<bool> Handle(SRTComercializadorDeleteCommand request, CancellationToken cancellationToken)
     {
         var record = await unitOfWork.Repository<SRTComercializador>().GetFirstOrDefaultAsync(request.Id);
         if (record == null)
@@ -27,6 +27,6 @@ public class SRTComercializadorDeleteHandler : IRequestHandler<SRTComercializado
         unitOfWork.Repository<SRTComercializador>().DeleteAsync(record);
         await unitOfWork.CommitAsync();
 
-        return mapper.Map<SRTComercializadorVm>(record);
+        return true;
     }
 }

@@ -8,6 +8,7 @@ using ArtApiGestionIntegral.logic.Features.SRTComercializadores.Commands.Update;
 using ArtApiGestionIntegral.logic.Features.SRTComercializadores.Queries.GetAll;
 using ArtApiGestionIntegral.logic.Features.SRTComercializadores.Queries.GetById;
 using MediatR;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.JsonPatch;
 using Microsoft.AspNetCore.Mvc;
 
@@ -69,11 +70,13 @@ public class SRTComercializadoresController : BaseApiController
     //}
 
     [HttpDelete("{id}")]
-    [ProducesResponseType(typeof(SRTComercializadorVm), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> DeleteAsync(int id)
     {
         var command = new SRTComercializadorDeleteCommand(id);
-        return Ok(await _mediator.Send(command));
+        await _mediator.Send(command);
+
+        return NoContent();
     }
 }
