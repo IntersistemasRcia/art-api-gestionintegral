@@ -1,7 +1,6 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Exceptions;
 using APIArt.core.Models;
-using ArtApiGestionIntegral.core.Models.SRT;
 using ArtApiGestionIntegral.core.Vms;
 using ArtApiGestionIntegral.logic.Features.SRTComercializadores.Specs;
 using AutoMapper;
@@ -26,12 +25,6 @@ public class SRTComercializadoresGetAllHandler : IRequestHandler<SRTComercializa
         if (list == null || !list.Any())
             throw new NotFoundException("No se encontraron SRTComercializadores");
 
-        return mapper.Map<List<SRTComercializadorVm>>(list);
-        //foreach (var item in data.Where(x => x.ReferenteDatosInterno > 0))
-        //{
-        //    item.ReferenteDatosRazonSocial = (await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.Interno == item.ReferenteDatosInterno))?.RazonSocial ?? string.Empty;
-        //}
-
-        //return data;
+        return mapper.Map<List<SRTComercializadorVm>>(list);        
     }
 }
