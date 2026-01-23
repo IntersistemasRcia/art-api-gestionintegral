@@ -10,11 +10,11 @@ public class RefEstablecimientoCfg : IEntityTypeConfiguration<RefEstablecimiento
     {
         builder.HasKey(e => e.Interno).HasName("PK_Establecimiento");
 
-        //builder.ToTable("RefEstablecimiento", tb =>
-        //    {
-        //        tb.HasTrigger("RefEstablecimiento_Insert");
-        //        tb.HasTrigger("RefEstablecimiento_Update");
-        //    });
+        builder.ToTable("RefEstablecimiento", tb =>
+            {
+                tb.HasTrigger("RefEstablecimiento_Insert");
+                tb.HasTrigger("RefEstablecimiento_Update");
+            });
 
         builder.HasIndex(e => new { e.CUIT, e.NroSucursal }, "PorCUITEstablecimiento");
 
