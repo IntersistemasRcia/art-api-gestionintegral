@@ -1,6 +1,6 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Exceptions;
-using APIArt.core.Models;
+using ArtApiGestionIntegral.core.Models.SRT;
 using ArtApiGestionIntegral.core.Vms;
 using AutoMapper;
 using MediatR;
@@ -20,7 +20,7 @@ public class SRTComercializadorGetByIdHandler : IRequestHandler<SRTComercializad
 
     public async Task<SRTComercializadorVm> Handle(SRTComercializadorGetByIdQuery request, CancellationToken cancellationToken)
     {
-        var record = await unitOfWork.Repository<VComercializador>().GetFirstOrDefaultAsync(request.Id);
+        var record = await unitOfWork.Repository<SRTComercializador>().GetFirstOrDefaultAsync(request.Id);
         if (record == null)
             throw new NotFoundException("No se encontró SRTComercializador");
 
