@@ -19,6 +19,8 @@ using ArtApiGestionIntegral.logic.Features.SRTComercializadores.Commands.Create;
 using ArtApiGestionIntegral.logic.Features.SRTComercializadores.Commands.Update;
 using ArtApiGestionIntegral.logic.Features.SRTGruposOrganizadores.Commands.Create;
 using ArtApiGestionIntegral.logic.Features.SRTGruposOrganizadores.Commands.Update;
+using ArtApiGestionIntegral.logic.Features.SRTOrganizadoresComercializadores.Commands.Create;
+using ArtApiGestionIntegral.logic.Features.SRTOrganizadoresComercializadores.Commands.Update;
 using AutoMapper;
 
 namespace APIArt.Mapping;
@@ -212,6 +214,10 @@ public class MappingProfile : Profile
         CreateMap<SRTComercializadorGOrganizadorCreateCommand, SRTComercializadorGOrganizador>();
 
         CreateMap<SRTComercializadorGOrganizadorUpdateCommand, SRTComercializadorGOrganizador>();
+
+        CreateMap<SRTComercializadorOrganizadorCreateCommand, SRTComercializadorOrganizador>();
+
+        CreateMap<SRTComercializadorOrganizadorUpdateCommand, SRTComercializadorOrganizador>();
 
         #endregion
 
