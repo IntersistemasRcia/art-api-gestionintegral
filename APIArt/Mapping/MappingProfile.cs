@@ -15,6 +15,8 @@ using APIArt.logic.Helpers;
 using ArtApiGestionIntegral.core.Models.SRT;
 using ArtApiGestionIntegral.core.Vms;
 using ArtApiGestionIntegral.logic.Features.Denuncias.Commands.Update;
+using ArtApiGestionIntegral.logic.Features.SRTComercializadores.Commands.Create;
+using ArtApiGestionIntegral.logic.Features.SRTComercializadores.Commands.Update;
 using AutoMapper;
 
 namespace APIArt.Mapping;
@@ -198,6 +200,12 @@ public class MappingProfile : Profile
             .ForMember(s => s.Imagen, opt => opt.Ignore());
 
         CreateMap<DenunciaInstanciaImagenUpdateCommand, DenunciaInstanciaImagenVm>();
+
+        CreateMap<SRTComercializadorCreateCommand, SRTComercializador>();
+
+        CreateMap<SRTComercializadorUpdateCommand, SRTComercializador>();
+
+        //CreateMap<SRTComercializadorCreateCommand, SRTComercializador>();
 
         #endregion
 
