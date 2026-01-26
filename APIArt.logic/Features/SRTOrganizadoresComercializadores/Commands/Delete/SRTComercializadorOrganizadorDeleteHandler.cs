@@ -9,12 +9,10 @@ namespace ArtApiGestionIntegral.logic.Features.SRTOrganizadoresComercializadores
 public class SRTComercializadorOrganizadorDeleteHandler : IRequestHandler<SRTComercializadorOrganizadorDeleteCommand, bool>
 {
     private readonly IUnitOfWork unitOfWork;
-    private readonly IMapper mapper;
 
-    public SRTComercializadorOrganizadorDeleteHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public SRTComercializadorOrganizadorDeleteHandler(IUnitOfWork unitOfWork)
     {
         this.unitOfWork = unitOfWork;
-        this.mapper = mapper;
     }
 
     public async Task<bool> Handle(SRTComercializadorOrganizadorDeleteCommand request, CancellationToken cancellationToken)
@@ -22,8 +20,6 @@ public class SRTComercializadorOrganizadorDeleteHandler : IRequestHandler<SRTCom
         var record = await unitOfWork.Repository<SRTComercializadorOrganizador>().GetFirstOrDefaultAsync(request.Id);
         if (record == null)
             throw new NotFoundException("No existe ComercializadorOrganizador");
-
-        mapper.Map(request, record);
 
         unitOfWork.Repository<SRTComercializadorOrganizador>().Delete(record);
         await unitOfWork.CommitAsync();
