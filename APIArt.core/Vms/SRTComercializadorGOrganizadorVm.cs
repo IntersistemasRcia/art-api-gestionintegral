@@ -31,4 +31,6 @@ public class SRTComercializadorGOrganizadorVm
     public string? CodLocalidadSrt { get; set; }
 
     public int? CodLocalidadPostal { get; set; }
+
+    public DateTime? FechaNacimiento { get; set; }
 }

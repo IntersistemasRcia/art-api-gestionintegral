@@ -1,5 +1,4 @@
-﻿using APIArt.core.Models;
-using APIArt.core.Models.Common;
+﻿using APIArt.core.Models.Common;
 
 namespace ArtApiGestionIntegral.core.Models.SRT;
 

@@ -2,6 +2,7 @@
 using APIArt.core.Exceptions;
 using APIArt.core.Helpers;
 using APIArt.core.Models;
+using APIArt.logic.Helpers;
 using ArtApiGestionIntegral.core.Models.SRT;
 using ArtApiGestionIntegral.core.Vms;
 using AutoMapper;
@@ -41,6 +42,7 @@ public class SRTComercializadorGOrganizadorGetByIdHandler : IRequestHandler<SRTC
                 data.DomicilioEntreCalle2 = referenteDato.DomicilioEntreCalle2;
                 data.CodLocalidadSrt = referenteDato.CodLocalidadSrt;
                 data.CodLocalidadPostal = referenteDato.CodLocalidadPostal;
+                data.FechaNacimiento = DateTimeHelper.FromClarionDate(referenteDato.FechaNacimiento);
             }
         }
 

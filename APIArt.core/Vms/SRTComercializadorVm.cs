@@ -55,4 +55,6 @@ public class SRTComercializadorVm
     public string? ReferenteCodLocalidadSrt { get; set; }
 
     public int? ReferenteCodLocalidadPostal { get; set; }
+
+    public DateTime? ReferenteFechaNacimiento { get; set; }
 }
