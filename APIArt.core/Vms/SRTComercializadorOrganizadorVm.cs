@@ -18,6 +18,8 @@ public class SRTComercializadorOrganizadorVm
 
     public int ReferenteDatosInterno { get; set; }
 
+    public string? RazonSocial { get; set; }
+
     public DateTime? DeletedAt { get; set; }
 
     public string? DomicilioCalle { get; set; }
