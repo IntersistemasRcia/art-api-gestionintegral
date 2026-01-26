@@ -1,5 +1,6 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Exceptions;
+using APIArt.core.Helpers;
 using ArtApiGestionIntegral.core.Models.SRT;
 using ArtApiGestionIntegral.core.Vms;
 using AutoMapper;
@@ -24,6 +25,7 @@ public class SRTComercializadorGetByIdHandler : IRequestHandler<SRTComercializad
         if (record == null)
             throw new NotFoundException("No se encontró SRTComercializador");
 
+        record.TrimAllStrings();
         return mapper.Map<SRTComercializadorVm>(record);
     }
 }

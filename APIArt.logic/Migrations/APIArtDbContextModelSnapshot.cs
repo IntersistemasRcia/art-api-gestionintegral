@@ -9418,7 +9418,14 @@ namespace APIArt.logic.Migrations
 
                     b.HasIndex(new[] { "CUIT", "NroSucursal" }, "PorCUITEstablecimiento");
 
-                    b.ToTable("RefEstablecimiento");
+                    b.ToTable("RefEstablecimiento", null, t =>
+                        {
+                            t.HasTrigger("RefEstablecimiento_Insert");
+
+                            t.HasTrigger("RefEstablecimiento_Update");
+                        });
+
+                    b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
                 });
 
             modelBuilder.Entity("APIArt.core.Models.RefEstadoCivil", b =>
@@ -24964,6 +24971,9 @@ namespace APIArt.logic.Migrations
                     b.Property<double?>("Cuil")
                         .HasColumnType("float")
                         .HasColumnName("CUIL");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
                         .HasMaxLength(63)
