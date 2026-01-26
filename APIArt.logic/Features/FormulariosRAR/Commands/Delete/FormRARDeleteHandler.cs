@@ -22,7 +22,7 @@ internal class FormRARDeleteHandler : IRequestHandler<FormRARDeleteCommand, bool
         if (record == null)
             throw new NotFoundException("No existe Formulario RAR");
 
-        unitOfWork.Repository<FormularioRAR>().DeleteAsync(record);
+        unitOfWork.Repository<FormularioRAR>().Delete(record);
 
         await unitOfWork.CommitAsync();
 

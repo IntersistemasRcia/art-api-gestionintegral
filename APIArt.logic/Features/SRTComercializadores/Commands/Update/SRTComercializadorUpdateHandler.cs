@@ -31,9 +31,7 @@ public class SRTComercializadorUpdateHandler : IRequestHandler<SRTComercializado
         if (entity == null)
             throw new NotFoundException("No existe Comercializador");
 
-        mapper.Map(request, entity);
-
-        await unitOfWork.BeginTransactionAsync();        
+        mapper.Map(request, entity);   
 
         var referenteDatos = await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == request.Cuil);
         if (referenteDatos == null)
@@ -53,9 +51,7 @@ public class SRTComercializadorUpdateHandler : IRequestHandler<SRTComercializado
             referenteDatos.Email = request.Email;
             referenteDatos.Telefonos = request.Telefono;
 
-            await unitOfWork.Repository<ReferenteDato>().AddAsync(referenteDatos);
-
-            entity.ReferenteDatosInterno = referenteDatos.Interno;
+            await unitOfWork.Repository<ReferenteDato>().AddAsync(referenteDatos, true);            
         }
         else
         {
@@ -71,12 +67,12 @@ public class SRTComercializadorUpdateHandler : IRequestHandler<SRTComercializado
             referenteDatos.Email = request.Email;
             referenteDatos.Telefonos = request.Telefono;
 
-            unitOfWork.Repository<ReferenteDato>().UpdateAsync(referenteDatos);
-
-            entity.ReferenteDatosInterno = referenteDatos.Interno;
+            await unitOfWork.Repository<ReferenteDato>().UpdateAsync(referenteDatos, true);
         }
 
-        unitOfWork.Repository<SRTComercializador>().UpdateAsync(entity);
+        entity.ReferenteDatosInterno = referenteDatos.Interno;
+
+        await unitOfWork.Repository<SRTComercializador>().UpdateAsync(entity);
 
         await unitOfWork.CommitAsync();
 

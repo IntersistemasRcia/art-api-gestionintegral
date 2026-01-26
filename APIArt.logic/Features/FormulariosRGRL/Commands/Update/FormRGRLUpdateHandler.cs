@@ -31,7 +31,7 @@ public class FormRGRLUpdateHandler : IRequestHandler<FormRGRLUpdateCommand, Form
 
         mapper.Map(request, record, typeof(FormRGRLUpdateCommand), typeof(RespuestaFormulario));
 
-        unitOfWork.Repository<RespuestaFormulario>().UpdateAsync(record);
+        await unitOfWork.Repository<RespuestaFormulario>().UpdateAsync(record);
 
         await unitOfWork.CommitAsync();
 

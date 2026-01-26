@@ -155,7 +155,8 @@ public class MappingProfile : Profile
 
         CreateMap<VComercializador, SRTComercializadorVm>();
 
-        CreateMap<SRTComercializador, SRTComercializadorVm>();
+        CreateMap<SRTComercializador, SRTComercializadorVm>()
+            .ForMember(n => n.Interno, x => x.MapFrom(s => s.SRTComercializadorOrganizadorInterno));
 
         CreateMap<SRTComercializadorGOrganizador, SRTComercializadorGOrganizadorVm>();
 

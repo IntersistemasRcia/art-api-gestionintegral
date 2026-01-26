@@ -24,7 +24,7 @@ public class SRTComercializadorDeleteHandler : IRequestHandler<SRTComercializado
         if (record == null)
             throw new NotFoundException("No existe Comercializador");
 
-        unitOfWork.Repository<SRTComercializador>().DeleteAsync(record);
+        unitOfWork.Repository<SRTComercializador>().Delete(record);
         await unitOfWork.CommitAsync();
 
         return true;
