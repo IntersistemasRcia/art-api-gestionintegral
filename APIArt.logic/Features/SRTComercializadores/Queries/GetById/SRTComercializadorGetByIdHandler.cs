@@ -35,7 +35,7 @@ public class SRTComercializadorGetByIdHandler : IRequestHandler<SRTComercializad
             var referenteDato = await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(data.ReferenteDatosInterno.Value);
             if (referenteDato != null)
             {
-                referenteDato.TrimAllStrings();
+                referenteDato.TrimAllStrings();                
                 data.ReferenteDomicilioCalle = referenteDato.DomicilioCalle;
                 data.ReferenteDomicilioNro = referenteDato.DomicilioNro;
                 data.ReferenteDomicilioPiso = referenteDato.DomicilioPiso;
