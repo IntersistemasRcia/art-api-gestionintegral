@@ -1,10 +1,13 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Exceptions;
+using APIArt.core.Helpers;
+using APIArt.core.Models;
 using ArtApiGestionIntegral.core.Models.SRT;
 using ArtApiGestionIntegral.core.Vms;
 using ArtApiGestionIntegral.logic.Features.SRTOrganizadoresComercializadores.Specs;
 using AutoMapper;
 using MediatR;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace ArtApiGestionIntegral.logic.Features.SRTOrganizadoresComercializadores.Queries.GetAll;
 
@@ -23,8 +26,29 @@ public class SRTComercializadoresOrganizadoresHandler : IRequestHandler<SRTComer
     {
         var list = await unitOfWork.Repository<SRTComercializadorOrganizador>().GetAllAsync(new SRTOrganizadoresComercializadoresSpec(request));
         if (list == null || !list.Any())
-            throw new NotFoundException("No se encontraron SRTOrganizadoresComercializadores");     
+            throw new NotFoundException("No se encontraron SRTOrganizadoresComercializadores");
 
-        return mapper.Map<List<SRTComercializadorOrganizadorVm>>(list);
+        var data = mapper.Map<List<SRTComercializadorOrganizadorVm>>(list);
+        foreach (var item in data)
+        {
+            if (item.ReferenteDatosInterno > 0)
+            {
+                var referenteDato = await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(item.ReferenteDatosInterno);
+                if (referenteDato != null)
+                {
+                    referenteDato.TrimAllStrings();
+                    item.DomicilioCalle = referenteDato.DomicilioCalle;
+                    item.DomicilioNro = referenteDato.DomicilioNro;
+                    item.DomicilioPiso = referenteDato.DomicilioPiso;
+                    item.DomicilioDpto = referenteDato.DomicilioDpto;
+                    item.DomicilioEntreCalle1 = referenteDato.DomicilioEntreCalle1;
+                    item.DomicilioEntreCalle2 = referenteDato.DomicilioEntreCalle2;
+                    item.CodLocalidadSrt = referenteDato.CodLocalidadSrt;
+                    item.CodLocalidadPostal = referenteDato.CodLocalidadPostal;
+                }
+            }
+        }
+
+        return data;
     }
 }

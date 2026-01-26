@@ -1,5 +1,7 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Exceptions;
+using APIArt.core.Helpers;
+using APIArt.core.Models;
 using ArtApiGestionIntegral.core.Models.SRT;
 using ArtApiGestionIntegral.core.Vms;
 using ArtApiGestionIntegral.logic.Features.SRTGruposOrganizadores.Specs;
@@ -25,6 +27,28 @@ public class SRTComercializadoresGOrganizadoresGetAllHandler : IRequestHandler<S
         if (list == null || !list.Any())
             throw new NotFoundException("No se encontraron SRTGruposOrganizadores");
 
-        return mapper.Map<List<SRTComercializadorGOrganizadorVm>>(list);
+        var data = mapper.Map<List<SRTComercializadorGOrganizadorVm>>(list);
+        foreach (var item in data)
+        {
+            if (item.ReferenteDatosInterno > 0)
+            {
+                var referenteDato = await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(item.ReferenteDatosInterno);
+                if (referenteDato != null)
+                {
+                    referenteDato.TrimAllStrings();
+                    item.DomicilioCalle = referenteDato.DomicilioCalle;
+                    item.DomicilioNro = referenteDato.DomicilioNro;
+                    item.DomicilioPiso = referenteDato.DomicilioPiso;
+                    item.DomicilioDpto = referenteDato.DomicilioDpto;
+                    item.DomicilioEntreCalle1 = referenteDato.DomicilioEntreCalle1;
+                    item.DomicilioEntreCalle2 = referenteDato.DomicilioEntreCalle2;
+                    item.CodLocalidadSrt = referenteDato.CodLocalidadSrt;
+                    item.CodLocalidadPostal = referenteDato.CodLocalidadPostal;
+                }
+            }
+            item.TrimAllStrings();
+        }
+
+        return data;
     }
 }
