@@ -28,7 +28,7 @@ public class SRTComercializadoresGetAllHandler : IRequestHandler<SRTComercializa
 
         foreach (var item in list)
         {
-            item.TrimAllStrings();
+            item.TrimAllStrings();            
         }
 
         return mapper.Map<List<SRTComercializadorVm>>(list);        

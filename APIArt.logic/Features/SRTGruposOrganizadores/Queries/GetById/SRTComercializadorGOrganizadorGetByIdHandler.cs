@@ -1,5 +1,7 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Exceptions;
+using APIArt.core.Helpers;
+using APIArt.core.Models;
 using ArtApiGestionIntegral.core.Models.SRT;
 using ArtApiGestionIntegral.core.Vms;
 using AutoMapper;
@@ -24,6 +26,24 @@ public class SRTComercializadorGOrganizadorGetByIdHandler : IRequestHandler<SRTC
         if (record == null)
             throw new NotFoundException("No se encontró SRTComercializadorGOrganizador");
 
-        return mapper.Map<SRTComercializadorGOrganizadorVm>(record);
+        var data = mapper.Map<SRTComercializadorGOrganizadorVm>(record);
+        if (data.ReferenteDatosInterno > 0)
+        {
+            var referenteDato = await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(data.ReferenteDatosInterno);
+            if (referenteDato != null)
+            {
+                referenteDato.TrimAllStrings();
+                data.DomicilioCalle = referenteDato.DomicilioCalle;
+                data.DomicilioNro = referenteDato.DomicilioNro;
+                data.DomicilioPiso = referenteDato.DomicilioPiso;
+                data.DomicilioDpto = referenteDato.DomicilioDpto;
+                data.DomicilioEntreCalle1 = referenteDato.DomicilioEntreCalle1;
+                data.DomicilioEntreCalle2 = referenteDato.DomicilioEntreCalle2;
+                data.CodLocalidadSrt = referenteDato.CodLocalidadSrt;
+                data.CodLocalidadPostal = referenteDato.CodLocalidadPostal;
+            }
+        }
+
+        return data;        
     }
 }
