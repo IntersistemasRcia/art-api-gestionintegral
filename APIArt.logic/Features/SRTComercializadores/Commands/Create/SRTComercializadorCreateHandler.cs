@@ -23,8 +23,6 @@ public class SRTComercializadorCreateHandler : IRequestHandler<SRTComercializado
     {
         var entity = mapper.Map<SRTComercializador>(request);
 
-        await unitOfWork.BeginTransactionAsync();        
-
         var referenteDatos = await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == request.Cuil);
         if (referenteDatos == null)
         {
@@ -43,9 +41,7 @@ public class SRTComercializadorCreateHandler : IRequestHandler<SRTComercializado
             referenteDatos.Email = request.Email;
             referenteDatos.Telefonos = request.Telefono;
 
-            await unitOfWork.Repository<ReferenteDato>().AddAsync(referenteDatos);
-
-            entity.ReferenteDatosInterno = referenteDatos.Interno;
+            await unitOfWork.Repository<ReferenteDato>().AddAsync(referenteDatos, true);            
         }
         else
         {
@@ -61,10 +57,10 @@ public class SRTComercializadorCreateHandler : IRequestHandler<SRTComercializado
             referenteDatos.Email = request.Email;
             referenteDatos.Telefonos = request.Telefono;
 
-            unitOfWork.Repository<ReferenteDato>().UpdateAsync(referenteDatos);
-
-            entity.ReferenteDatosInterno = referenteDatos.Interno;
+            await unitOfWork.Repository<ReferenteDato>().UpdateAsync(referenteDatos, true);            
         }
+
+        entity.ReferenteDatosInterno = referenteDatos.Interno;
 
         await unitOfWork.Repository<SRTComercializador>().AddAsync(entity);
 

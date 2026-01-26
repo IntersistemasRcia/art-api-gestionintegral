@@ -24,7 +24,7 @@ namespace APIArt.logic.Features.Establecimientos.Commands.Patch
             if (request.Dto.CantTrabajadores.HasValue)
                 entity.CantTrabajadores = request.Dto.CantTrabajadores;
 
-            repo.UpdateAsync(entity);
+            await repo.UpdateAsync(entity);
             await _uow.CommitAsync();
 
             return new EstablecimientoVm

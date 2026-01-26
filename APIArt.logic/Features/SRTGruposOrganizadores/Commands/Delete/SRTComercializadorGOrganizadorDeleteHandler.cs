@@ -25,7 +25,7 @@ public class SRTComercializadorGOrganizadorDeleteHandler : IRequestHandler<SRTCo
 
         mapper.Map(request, record);
 
-        unitOfWork.Repository<SRTComercializadorGOrganizador>().DeleteAsync(record);
+        unitOfWork.Repository<SRTComercializadorGOrganizador>().Delete(record);
         await unitOfWork.CommitAsync();
 
         return true;

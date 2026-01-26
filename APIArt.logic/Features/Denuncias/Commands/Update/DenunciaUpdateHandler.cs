@@ -138,10 +138,10 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
             foreach (var recordToDelete in recordsToDelete)
             {
                 record.DenunciaInstancia[0].DenunciaInstanciaImagenes.Remove(recordToDelete);
-                unitOfWork.Repository<DenunciaInstanciaImagen>().DeleteAsync(recordToDelete);
+                unitOfWork.Repository<DenunciaInstanciaImagen>().Delete(recordToDelete);
             }
 
-            unitOfWork.Repository<Denuncia>().UpdateAsync(record);
+            await unitOfWork.Repository<Denuncia>().UpdateAsync(record);
 
             await unitOfWork.CommitAsync();
 

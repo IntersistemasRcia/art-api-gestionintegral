@@ -29,8 +29,6 @@ public class SRTComercializadorGOrganizadorUpdateHandler : IRequestHandler<SRTCo
 
         mapper.Map(request, entity);
 
-        await unitOfWork.BeginTransactionAsync();
-
         var referenteDatos = await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == request.CUIL);
         if (referenteDatos == null)
         {
@@ -49,9 +47,7 @@ public class SRTComercializadorGOrganizadorUpdateHandler : IRequestHandler<SRTCo
             referenteDatos.Email = request.Email;
             referenteDatos.Telefonos = request.Telefono;
 
-            await unitOfWork.Repository<ReferenteDato>().AddAsync(referenteDatos);
-
-            entity.ReferenteDatosInterno = referenteDatos.Interno;
+            await unitOfWork.Repository<ReferenteDato>().AddAsync(referenteDatos, true);
         }
         else
         {
@@ -67,12 +63,12 @@ public class SRTComercializadorGOrganizadorUpdateHandler : IRequestHandler<SRTCo
             referenteDatos.Email = request.Email;
             referenteDatos.Telefonos = request.Telefono;
 
-            unitOfWork.Repository<ReferenteDato>().UpdateAsync(referenteDatos);
-
-            entity.ReferenteDatosInterno = referenteDatos.Interno;
+            await unitOfWork.Repository<ReferenteDato>().UpdateAsync(referenteDatos, true);
         }
 
-        unitOfWork.Repository<SRTComercializadorGOrganizador>().UpdateAsync(entity);
+        entity.ReferenteDatosInterno = referenteDatos.Interno;
+
+        await unitOfWork.Repository<SRTComercializadorGOrganizador>().UpdateAsync(entity);
         await unitOfWork.CommitAsync();
 
         return mapper.Map<SRTComercializadorGOrganizadorVm>(entity);
