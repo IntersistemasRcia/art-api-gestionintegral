@@ -37,6 +37,7 @@ public class SRTComercializadoresGOrganizadoresGetAllHandler : IRequestHandler<S
                 if (referenteDato != null)
                 {
                     referenteDato.TrimAllStrings();
+                    item.RazonSocial = referenteDato.RazonSocial;
                     item.DomicilioCalle = referenteDato.DomicilioCalle;
                     item.DomicilioNro = referenteDato.DomicilioNro;
                     item.DomicilioPiso = referenteDato.DomicilioPiso;
