@@ -1,6 +1,8 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Exceptions;
 using APIArt.core.Helpers;
+using APIArt.core.Models;
+using APIArt.logic.Helpers;
 using ArtApiGestionIntegral.core.Models.SRT;
 using ArtApiGestionIntegral.core.Vms;
 using AutoMapper;
@@ -26,6 +28,26 @@ public class SRTComercializadorGetByIdHandler : IRequestHandler<SRTComercializad
             throw new NotFoundException("No se encontró SRTComercializador");
 
         record.TrimAllStrings();
-        return mapper.Map<SRTComercializadorVm>(record);
+        var data = mapper.Map<SRTComercializadorVm>(record);
+
+        if (data.ReferenteDatosInterno > 0)
+        {
+            var referenteDato = await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(data.ReferenteDatosInterno.Value);
+            if (referenteDato != null)
+            {
+                referenteDato.TrimAllStrings();
+                data.ReferenteDomicilioCalle = referenteDato.DomicilioCalle;
+                data.ReferenteDomicilioNro = referenteDato.DomicilioNro;
+                data.ReferenteDomicilioPiso = referenteDato.DomicilioPiso;
+                data.ReferenteDomicilioDpto = referenteDato.DomicilioDpto;
+                data.ReferenteDomicilioEntreCalle1 = referenteDato.DomicilioEntreCalle1;
+                data.ReferenteDomicilioEntreCalle2 = referenteDato.DomicilioEntreCalle2;
+                data.ReferenteCodLocalidadSrt = referenteDato.CodLocalidadSrt;
+                data.ReferenteCodLocalidadPostal = referenteDato.CodLocalidadPostal;
+                data.ReferenteFechaNacimiento = DateTimeHelper.FromClarionDate(referenteDato.FechaNacimiento);
+            }
+        }
+
+        return data;
     }
 }

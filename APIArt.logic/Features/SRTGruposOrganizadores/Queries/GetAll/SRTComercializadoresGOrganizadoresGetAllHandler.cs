@@ -2,6 +2,7 @@
 using APIArt.core.Exceptions;
 using APIArt.core.Helpers;
 using APIArt.core.Models;
+using APIArt.logic.Helpers;
 using ArtApiGestionIntegral.core.Models.SRT;
 using ArtApiGestionIntegral.core.Vms;
 using ArtApiGestionIntegral.logic.Features.SRTGruposOrganizadores.Specs;
@@ -44,6 +45,7 @@ public class SRTComercializadoresGOrganizadoresGetAllHandler : IRequestHandler<S
                     item.DomicilioEntreCalle2 = referenteDato.DomicilioEntreCalle2;
                     item.CodLocalidadSrt = referenteDato.CodLocalidadSrt;
                     item.CodLocalidadPostal = referenteDato.CodLocalidadPostal;
+                    item.FechaNacimiento = DateTimeHelper.FromClarionDate(referenteDato.FechaNacimiento);
                 }
             }
             item.TrimAllStrings();
