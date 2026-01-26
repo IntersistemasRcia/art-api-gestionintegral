@@ -1,5 +1,6 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Exceptions;
+using APIArt.core.Helpers;
 using APIArt.core.Models;
 using ArtApiGestionIntegral.core.Vms;
 using ArtApiGestionIntegral.logic.Features.SRTComercializadores.Specs;
@@ -24,6 +25,11 @@ public class SRTComercializadoresGetAllHandler : IRequestHandler<SRTComercializa
         var list = await unitOfWork.Repository<VComercializador>().GetAllAsync(new SRTComercializadoresSpec(request));
         if (list == null || !list.Any())
             throw new NotFoundException("No se encontraron SRTComercializadores");
+
+        foreach (var item in list)
+        {
+            item.TrimAllStrings();
+        }
 
         return mapper.Map<List<SRTComercializadorVm>>(list);        
     }

@@ -37,4 +37,22 @@ public class SRTComercializadorVm
     public int ComercializadorGOrganizadorInterno { get; set; }
 
     public string? ComercializadorGOrganizadorDescripcion { get; set; }
+
+    public DateTime? DeletedAt { get; set; }
+
+    public string? ReferenteDomicilioCalle { get; set; }
+
+    public string? ReferenteDomicilioNro { get; set; }
+
+    public string? ReferenteDomicilioPiso { get; set; }
+
+    public string? ReferenteDomicilioDpto { get; set; }
+
+    public string? ReferenteDomicilioEntreCalle1 { get; set; }
+
+    public string? ReferenteDomicilioEntreCalle2 { get; set; }
+
+    public string? ReferenteCodLocalidadSrt { get; set; }
+
+    public int? ReferenteCodLocalidadPostal { get; set; }
 }
