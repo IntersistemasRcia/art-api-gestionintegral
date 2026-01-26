@@ -155,6 +155,8 @@ public class MappingProfile : Profile
             .ForMember(s => s.SRTComercializadorGOrganizadorInterno, x => x.MapFrom(s => s.SRTComercializadorGOrganizador.Interno))
             .ForMember(s => s.SRTComercializadorGOrganizadorDescripcion, x => x.MapFrom(s => s.SRTComercializadorGOrganizador.Descripcion));
 
+        CreateMap<AfipTransferencia, AfipTransferenciaVm>();
+
         #endregion
 
         #region Commands to Models
