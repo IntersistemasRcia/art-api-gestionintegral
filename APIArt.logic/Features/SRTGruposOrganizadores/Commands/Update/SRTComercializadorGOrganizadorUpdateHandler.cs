@@ -68,6 +68,8 @@ public class SRTComercializadorGOrganizadorUpdateHandler : IRequestHandler<SRTCo
             referenteDatos.Telefonos = request.Telefono;
 
             unitOfWork.Repository<ReferenteDato>().UpdateAsync(referenteDatos);
+
+            entity.ReferenteDatosInterno = referenteDatos.Interno;
         }
 
         unitOfWork.Repository<SRTComercializadorGOrganizador>().UpdateAsync(entity);
