@@ -29,6 +29,7 @@
   <ItemGroup>
     <Folder Include="Features\Empleadores\" />
     <Folder Include="Features\Localidades\Queries\GetAll\" />
+    <Folder Include="Features\SRTComercializadores\Queries\GetById\" />
     <Folder Include="Features\SRTGruposOrganizadores\Commands\" />
     <Folder Include="Features\SRTOrganizadoresComercializadores\Commands\" />
     <Folder Include="Features\TiposFormulariosRGRL\Commands\" />
