@@ -36,6 +36,7 @@ public class SRTComercializadorGetByIdHandler : IRequestHandler<SRTComercializad
             if (referenteDato != null)
             {
                 referenteDato.TrimAllStrings();                
+                data.ReferenteRazonSocial = referenteDato.RazonSocial;
                 data.ReferenteDomicilioCalle = referenteDato.DomicilioCalle;
                 data.ReferenteDomicilioNro = referenteDato.DomicilioNro;
                 data.ReferenteDomicilioPiso = referenteDato.DomicilioPiso;
