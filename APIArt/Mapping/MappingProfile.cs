@@ -165,7 +165,9 @@ public class MappingProfile : Profile
             .ForMember(s => s.SRTComercializadorGOrganizadorInterno, x => x.MapFrom(s => s.SRTComercializadorGOrganizador.Interno))
             .ForMember(s => s.SRTComercializadorGOrganizadorDescripcion, x => x.MapFrom(s => s.SRTComercializadorGOrganizador.Descripcion));
 
-        CreateMap<AfipTransferencia, AfipTransferenciaVm>();
+        CreateMap<AfipTransferencia, AfipTransferenciaVm>()
+            .ForMember(n => n.FechProc, x => x.MapFrom(s => DateTimeHelper.FromClarionDate(s.FechProc.Value)))
+            .ForMember(n => n.FechRecaudacion, x => x.MapFrom(s => DateTimeHelper.FromClarionDate(s.FechRecaudacion.Value)));
 
         #endregion
 

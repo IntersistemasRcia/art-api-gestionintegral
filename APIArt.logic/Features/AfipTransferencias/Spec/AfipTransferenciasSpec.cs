@@ -1,7 +1,9 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Models;
+using APIArt.core.Models.Denuncias;
 using APIArt.core.Specification;
 using ArtApiGestionIntegral.logic.Features.AfipTransferencias.Queries.GetAll;
+using System.Linq.Expressions;
 
 namespace ArtApiGestionIntegral.logic.Features.AfipTransferencias.Specs;
 
@@ -12,6 +14,40 @@ public class AfipTransferenciasSpec : BaseSpecification<AfipTransferencia>
         (!query.CuitContribuyente.HasValue || x.CuitContribuyente == query.CuitContribuyente)
     )
     {
+        //Order by
+        if (!string.IsNullOrWhiteSpace(query.OrderBy))
+        {
+            var orderSet = new HashSet<ISpecification<AfipTransferencia>.OrderDetails>();
+            var fields = query.OrderBy.Split(',', StringSplitOptions.RemoveEmptyEntries);
+
+            foreach (var field in fields)
+            {
+                var trimmed = field.Trim();
+                bool descending = trimmed.StartsWith("-");
+                var property = descending ? trimmed.Substring(1) : trimmed;
+
+                // Mapear el nombre del campo a la expresión correspondiente
+                Expression<Func<AfipTransferencia, object>>? expr = property switch
+                {
+                    nameof(AfipTransferencia.Interno) => x => x.Interno,
+                    nameof(AfipTransferencia.Periodo) => x => x.Periodo,
+                    _ => null
+                };
+
+                if (expr != null)
+                {
+                    orderSet.Add(new ISpecification<AfipTransferencia>.OrderDetails
+                    {
+                        By = expr,
+                        Descending = descending
+                    });
+                }
+            }
+
+            if (orderSet.Count > 0)
+                Order = orderSet;
+        }
+
         // Implementación de paginación
         Pagination = new ISpecification<AfipTransferencia>.PaginationDetails
         {
