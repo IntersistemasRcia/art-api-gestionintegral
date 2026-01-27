@@ -14,4 +14,7 @@ public class AfipTransferenciasGetAllQuery : IRequest<Pagination<AfipTransferenc
     // Paginación
     public int PageIndex { get; set; } = IPagination.DefaultPageIndex;
     public int PageSize { get; set; } = IPagination.DefaultPageSize;
+
+    //OrderBy
+    public string? OrderBy { get; set; }
 }

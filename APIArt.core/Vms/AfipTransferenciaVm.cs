@@ -14,9 +14,9 @@ public class AfipTransferenciaVm
 
     public string? IndDbCr { get; set; }
 
-    public int? FechProc { get; set; }
+    public DateTime? FechProc { get; set; }
 
-    public int? FechRecaudacion { get; set; }
+    public DateTime? FechRecaudacion { get; set; }
 
     public double? CuitContribuyente { get; set; }
 
