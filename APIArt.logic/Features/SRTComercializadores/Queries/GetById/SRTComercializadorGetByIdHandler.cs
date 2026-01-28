@@ -49,6 +49,28 @@ public class SRTComercializadorGetByIdHandler : IRequestHandler<SRTComercializad
             }
         }
 
+        if (record.SRTComercializadorOrganizadorInterno > 0)
+        {
+            var comercializadorOrganizador = await unitOfWork.Repository<SRTComercializadorOrganizador>().GetFirstOrDefaultAsync(record.SRTComercializadorOrganizadorInterno);
+            if (comercializadorOrganizador != null)
+            {
+                comercializadorOrganizador.TrimAllStrings();
+                data.ComercializadorOrganizadorDescripcion = comercializadorOrganizador.Observaciones;
+
+                if (comercializadorOrganizador.SRTComercializadorGOrganizadorInterno > 0)
+                {
+                    var comercializadorGOrganizador = await unitOfWork.Repository<SRTComercializadorGOrganizador>().GetFirstOrDefaultAsync(comercializadorOrganizador.SRTComercializadorGOrganizadorInterno);
+                    if (comercializadorGOrganizador != null)
+                    {
+                        comercializadorGOrganizador.TrimAllStrings();
+                        data.ComercializadorGOrganizadorDescripcion = comercializadorGOrganizador.Descripcion;
+                    }
+                }
+            }
+        }
+
+        
+
         return data;
     }
 }

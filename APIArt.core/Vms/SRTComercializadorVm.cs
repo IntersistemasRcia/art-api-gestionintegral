@@ -30,11 +30,11 @@ public class SRTComercializadorVm
 
     public double? ServiciosAdicionales { get; set; }
 
-    public int ComercializadorOrganizadorInterno { get; set; }
+    public int SRTComercializadorOrganizadorInterno { get; set; }
 
     public string? ComercializadorOrganizadorDescripcion { get; set; }
 
-    public int ComercializadorGOrganizadorInterno { get; set; }
+    public int SRTComercializadorGOrganizadorInterno { get; set; }
 
     public string? ComercializadorGOrganizadorDescripcion { get; set; }
 
