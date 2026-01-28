@@ -56,6 +56,7 @@ public class SRTComercializadorGetByIdHandler : IRequestHandler<SRTComercializad
             {
                 comercializadorOrganizador.TrimAllStrings();
                 data.ComercializadorOrganizadorDescripcion = comercializadorOrganizador.Observaciones;
+                data.SRTComercializadorGOrganizadorInterno = comercializadorOrganizador.SRTComercializadorGOrganizadorInterno;
 
                 if (comercializadorOrganizador.SRTComercializadorGOrganizadorInterno > 0)
                 {
