@@ -2,14 +2,13 @@
 using APIArt.core.Exceptions;
 using APIArt.core.Helpers;
 using APIArt.core.Models;
-using ArtApiGestionIntegral.core.Vms;
 using ArtApiGestionIntegral.logic.Features.SRTComercializadores.Specs;
 using AutoMapper;
 using MediatR;
 
 namespace ArtApiGestionIntegral.logic.Features.SRTComercializadores.Queries.GetAll;
 
-public class SRTComercializadoresGetAllHandler : IRequestHandler<SRTComercializadoresGetAllQuery, IReadOnlyList<SRTComercializadorVm>>
+public class SRTComercializadoresGetAllHandler : IRequestHandler<SRTComercializadoresGetAllQuery, IReadOnlyList<VComercializador>>
 {
     private readonly IUnitOfWork unitOfWork;
     private readonly IMapper mapper;
@@ -20,7 +19,7 @@ public class SRTComercializadoresGetAllHandler : IRequestHandler<SRTComercializa
         this.mapper = mapper;
     }
 
-    public async Task<IReadOnlyList<SRTComercializadorVm>> Handle(SRTComercializadoresGetAllQuery request, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<VComercializador>> Handle(SRTComercializadoresGetAllQuery request, CancellationToken cancellationToken)
     {
         var list = await unitOfWork.Repository<VComercializador>().GetAllAsync(new SRTComercializadoresSpec(request));
         if (list == null || !list.Any())
@@ -31,6 +30,6 @@ public class SRTComercializadoresGetAllHandler : IRequestHandler<SRTComercializa
             item.TrimAllStrings();            
         }
 
-        return mapper.Map<List<SRTComercializadorVm>>(list);        
+        return list;
     }
 }
