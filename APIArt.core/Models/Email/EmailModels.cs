@@ -42,6 +42,8 @@ public class EmailModels
 
         public string? Password { get; set; }
 
+        public bool RequireTLS { get; set; } = false;
+
         public string? Asunto { get; set; }
 
         public string? Pie { get; set; }
