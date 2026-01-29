@@ -77,4 +77,6 @@ public partial class VComercializador : BaseModel
     public int ComercializadorGOrganizadorInterno { get; set; }
 
     public string? ComercializadorGOrganizadorDescripcion { get; set; }
+
+    public DateTime? DeletedAt { get; set; }
 }

@@ -17,24 +17,28 @@ public class AsyncRepository<T> : IAsyncRepository<T> where T : BaseModel
         this.context = context;
     }
 
-    public async Task<T> AddAsync(T Entity)
+    public async Task<T> AddAsync(T Entity, bool? saveChanges = false)
     {
         await context.Set<T>().AddAsync(Entity);
-        //await context.SaveChangesAsync();
+
+        if (saveChanges.HasValue && saveChanges.Value)
+            await context.SaveChangesAsync();
 
         return Entity;
     }
 
-    public T UpdateAsync(T Entity)
+    public async Task<T> UpdateAsync(T Entity, bool? saveChanges = false)
     {
         context.Set<T>().Attach(Entity);
         context.Entry(Entity).State = EntityState.Modified;
-        //await context.SaveChangesAsync();
+
+        if (saveChanges.HasValue && saveChanges.Value)
+            await context.SaveChangesAsync();
 
         return Entity;
     }
 
-    public void DeleteAsync(T Entity)
+    public void Delete(T Entity)
     {
         context.Set<T>().Remove(Entity);
         //await context.SaveChangesAsync();
@@ -105,7 +109,7 @@ public class AsyncRepository<T> : IAsyncRepository<T> where T : BaseModel
         return await context.Set<T>().AsNoTracking().FirstOrDefaultAsync(expression);
     }
 
-    public void PatchAsync(T Entity, JsonPatchDocument model)
+    public void Patch(T Entity, JsonPatchDocument model)
     {
         try
         {

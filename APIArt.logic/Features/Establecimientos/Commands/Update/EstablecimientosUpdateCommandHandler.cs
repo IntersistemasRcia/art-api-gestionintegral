@@ -29,7 +29,7 @@ public class EstablecimientosUpdateCommandHandler
 
         _mapper.Map(request.Dto, entity);
 
-        repo.UpdateAsync(entity);        
+        await repo.UpdateAsync(entity);        
         await _uow.CommitAsync();
 
         return _mapper.Map<EstablecimientoVm>(entity);

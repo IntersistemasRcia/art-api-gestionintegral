@@ -27,9 +27,9 @@ public static class DateTimeHelper
         return (int)(timeSinceMidnight.TotalSeconds * 100);
     }
 
-    public static DateTime FromClarionDate(int clarionDate)
+    public static DateTime? FromClarionDate(int? clarionDate)
     {
-        return ClarionBaseDate.AddDays(clarionDate);
+        return clarionDate.HasValue ? ClarionBaseDate.AddDays(clarionDate.Value) : null;
     }
 
     /// <summary>
@@ -46,7 +46,7 @@ public static class DateTimeHelper
     /// </summary>
     public static DateTime FromClarionDateTime(int clarionDate, int clarionTime)
     {
-        DateTime date = FromClarionDate(clarionDate);
+        DateTime date = FromClarionDate(clarionDate).Value;
         TimeSpan time = FromClarionTime(clarionTime);
         return date.Add(time);
     }

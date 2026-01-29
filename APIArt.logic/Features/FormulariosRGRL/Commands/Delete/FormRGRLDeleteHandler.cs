@@ -23,7 +23,7 @@ internal class FormRGRLDeleteHandler : IRequestHandler<FormRGRLDeleteCommand, bo
         if (record == null)
             throw new NotFoundException("No existe Formulario RGRL");
 
-        unitOfWork.Repository<RespuestaFormulario>().DeleteAsync(record);
+        unitOfWork.Repository<RespuestaFormulario>().Delete(record);
 
         await unitOfWork.CommitAsync();
 

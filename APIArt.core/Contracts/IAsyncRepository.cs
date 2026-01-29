@@ -20,13 +20,13 @@ public interface IAsyncRepository<T> where T : BaseModel
 
     Task<T?> GetLastInternoAsync(Expression<Func<T, bool>> filter);
 
-    Task<T> AddAsync(T Entity);
+    Task<T> AddAsync(T Entity, bool? saveChanges = false);
 
-    T UpdateAsync(T Entity);
+    Task<T> UpdateAsync(T Entity, bool? saveChanges = false);
 
-    void DeleteAsync(T Entity);
+    void Delete(T Entity);
 
     Task<int> CountAsync(Expression<Func<T, bool>> criteria);
 
-    void PatchAsync(T Entity, JsonPatchDocument model);
+    void Patch(T Entity, JsonPatchDocument model);
 }

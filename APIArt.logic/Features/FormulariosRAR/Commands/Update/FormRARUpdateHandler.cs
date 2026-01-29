@@ -31,7 +31,7 @@ public class FormRARUpdateHandler : IRequestHandler<FormRARUpdateCommand, Formul
 
         mapper.Map(request, record);
 
-        unitOfWork.Repository<FormularioRAR>().UpdateAsync(record);
+        await unitOfWork.Repository<FormularioRAR>().UpdateAsync(record);
 
         await unitOfWork.CommitAsync();
 
