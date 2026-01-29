@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
 namespace APIArt.core.Models;
 
-public partial class VComercializadorPeriodosPago
+public partial class VComercializadorPeriodosPago : BaseModel
 {
-    public int? Interno { get; set; }
-
     public int SrtcomercializadorInterno { get; set; }
 
     public int? Periodo { get; set; }
