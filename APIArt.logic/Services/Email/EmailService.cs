@@ -1,8 +1,10 @@
 ﻿using ArtApiGestionIntegral.core.Contracts;
+using MailKit;
 using MailKit.Net.Smtp;
 using Microsoft.Extensions.Configuration;
 using MimeKit;
 using MimeKit.Utils;
+using System.Net;
 using static ArtApiGestionIntegral.core.Models.Email.EmailModels;
 
 namespace ArtApiGestionIntegral.logic.Services.Email;
@@ -23,10 +25,19 @@ public class EmailService : IEmailService
     
     public async Task SendEmailAsync(EmailMessage message, string? emailConfiguration = "EmailConfiguration")
     {
-        _emailConfig = _config.GetSection(emailConfiguration).Get<EmailConfiguration>();
-        var mailMessage = CreateEmailMessage(message);
+        try
+        {
+            _emailConfig = _config.GetSection(emailConfiguration).Get<EmailConfiguration>();
+            var mailMessage = CreateEmailMessage(message);
 
-        await SendAsync(mailMessage);
+            await SendAsync(mailMessage);
+        }
+        catch (Exception)
+        {
+
+            throw;
+        }
+        
     }
 
     private MimeMessage CreateEmailMessage(EmailMessage message)
@@ -119,14 +130,28 @@ public class EmailService : IEmailService
 
     private async Task SendAsync(MimeMessage mailMessage)
     {
-        using (var client = new SmtpClient())
+        using (var client = new SmtpClient(new ProtocolLogger(".\\smtp.log")))
         {
             try
             {
-                await client.ConnectAsync(_emailConfig.SmtpServer, _emailConfig.Port, MailKit.Security.SecureSocketOptions.None);
-                client.AuthenticationMechanisms.Remove("XOAUTH2");
-                await client.AuthenticateAsync(_emailConfig.UserName, _emailConfig.Password);
-                await client.SendAsync(mailMessage);
+                if (!_emailConfig.RequireTLS)
+                {
+                    await client.ConnectAsync(_emailConfig.SmtpServer, _emailConfig.Port, MailKit.Security.SecureSocketOptions.None);
+                    client.AuthenticationMechanisms.Remove("XOAUTH2");
+                    await client.AuthenticateAsync(_emailConfig.UserName, _emailConfig.Password);
+                    await client.SendAsync(mailMessage);
+                }
+                else
+                {
+                    await client.ConnectAsync(_emailConfig.SmtpServer, _emailConfig.Port, MailKit.Security.SecureSocketOptions.StartTls);
+                    client.AuthenticationMechanisms.Remove("XOAUTH2");
+                    //client.RequireTLS = true;
+
+                    var creds = new NetworkCredential(_emailConfig.UserName, _emailConfig.Password);
+                    await client.AuthenticateAsync(creds);
+                }
+                    
+                var ret = await client.SendAsync(mailMessage);
             }
             catch
             {
