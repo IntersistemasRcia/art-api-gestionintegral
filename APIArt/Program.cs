@@ -83,6 +83,9 @@ builder.Services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBeh
 //Email
 builder.Services.AddTransient<IEmailService, EmailService>();
 
+//HttpContext accesible por fuera de los controllers
+//builder.Services.AddHttpContextAccessor();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
