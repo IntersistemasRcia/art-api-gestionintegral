@@ -1,6 +1,8 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Exceptions;
+using APIArt.core.Helpers;
 using APIArt.core.Models;
+using APIArt.core.Specification;
 using APIArt.core.Vms;
 using APIArt.logic.Features.Establecimientos.Queries.GetByEmpresa;
 using AutoMapper;
@@ -21,7 +23,15 @@ public class EstablecimientosGetByEmpresaHandler : IRequestHandler<Establecimien
 
     public async Task<IReadOnlyList<EstablecimientoVm>> Handle(EstablecimientosGetByEmpresaQuery request, CancellationToken cancellationToken)
     {
-        var list = await _unitOfWork.Repository<RefEstablecimiento>().GetAllAsync(x => x.CUIT == request.CUIT && x.FechaBaja == null);
+        var spec = new BaseSpecification<RefEstablecimiento>(x => x.CUIT == request.CUIT);
+        if (request.Activos is bool activos)
+        {
+            spec.Criteria = activos
+                ? spec.Criteria.And(r => r.BajaMotivo == null || r.BajaMotivo == 0)
+                : spec.Criteria.And(r => r.BajaMotivo != null && r.BajaMotivo != 0);
+        }
+
+        var list = await _unitOfWork.Repository<RefEstablecimiento>().GetAllAsync(spec);
         if (list == null || !list.Any())
             throw new NotFoundException("No se encontraron Establecimientos");
 

@@ -1,14 +1,37 @@
-﻿using APIArt.core.Vms;
+﻿using APIArt.core.Contracts;
+using APIArt.core.Vms;
 using MediatR;
 
 namespace APIArt.logic.Features.Establecimientos.Queries.GetByEmpresa;
 
-public class EstablecimientosGetByEmpresaQuery : IRequest<IReadOnlyList<EstablecimientoVm>>
+public class EstablecimientosGetByEmpresaParam
 {
-    public EstablecimientosGetByEmpresaQuery(double cuit)
+    public bool? Activos { get; set; }
+}
+
+public class EstablecimientosGetByEmpresaQuery : EstablecimientosGetByEmpresaParam, IRequest<IReadOnlyList<EstablecimientoVm>>
+{
+    public required double CUIT { get; set; }
+}
+
+public class EstablecimientosGetByEmpresaQueryBuilder() : IBuilder<EstablecimientosGetByEmpresaQuery>
+{
+    private bool? activos;
+    private double cuit;
+
+    public EstablecimientosGetByEmpresaQueryBuilder(EstablecimientosGetByEmpresaParam param) : this()
+        => WithActivos(param.Activos);
+
+    public EstablecimientosGetByEmpresaQueryBuilder WithActivos(bool? activos)
     {
-        CUIT = cuit;
+        this.activos = activos;
+        return this;
+    }
+    public EstablecimientosGetByEmpresaQueryBuilder WithCUIT(double cuit)
+    {
+        this.cuit = cuit;
+        return this;
     }
 
-    public double CUIT { get; set; }
+    public EstablecimientosGetByEmpresaQuery Build() => new() { CUIT = cuit, Activos = activos };
 }
