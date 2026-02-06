@@ -21,6 +21,9 @@ builder.Services.AddDbContext<APIArtDbContext>(x =>
     x.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
 
+//DataConnection
+builder.Services.AddScoped<IDataConnection, DataConnection>();
+
 //UoW
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
