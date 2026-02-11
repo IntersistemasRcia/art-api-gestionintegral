@@ -1,6 +1,8 @@
 ﻿using APIArt.core.Contracts;
 using APIArt.core.Exceptions;
+using APIArt.core.Helpers;
 using APIArt.core.Models;
+using APIArt.core.Specification;
 using APIArt.core.Vms;
 using AutoMapper;
 using MediatR;
@@ -20,7 +22,15 @@ public class EstablecimientosGetByIdHandler : IRequestHandler<EstablecimientosGe
 
     public async Task<EstablecimientoVm> Handle(EstablecimientosGetByIdQuery request, CancellationToken cancellationToken)
     {
-        var entity = await _unitOfWork.Repository<RefEstablecimiento>().GetFirstOrDefaultAsync(request.Id);
+        var spec = new BaseSpecification<RefEstablecimiento>(r => r.Interno == request.Id);
+        if (request.Activos is bool activos)
+        {
+            spec.Criteria = activos
+                ? spec.Criteria.And(r => r.BajaMotivo == null || r.BajaMotivo == 0)
+                : spec.Criteria.And(r => r.BajaMotivo != null && r.BajaMotivo != 0);
+        }
+
+        var entity = await _unitOfWork.Repository<RefEstablecimiento>().GetFirstOrDefaultAsync(spec);
         if (entity == null)
             throw new NotFoundException("No se encontró el Establecimiento");
 

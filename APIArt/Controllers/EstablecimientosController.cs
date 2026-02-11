@@ -20,9 +20,9 @@ public class EstablecimientosController : BaseApiController
     [HttpGet("{id}")]
     [ProducesResponseType(typeof(EstablecimientoVm), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetByIdAsync(int id)
+    public async Task<IActionResult> GetByIdAsync(int id, [FromQuery] EstablecimientosGetByIdParam param)
     {
-        var result = await _mediator.Send(new EstablecimientosGetByIdQuery { Id = id });
+        var result = await _mediator.Send(new EstablecimientosGetByIdQueryBuilder(param).WithId(id).Build());
 
         return Ok(result);
     }
@@ -30,9 +30,9 @@ public class EstablecimientosController : BaseApiController
     [HttpGet("Empresa/{cuit}")]
     [ProducesResponseType(typeof(IReadOnlyList<EstablecimientoVm>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetAllAsync(double cuit)
+    public async Task<IActionResult> GetAllAsync(double cuit, [FromQuery] EstablecimientosGetByEmpresaParam param)
     {
-        var result = await _mediator.Send(new EstablecimientosGetByEmpresaQuery(cuit));
+        var result = await _mediator.Send(new EstablecimientosGetByEmpresaQueryBuilder(param).WithCUIT(cuit).Build());
 
         return Ok(result);
     }

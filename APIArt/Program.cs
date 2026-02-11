@@ -21,6 +21,9 @@ builder.Services.AddDbContext<APIArtDbContext>(x =>
     x.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
 
+//DataConnection
+builder.Services.AddScoped<IDataConnection, DataConnection>();
+
 //UoW
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
@@ -79,6 +82,9 @@ builder.Services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBeh
 
 //Email
 builder.Services.AddTransient<IEmailService, EmailService>();
+
+//HttpContext accesible por fuera de los controllers
+//builder.Services.AddHttpContextAccessor();
 
 var app = builder.Build();
 
