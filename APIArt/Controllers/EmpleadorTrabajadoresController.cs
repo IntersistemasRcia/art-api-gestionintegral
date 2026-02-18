@@ -1,5 +1,5 @@
 ﻿using APIArt.core.Vms;
-using APIArt.logic.Features.EmpleadorTrabajadores.Queries;
+using ArtApiGestionIntegral.logic.Features.EmpleadorTrabajadores.Queries.GetByCUIT;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,10 +14,10 @@ public class EmpleadorTrabajadoresController : BaseApiController
         _mediator = mediator;
     }
 
-    [HttpGet("CUIL")]
+    [HttpGet("CUIT")]
     [ProducesResponseType(typeof(IReadOnlyList<EmpleadorTrabajadorVm>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetAllByCUILAsync([FromQuery] EmpleadorTrabajadoresGetByCUILQuery query)
+    public async Task<IActionResult> GetAllByCUITAsync([FromQuery] EmpleadorTrabajadoresGetByCUITQuery query)
     {
         var result = await _mediator.Send(query);
 
