@@ -22,7 +22,7 @@ public class EmpleadorTrabajadoresGetByCUITHandler : IRequestHandler<EmpleadorTr
 
     public async Task<Pagination<EmpleadorTrabajadorVm>> Handle(EmpleadorTrabajadoresGetByCUITQuery request, CancellationToken cancellationToken)
     {
-        var totalRecords = await _unitOfWork.Repository<EmpleadorTrabajador>().CountAsync(x => x.CUIT == request.CUIL);
+        var totalRecords = await _unitOfWork.Repository<EmpleadorTrabajador>().CountAsync(x => x.CUIT == request.CUIL && x.Periodo == request.Perido);
 
         var list = await _unitOfWork.Repository<EmpleadorTrabajador>().GetAllAsync(new EmpleadorTrabajadoresSpec(request)) ;
         if (!list.Any())

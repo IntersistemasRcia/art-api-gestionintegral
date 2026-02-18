@@ -7,7 +7,7 @@ namespace ArtApiGestionIntegral.logic.Features.EmpleadorTrabajadores.Specs;
 
 public class EmpleadorTrabajadoresSpec : BaseSpecification<EmpleadorTrabajador>
 {
-    public EmpleadorTrabajadoresSpec(EmpleadorTrabajadoresGetByCUITQuery query) : base(x => x.CUIT == query.CUIL)
+    public EmpleadorTrabajadoresSpec(EmpleadorTrabajadoresGetByCUITQuery query) : base(x => x.CUIT == query.CUIL && x.Periodo == query.Perido)
     {
         Pagination = new ISpecification<EmpleadorTrabajador>.PaginationDetails
         {
