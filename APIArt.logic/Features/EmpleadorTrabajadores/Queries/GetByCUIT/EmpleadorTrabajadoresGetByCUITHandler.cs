@@ -53,6 +53,9 @@ public class EmpleadorTrabajadoresGetByCUITHandler : IRequestHandler<EmpleadorTr
 
         }
 
+        request.PageIndex = Math.Max(1, request.PageIndex);
+        request.PageSize = Math.Max(1, request.PageSize);
+
         return new Pagination<EmpleadorTrabajadorVm>()
         {
             Count = totalRecords,
