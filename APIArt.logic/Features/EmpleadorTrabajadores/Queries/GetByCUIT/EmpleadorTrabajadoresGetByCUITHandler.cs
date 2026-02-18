@@ -48,6 +48,9 @@ public class EmpleadorTrabajadoresGetByCUITHandler : IRequestHandler<EmpleadorTr
                 }
             }
             item.EmpresaRazonSocial = refDato?.RazonSocial ?? string.Empty;
+
+            item.Nombre = (await _unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == item.CUIL))?.RazonSocial ?? string.Empty;
+
         }
 
         return new Pagination<EmpleadorTrabajadorVm>()
