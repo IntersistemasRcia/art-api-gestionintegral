@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using APIArt.core.Models.Common;
 
 namespace APIArt.core.Models;
 
-public partial class AfipTransferencia
-{
-    public int Interno { get; set; }
-
+public partial class AfipTransferencia : BaseModel
+{   
     public int? IdArchivo { get; set; }
 
     public string? OrganismoDestino { get; set; }

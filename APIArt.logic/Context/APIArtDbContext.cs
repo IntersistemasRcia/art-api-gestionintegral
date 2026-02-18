@@ -36,14 +36,14 @@ public partial class APIArtDbContext : DbContext
             switch (entry.State)
             {
                 case EntityState.Added:
-                    entry.Entity.CreatedAt = DateTime.UtcNow.Date;
+                    entry.Entity.CreatedAt = DateTime.Now;
                     entry.Entity.CreatedBy = userId;
                     //entry.Entity.GUID = Guid.NewGuid();
                     //RegistrarAuditoriaDatos(entry, userId, EntityState.Added);
 
                     break;
                 case EntityState.Modified:
-                    entry.Entity.UpdatedAt = DateTime.UtcNow.Date;
+                    entry.Entity.UpdatedAt = DateTime.Now;
                     entry.Entity.UpdatedBy = userId;
                     //RegistrarAuditoriaDatos(entry, userId, EntityState.Modified);
 

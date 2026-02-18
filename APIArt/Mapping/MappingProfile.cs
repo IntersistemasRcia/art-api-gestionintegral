@@ -15,6 +15,12 @@ using APIArt.logic.Helpers;
 using ArtApiGestionIntegral.core.Models.SRT;
 using ArtApiGestionIntegral.core.Vms;
 using ArtApiGestionIntegral.logic.Features.Denuncias.Commands.Update;
+using ArtApiGestionIntegral.logic.Features.SRTComercializadores.Commands.Create;
+using ArtApiGestionIntegral.logic.Features.SRTComercializadores.Commands.Update;
+using ArtApiGestionIntegral.logic.Features.SRTGruposOrganizadores.Commands.Create;
+using ArtApiGestionIntegral.logic.Features.SRTGruposOrganizadores.Commands.Update;
+using ArtApiGestionIntegral.logic.Features.SRTOrganizadoresComercializadores.Commands.Create;
+using ArtApiGestionIntegral.logic.Features.SRTOrganizadoresComercializadores.Commands.Update;
 using AutoMapper;
 
 namespace APIArt.Mapping;
@@ -147,13 +153,21 @@ public class MappingProfile : Profile
 
         CreateMap<VPoliza, SRTPolizaVm>();            
 
-        CreateMap<VComercializador, SRTComercializadorVm>();
+        CreateMap<VComercializador, SRTComercializadorVm>()            ;
+
+        CreateMap<SRTComercializador, SRTComercializadorVm>()
+            .ForMember(n => n.ReferenteRazonSocial, x => x.MapFrom(s => s.ReferenteDatos.RazonSocial));            
+            //.ForMember(n => n.ReferenteDomicilioCalle, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.DomicilioCalle.Trim() : string.Empty));
 
         CreateMap<SRTComercializadorGOrganizador, SRTComercializadorGOrganizadorVm>();
 
         CreateMap<SRTComercializadorOrganizador, SRTComercializadorOrganizadorVm>()
             .ForMember(s => s.SRTComercializadorGOrganizadorInterno, x => x.MapFrom(s => s.SRTComercializadorGOrganizador.Interno))
             .ForMember(s => s.SRTComercializadorGOrganizadorDescripcion, x => x.MapFrom(s => s.SRTComercializadorGOrganizador.Descripcion));
+
+        CreateMap<AfipTransferencia, AfipTransferenciaVm>()
+            .ForMember(n => n.FechProc, x => x.MapFrom(s => DateTimeHelper.FromClarionDate(s.FechProc.Value)))
+            .ForMember(n => n.FechRecaudacion, x => x.MapFrom(s => DateTimeHelper.FromClarionDate(s.FechRecaudacion.Value)));
 
         #endregion
 
@@ -198,6 +212,18 @@ public class MappingProfile : Profile
             .ForMember(s => s.Imagen, opt => opt.Ignore());
 
         CreateMap<DenunciaInstanciaImagenUpdateCommand, DenunciaInstanciaImagenVm>();
+
+        CreateMap<SRTComercializadorCreateCommand, SRTComercializador>();
+
+        CreateMap<SRTComercializadorUpdateCommand, SRTComercializador>();
+
+        CreateMap<SRTComercializadorGOrganizadorCreateCommand, SRTComercializadorGOrganizador>();
+
+        CreateMap<SRTComercializadorGOrganizadorUpdateCommand, SRTComercializadorGOrganizador>();
+
+        CreateMap<SRTComercializadorOrganizadorCreateCommand, SRTComercializadorOrganizador>();
+
+        CreateMap<SRTComercializadorOrganizadorUpdateCommand, SRTComercializadorOrganizador>();
 
         #endregion
 

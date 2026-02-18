@@ -43,7 +43,7 @@ public class DenunciaPatchHandler : IRequestHandler<DenunciaPatchCommand, Denunc
         {
             entity.NroPreDenuncia = await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<int>("SELECT ISNULL(MAX(NroPreDenuncia), 0) + 1 FROM Denuncia");
 
-            unitOfWork.Repository<Denuncia>().UpdateAsync(entity);
+            await unitOfWork.Repository<Denuncia>().UpdateAsync(entity);
         }
 
         // Guarda cambios
