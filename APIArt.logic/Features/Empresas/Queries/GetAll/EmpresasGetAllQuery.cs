@@ -3,6 +3,6 @@ using MediatR;
 
 namespace APIArt.core.Features.Empresas.Queries.GetAll;
 
-public class EmpresasGetAllQuery : IRequest<IReadOnlyList<EmpresaVm>>
+public class EmpresasGetAllQuery : IRequest<IReadOnlyList<EmpresaConEstadisticasVm>>
 {
 }

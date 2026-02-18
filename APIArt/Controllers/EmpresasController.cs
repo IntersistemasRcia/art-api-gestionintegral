@@ -1,5 +1,6 @@
 ﻿using APIArt.core.Features.Empresas.Queries.GetAll;
 using APIArt.core.Vms;
+using APIArt.logic.Features.Empresas.Commands.ParametroUpdate;
 using APIArt.logic.Features.Empresas.Queries.GetByCUIT;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -16,7 +17,7 @@ public class EmpresasController : BaseApiController
     }
 
     [HttpGet]
-    [ProducesResponseType(typeof(IReadOnlyList<EmpresaVm>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(IReadOnlyList<EmpresaConEstadisticasVm>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetAllAsync()
     {
@@ -34,4 +35,10 @@ public class EmpresasController : BaseApiController
 
         return Ok(result);
     }
+
+    [HttpPut("{id}/Parametro")]
+    [ProducesResponseType(typeof(EmpresaVm), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> UpdateParametro(int id, [FromBody] EmpresaParametroUpdateBody body)
+        => Ok(await _mediator.Send(new EmpresaParametroUpdateCommandBuilder(body).WithEmpresaId(id).Build()));
 }

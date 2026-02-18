@@ -10,6 +10,8 @@ public class EmpleadorTrabajadorVm
 
     public double CUIL { get; set; }
 
+    public string? Nombre { get; set; }
+
     public int Periodo { get; set; }
 
     public string OrigenTipo { get; set; } = null!;

@@ -4,28 +4,19 @@ using APIArt.core.Models.Common;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
-using Microsoft.Extensions.Configuration;
 using System.Collections;
 using System.Data;
-using System.Data.Common;
 
 namespace APIArt.logic.Persistence;
 
-public class UnitOfWork : IUnitOfWork
+public class UnitOfWork(
+        APIArtDbContext context
+        , IDataConnection connection
+    ) : IUnitOfWork
 {
-    private readonly APIArtDbContext context;    
-    private Hashtable repositories;
-    private IConfiguration configuration;
-    private readonly IServiceProvider serviceProvider;
+    private Hashtable? repositories;
 
-    private IDbContextTransaction _transaction;
-
-    public UnitOfWork(APIArtDbContext context, IConfiguration configuration, IServiceProvider serviceProvider)
-    {
-        this.context = context;
-        this.configuration = configuration;
-        this.serviceProvider = serviceProvider;
-    }
+    private IDbContextTransaction? _transaction;
 
     public async Task<int> CommitAsync()
     {
@@ -50,7 +41,7 @@ public class UnitOfWork : IUnitOfWork
         finally
         {
             _transaction?.Dispose(); // Dispose the transaction
-        }        
+        }
     }
 
     public void Dispose()
@@ -65,10 +56,7 @@ public class UnitOfWork : IUnitOfWork
 
     public IAsyncRepository<TEntity> Repository<TEntity>() where TEntity : BaseModel
     {
-        if (repositories == null)
-        {
-            repositories = new Hashtable();
-        }
+        repositories ??= [];
 
         var type = typeof(TEntity).Name;
 
@@ -91,4 +79,6 @@ public class UnitOfWork : IUnitOfWork
     }
 
     public IDbTransaction DbTransaction => _transaction.GetDbTransaction();
+
+    public IDataConnection Connection => connection;
 }
