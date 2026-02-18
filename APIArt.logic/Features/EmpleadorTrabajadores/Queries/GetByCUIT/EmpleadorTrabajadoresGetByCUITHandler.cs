@@ -2,6 +2,7 @@
 using APIArt.core.Models;
 using APIArt.core.Vms;
 using ArtApiGestionIntegral.logic.Features.EmpleadorTrabajadores.Specs;
+using APIArt.core.Exceptions;
 using AutoMapper;
 using MediatR;
 
@@ -26,13 +27,7 @@ public class EmpleadorTrabajadoresGetByCUITHandler : IRequestHandler<EmpleadorTr
 
         var list = await _unitOfWork.Repository<EmpleadorTrabajador>().GetAllAsync(new EmpleadorTrabajadoresSpec(request)) ;
         if (!list.Any())
-            return new Pagination<EmpleadorTrabajadorVm>()
-            {
-                Count = 0,
-                Data = new List<EmpleadorTrabajadorVm>(),
-                Index = 0,
-                Size = 0
-            };
+            throw new NotFoundException("No se encontraron trabajadores");
 
         var data = _mapper.Map<List<EmpleadorTrabajadorVm>>(list);
 
