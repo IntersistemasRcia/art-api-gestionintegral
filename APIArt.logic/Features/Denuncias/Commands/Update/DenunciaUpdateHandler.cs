@@ -52,6 +52,7 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
                 RoamAnio = (short)request.RoamAnio,
                 RoamInterno = (short)request.RoamInterno,
                 Estado = request.EstadoDenunciaSiniestro,
+                TomaConocimientoFecha = DateTimeHelper.ToClarionDate(request.FechaHoraTomaConocimientoSiniestro),
             };
 
             record.DenunciaSiniestros = (await unitOfWork.Repository<DenunciaSiniestro>().GetAllAsync(d => d.Denuncia == record.DenunciaNro)).ToList();
