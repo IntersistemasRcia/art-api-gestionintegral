@@ -19,7 +19,7 @@ public class ArcaController : BaseApiController
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> ConsultaPadronAsync([FromQuery] long CUIL)
     {
-        var result = await _getPersonaService.GetPersonaAsync(ServicioEnum.ws_sr_padron_a5, CUIL);
+        var result = await _getPersonaService.GetPersonaAsync(ServicioEnum.ws_sr_padron_a13, CUIL);
 
         return Ok(result);
     }

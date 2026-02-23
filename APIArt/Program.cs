@@ -89,7 +89,7 @@ builder.Services.AddTransient<IEmailService, EmailService>();
 
 //ARCA
 Environment.SetEnvironmentVariable("ARCA_FOLDER", builder.Configuration.GetSection("ARCA_Config:ARCA_FOLDER").Value);
-builder.Services.AddSingleton<GetPersonaService>();
+builder.Services.AddScoped<GetPersonaService>();
 
 var app = builder.Build();
 
