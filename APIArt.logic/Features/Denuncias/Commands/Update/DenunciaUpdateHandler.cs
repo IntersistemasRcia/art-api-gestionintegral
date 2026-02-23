@@ -41,27 +41,39 @@ public class DenunciaUpdateHandler : IRequestHandler<DenunciaUpdateCommand, Denu
             //record.DenunciaNro = request.DenunciaNro;
 
             //Denuncia Siniestro
-            var denunciaSiniestro = new DenunciaSiniestro
-            {
-                Descripcion = request.Descripcion,
-                SiniestroFecha = DateTimeHelper.ToClarionDate(request.FechaHoraSiniestro),
-                SiniestroHora = DateTimeHelper.ToClarionTime(request.FechaHoraSiniestro),
-                EnViaPublica = request.EnViaPublica,
-                Roam = request.Roam,
-                RoamNumero = request.RoamNumero,
-                RoamAnio = (short)request.RoamAnio,
-                RoamInterno = (short)request.RoamInterno,
-                Estado = request.EstadoDenunciaSiniestro,
-                TomaConocimientoFecha = DateTimeHelper.ToClarionDate(request.FechaHoraTomaConocimientoSiniestro),
-            };
+            
 
             record.DenunciaSiniestros = (await unitOfWork.Repository<DenunciaSiniestro>().GetAllAsync(d => d.Denuncia == record.DenunciaNro)).ToList();
             if (record.DenunciaSiniestros.Any())
             {
-                record.DenunciaSiniestros[0] = denunciaSiniestro;
+                var denunciaSiniestro = record.DenunciaSiniestros.FirstOrDefault()!;
+                denunciaSiniestro.Descripcion = request.Descripcion;
+                denunciaSiniestro.SiniestroFecha = DateTimeHelper.ToClarionDate(request.FechaHoraSiniestro);
+                denunciaSiniestro.SiniestroHora = DateTimeHelper.ToClarionTime(request.FechaHoraSiniestro);
+                denunciaSiniestro.EnViaPublica = request.EnViaPublica;
+                denunciaSiniestro.Roam = request.Roam;
+                denunciaSiniestro.RoamNumero = request.RoamNumero;
+                denunciaSiniestro.RoamAnio = (short)request.RoamAnio;
+                denunciaSiniestro.RoamInterno = (short)request.RoamInterno;
+                denunciaSiniestro.Estado = request.EstadoDenunciaSiniestro;
+                denunciaSiniestro.TomaConocimientoFecha = DateTimeHelper.ToClarionDate(request.FechaHoraTomaConocimientoSiniestro.Date);
             }
             else
             {
+                var denunciaSiniestro = new DenunciaSiniestro
+                {
+                    Descripcion = request.Descripcion,
+                    SiniestroFecha = DateTimeHelper.ToClarionDate(request.FechaHoraSiniestro),
+                    SiniestroHora = DateTimeHelper.ToClarionTime(request.FechaHoraSiniestro),
+                    EnViaPublica = request.EnViaPublica,
+                    Roam = request.Roam,
+                    RoamNumero = request.RoamNumero,
+                    RoamAnio = (short)request.RoamAnio,
+                    RoamInterno = (short)request.RoamInterno,
+                    Estado = request.EstadoDenunciaSiniestro,
+                    TomaConocimientoFecha = DateTimeHelper.ToClarionDate(request.FechaHoraTomaConocimientoSiniestro.Date),
+                };
+
                 record.DenunciaSiniestros.Add(denunciaSiniestro);
             }
 
