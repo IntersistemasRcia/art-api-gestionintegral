@@ -12,6 +12,7 @@ using ArtApiGestionIntegral.logic.Validation;
 using FluentValidation;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using padron.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -85,6 +86,10 @@ builder.Services.AddTransient<IEmailService, EmailService>();
 
 //HttpContext accesible por fuera de los controllers
 //builder.Services.AddHttpContextAccessor();
+
+//ARCA
+Environment.SetEnvironmentVariable("ARCA_FOLDER", builder.Configuration.GetSection("ARCA_Config:ARCA_FOLDER").Value);
+builder.Services.AddScoped<GetPersonaService>();
 
 var app = builder.Build();
 

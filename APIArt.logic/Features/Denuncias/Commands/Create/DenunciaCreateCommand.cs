@@ -153,7 +153,9 @@ public class DenunciaCreateCommand : IRequest<DenunciaVm>
     //DenunciaSiniestro
     public string? Descripcion { get; set; }
 
-    //public DateTime FechaHoraSiniestro { get; set; }
+    public DateTime FechaHoraSiniestro { get; set; }
+
+    public DateTime FechaHoraTomaConocimientoSiniestro { get; set; }
 
     public string? EnViaPublica { get; set; }
 

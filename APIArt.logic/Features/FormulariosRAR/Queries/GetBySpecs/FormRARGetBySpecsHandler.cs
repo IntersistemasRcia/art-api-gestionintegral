@@ -5,7 +5,6 @@ using APIArt.core.Vms;
 using APIArt.logic.Features.FormulariosRAR.Specs;
 using AutoMapper;
 using MediatR;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 
 namespace APIArt.logic.Features.FormulariosRAR.Queries.GetByCUIT;
