@@ -118,7 +118,9 @@ public class MappingProfile : Profile
             .ForMember(s => s.EstTrabTieneHemorragia, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.TieneHemorragia))
             .ForMember(s => s.EstTrabContextoDenuncia, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.ContextoDenuncia))
             .ForMember(s => s.EstTrabVerificaContactoInicial, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.VerificaContactoInicial))
-            .ForMember(s => s.EstTrabPrestadorTraslado, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.PrestadorTraslado));
+            .ForMember(s => s.EstTrabPrestadorTraslado, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.PrestadorTraslado))
+            .ForMember(s => s.SiniestroFechaHora, d => d.MapFrom(x => DateTimeHelper.FromClarionDateTime(x.DenunciaSiniestros.FirstOrDefault().SiniestroFecha.Value, x.DenunciaSiniestros.FirstOrDefault().SiniestroHora.Value)))
+            .ForMember(s => s.SiniestroTomaConocimientoFechaHora, d => d.MapFrom(x => DateTimeHelper.FromClarionDateTime(x.DenunciaSiniestros.FirstOrDefault().TomaConocimientoFecha.Value, 0)));
 
         CreateMap<Denuncia, DenunciaGetAllVm>()
             .ForMember(s => s.EmpleadoNombre, d => d.MapFrom(x => x.AfiNombre != null ? x.AfiNombre.Trim() : string.Empty))
