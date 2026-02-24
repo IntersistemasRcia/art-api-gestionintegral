@@ -31,6 +31,13 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
           install-dir: ${{ runner.temp }}/dotnet
+          
+      - name: Agregar feed local (carpeta)
+        shell: pwsh
+        run: |
+          dotnet nuget remove source Intersistemas 2>$null
+          dotnet nuget add source "C:\nugets-local" --name Intersistemas
+          dotnet nuget list source
 
       - name: Restore
         run: dotnet restore ${{ env.DOTNET_PROJECT }}
