@@ -17,6 +17,8 @@ public class SendEmailCommand : IRequest<bool>
 
     public required string Cuerpo { get; set; }
 
+    public string Seccion { get; set; } = "ConsultaReclamoEmailConfiguration";
+
     //public string? Pie { get; set; }
 }
 

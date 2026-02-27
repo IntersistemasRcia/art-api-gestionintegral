@@ -22,7 +22,7 @@ public class SendEmailHandler : IRequestHandler<SendEmailCommand, bool>
 
         try
         {
-            await _emailService.SendEmailAsync(message, "ConsultaReclamoEmailConfiguration");
+            await _emailService.SendEmailAsync(message, request.Seccion);
             return true;
         }
         catch
