@@ -26,6 +26,13 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
           install-dir: ${{ runner.temp }}/dotnet
+          
+      - name: Agregar feed Intersistemas (GitHub Packages)
+        shell: pwsh
+        run: |
+            dotnet nuget remove source github-intersistemas 2>$null
+            dotnet nuget add source https://nuget.pkg.github.com/IntersistemasRcia/index.json --name github-intersistemas --username ${{ github.actor }} --password ${{ secrets.GITHUB_TOKEN }} --store-password-in-clear-text
+            dotnet nuget list source
 
       - name: Restore
         run: dotnet restore ${{ env.DOTNET_PROJECT }}

@@ -158,6 +158,8 @@ public class DenunciaUpdateCommand : IRequest<DenunciaVm>
 
     public DateTime FechaHoraSiniestro { get; set; }
 
+    public DateTime FechaHoraTomaConocimientoSiniestro { get; set; }
+
     public string? EnViaPublica { get; set; }
 
     public string? Roam { get; set; }

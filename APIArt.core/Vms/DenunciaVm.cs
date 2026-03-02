@@ -151,7 +151,11 @@ public class DenunciaVm
     public DenunciaEstadoEnum? Estado { get; set; }
 
     public int DenunciaCanalIngresoInterno { get; set; }
-    
+
+    //DenunciaSiniestro
+    public DateTime SiniestroFechaHora { get; set; }
+    public DateTime SiniestroTomaConocimientoFechaHora { get; set; }
+
     //DenunciaContectoInicial
     public string? ConIniTelefono { get; set; }
 
