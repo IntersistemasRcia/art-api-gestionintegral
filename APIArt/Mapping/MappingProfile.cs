@@ -95,6 +95,7 @@ public class MappingProfile : Profile
         CreateMap<RefAgenteCausante, RefAgenteCausanteVm>();
 
         CreateMap<Denuncia, DenunciaVm>()
+            .ForMember(s => s.Estado, d => d.MapFrom(x => x.DenunciaSiniestros.OrderBy(x => x.UpdatedAt).LastOrDefault().Estado))
             .ForMember(s => s.ConIniTelefono, d => d.MapFrom(x => x.DenunciaContactoInicial.Telefono))
             .ForMember(s => s.ConIniApellidoNombres, d => d.MapFrom(x => x.DenunciaContactoInicial.ApellidoNombres))
             .ForMember(s => s.ConIniRelacionConFamiliar, d => d.MapFrom(x => x.DenunciaContactoInicial.RelacionConFamiliar))
@@ -123,6 +124,7 @@ public class MappingProfile : Profile
             .ForMember(s => s.SiniestroTomaConocimientoFechaHora, d => d.MapFrom(x => DateTimeHelper.FromClarionDate(x.DenunciaSiniestros.FirstOrDefault().TomaConocimientoFecha.Value)));
 
         CreateMap<Denuncia, DenunciaGetAllVm>()
+            .ForMember(s => s.Estado, d => d.MapFrom(x => x.DenunciaSiniestros.OrderBy(x => x.UpdatedAt).LastOrDefault().Estado))
             .ForMember(s => s.EmpleadoNombre, d => d.MapFrom(x => x.AfiNombre != null ? x.AfiNombre.Trim() : string.Empty))
             .ForMember(s => s.EmpleadoCuil, d => d.MapFrom(x => x.AfiCuil))
             .ForMember(s => s.EmpleadorCUIT, d => d.MapFrom(x => x.EmpCuit))

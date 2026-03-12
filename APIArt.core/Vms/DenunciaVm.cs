@@ -148,7 +148,7 @@ public class DenunciaVm
 
     public bool? AvisoEmpleadorSinContratoVigente { get; set; }
 
-    public DenunciaEstadoEnum? Estado { get; set; }
+    public string? Estado { get; set; }
 
     public int DenunciaCanalIngresoInterno { get; set; }
 

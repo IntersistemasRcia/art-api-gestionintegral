@@ -22,7 +22,23 @@ public class DenunciasGetAllHandler : IRequestHandler<DenunciasGetAllQuery, Pagi
 
     public async Task<Pagination<DenunciaGetAllVm>> Handle(DenunciasGetAllQuery request, CancellationToken cancellationToken)
     {
-        var totalRecords = await unitOfWork.Repository<Denuncia>().CountAsync(x => !request.EmpCuit.HasValue || x.EmpCuit == request.EmpCuit && !request.Estado.HasValue || (int)x.Estado! == request.Estado);
+        var totalRecords = (List<Denuncia>)await unitOfWork.Repository<Denuncia>().GetAllAsync(x => !request.EmpCuit.HasValue || x.EmpCuit == request.EmpCuit && string.IsNullOrEmpty(request.Estado));
+        if (!string.IsNullOrEmpty(request.Estado))
+        {
+            foreach (var item in totalRecords)
+            {
+                item.DenunciaSiniestros = [];
+                item.DenunciaSiniestros.AddRange(await unitOfWork.Repository<DenunciaSiniestro>().GetAllAsync(x => x.Denuncia == item.DenunciaNro && x.Estado == request.Estado));
+                if (item.DenunciaSiniestros.Count == 0 || item.DenunciaSiniestros.OrderByDescending(y => y.UpdatedAt).FirstOrDefault().Estado != request.Estado)
+                {
+                    totalRecords.Remove(item);
+                }
+            }
+        }
+        if (totalRecords.Count == 0) 
+        {
+            throw new NotFoundException("No se encontraron Denuncias");
+        }
 
         // Implementación de paginación
         request.PageIndex = Math.Max(1, request.PageIndex);
@@ -42,9 +58,9 @@ public class DenunciasGetAllHandler : IRequestHandler<DenunciasGetAllQuery, Pagi
 
         return new Pagination<DenunciaGetAllVm>
         {
-            Count = totalRecords,
+            Count = totalRecords.Count,
             Index = request.PageIndex,
-            Size = request.PageSize > totalRecords ? totalRecords : request.PageSize,
+            Size = request.PageSize > totalRecords.Count ? totalRecords.Count : request.PageSize,
             Data = data
         };
     }

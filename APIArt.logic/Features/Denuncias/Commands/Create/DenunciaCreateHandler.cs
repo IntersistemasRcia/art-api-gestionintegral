@@ -35,7 +35,7 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
             record.DenunciaNro = last.DenunciaNro + 1;
 
 
-            record.NroPreDenuncia = request.Estado == (int)DenunciaEstadoEnum.Borrador ? 0 : await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<int>("SELECT ISNULL(MAX(NroPreDenuncia), 0) + 1 FROM Denuncia", transaction: unitOfWork.DbTransaction);
+            record.NroPreDenuncia = request.Estado == "Borrador" ? 0 : await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<int>("SELECT ISNULL(MAX(NroPreDenuncia), 0) + 1 FROM Denuncia", transaction: unitOfWork.DbTransaction);
 
             record.DenunciaSiniestros = new List<DenunciaSiniestro>
             {
@@ -51,7 +51,7 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
                     RoamAnio = (short) request.RoamAnio,
                     RoamInterno = (short)request.RoamInterno,
                     Estado = "Pendiente",
-                    TomaConocimientoFecha = DateTimeHelper.ToClarionDate(request.FechaHoraTomaConocimientoSiniestro)
+                    TomaConocimientoFecha = DateTimeHelper.ToClarionDate(request.FechaHoraTomaConocimientoSiniestro),
                 }
             };
 

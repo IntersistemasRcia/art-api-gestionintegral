@@ -27,22 +27,23 @@ public class DenunciaPatchHandler : IRequestHandler<DenunciaPatchCommand, Denunc
         if (entity == null)
             throw new NotFoundException("Denuncia no encontrada");
 
+        var denunciaSiniestro = (await unitOfWork.Repository<DenunciaSiniestro>().GetAllAsync(x => x.Denuncia == request.Interno)).OrderBy(x => x.UpdatedAt).LastOrDefault();
+
         // Obtener el valor de Estado del PatchDocument (si existe)
-        long nuevoEstado = 0;
+        var nuevoEstado = string.Empty;
         var estadoOp = request.PatchDocument.Operations.FirstOrDefault(op => op.path.ToLower().Equals("estado", StringComparison.OrdinalIgnoreCase));
         if (estadoOp != null)
         {
-            nuevoEstado = (long)estadoOp.value;
+            nuevoEstado = (string)estadoOp.value;
         }
-        var estadoAnt = entity.Estado;
+        var estadoAnt = denunciaSiniestro.Estado;
 
-        mapper.Map(request, entity);
-        request.PatchDocument.ApplyTo(entity);        
+        denunciaSiniestro.Estado = nuevoEstado;
+        await unitOfWork.Repository<DenunciaSiniestro>().UpdateAsync(denunciaSiniestro);
 
-        if (entity.NroPreDenuncia == 0 && estadoAnt == DenunciaEstadoEnum.Borrador && nuevoEstado != (int)DenunciaEstadoEnum.Borrador)
+        if (entity.NroPreDenuncia == 0 && estadoAnt == "Borrador" && nuevoEstado != "Borrador")
         {
             entity.NroPreDenuncia = await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<int>("SELECT ISNULL(MAX(NroPreDenuncia), 0) + 1 FROM Denuncia");
-
             await unitOfWork.Repository<Denuncia>().UpdateAsync(entity);
         }
 
