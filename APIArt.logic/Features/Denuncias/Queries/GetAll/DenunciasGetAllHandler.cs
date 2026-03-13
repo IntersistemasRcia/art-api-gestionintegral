@@ -22,14 +22,16 @@ public class DenunciasGetAllHandler : IRequestHandler<DenunciasGetAllQuery, Pagi
 
     public async Task<Pagination<DenunciaGetAllVm>> Handle(DenunciasGetAllQuery request, CancellationToken cancellationToken)
     {
-        var totalRecords = (List<Denuncia>)await unitOfWork.Repository<Denuncia>().GetAllAsync(x => !request.EmpCuit.HasValue || x.EmpCuit == request.EmpCuit && string.IsNullOrEmpty(request.Estado));
+        var registros = (List<Denuncia>)await unitOfWork.Repository<Denuncia>().GetAllAsync(x => !request.EmpCuit.HasValue || x.EmpCuit == request.EmpCuit);
+        var totalRecords = new List<Denuncia>(registros);
+
         if (!string.IsNullOrEmpty(request.Estado))
         {
-            foreach (var item in totalRecords)
+            foreach (var item in registros)
             {
                 item.DenunciaSiniestros = [];
-                item.DenunciaSiniestros.AddRange(await unitOfWork.Repository<DenunciaSiniestro>().GetAllAsync(x => x.Denuncia == item.DenunciaNro && x.Estado == request.Estado));
-                if (item.DenunciaSiniestros.Count == 0 || item.DenunciaSiniestros.OrderByDescending(y => y.UpdatedAt).FirstOrDefault().Estado != request.Estado)
+                item.DenunciaSiniestros.AddRange(await unitOfWork.Repository<DenunciaSiniestro>().GetAllAsync(x => x.Denuncia == item.DenunciaNro && x.Estado.Trim() == request.Estado));
+                if (item.DenunciaSiniestros.Count == 0 || item.DenunciaSiniestros.OrderByDescending(y => y.UpdatedAt).FirstOrDefault().Estado.Trim() != request.Estado)
                 {
                     totalRecords.Remove(item);
                 }
