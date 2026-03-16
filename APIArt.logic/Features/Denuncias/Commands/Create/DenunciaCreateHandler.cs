@@ -50,7 +50,7 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
                     RoamNumero = request.RoamNumero,
                     RoamAnio = (short) request.RoamAnio,
                     RoamInterno = (short)request.RoamInterno,
-                    Estado = "Pendiente",
+                    Estado = request.Estado,
                     TomaConocimientoFecha = DateTimeHelper.ToClarionDate(request.FechaHoraTomaConocimientoSiniestro),
                 }
             };
