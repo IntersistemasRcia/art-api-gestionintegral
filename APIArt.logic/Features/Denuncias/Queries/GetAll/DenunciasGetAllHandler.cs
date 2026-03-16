@@ -27,27 +27,12 @@ public class DenunciasGetAllHandler : IRequestHandler<DenunciasGetAllQuery, Pagi
         request.PageSize = Math.Max(1, request.PageSize);
 
         var totalRecords = await unitOfWork.Repository<Denuncia>().CountAsync(x => (!request.EmpCuit.HasValue || x.EmpCuit == request.EmpCuit) && (string.IsNullOrEmpty(request.Estado) || x.DenunciaSiniestros.Any(y => y.Estado.Trim() == request.Estado)), "DenunciaSiniestros");
-        //var  = new List<Denuncia>(registros);
-
-        //if (!string.IsNullOrEmpty(request.Estado))
-        //{
-        //    foreach (var item in registros)
-        //    {
-        //        item.DenunciaSiniestros = [];
-        //        item.DenunciaSiniestros.AddRange(await unitOfWork.Repository<DenunciaSiniestro>().GetAllAsync(x => x.Denuncia == item.DenunciaNro && x.Estado.Trim() == request.Estado));
-        //        if (item.DenunciaSiniestros.Count == 0 || item.DenunciaSiniestros.OrderByDescending(y => y.UpdatedAt).FirstOrDefault().Estado.Trim() != request.Estado)
-        //        {
-        //            totalRecords.Remove(item);
-        //        }
-        //    }
-        //}
+        
         if (totalRecords == 0) 
         {
             throw new NotFoundException("No se encontraron Denuncias");
         }
-
         
-
         var list = await unitOfWork.Repository<Denuncia>().GetAllAsync(new DenunciasSpec(request));
         if (list.Count == 0) 
         {
