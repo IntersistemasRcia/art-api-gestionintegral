@@ -153,8 +153,8 @@ public class DenunciaVm
     public int DenunciaCanalIngresoInterno { get; set; }
 
     //DenunciaSiniestro
-    public DateTime SiniestroFechaHora { get; set; }
-    public DateTime SiniestroTomaConocimientoFechaHora { get; set; }
+    public DateTime? SiniestroFechaHora { get; set; }
+    public DateTime? SiniestroTomaConocimientoFechaHora { get; set; }
 
     //DenunciaContectoInicial
     public string? ConIniTelefono { get; set; }
