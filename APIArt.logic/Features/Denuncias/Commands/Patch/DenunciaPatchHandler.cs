@@ -43,7 +43,7 @@ public class DenunciaPatchHandler : IRequestHandler<DenunciaPatchCommand, Denunc
         denunciaSiniestro.Estado = nuevoEstado;
         await unitOfWork.Repository<DenunciaSiniestro>().UpdateAsync(denunciaSiniestro);
 
-        if (entity.NroPreDenuncia == 0 && estadoAnt == "Borrador" && nuevoEstado != "Borrador")
+        if (entity.NroPreDenuncia == 0 && (estadoAnt.Trim() == "Borrador" || string.IsNullOrEmpty(estadoAnt.Trim())) && nuevoEstado != "Borrador")
         {
             entity.NroPreDenuncia = await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<int>("SELECT ISNULL(MAX(NroPreDenuncia), 0) + 1 FROM Denuncia");
             await unitOfWork.Repository<Denuncia>().UpdateAsync(entity);
