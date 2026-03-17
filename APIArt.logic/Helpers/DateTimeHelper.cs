@@ -9,7 +9,7 @@ public static class DateTimeHelper
         DateTime FechaBase = new DateTime(1801, 01, 01);
         int FechaClarion = ((TimeSpan)(pFechaNormal - FechaBase.AddDays(-4))).Days;
         return FechaClarion;
-    }    
+    }
 
     /// </summary>
     public static int ToClarionDate(DateTime date)
@@ -44,10 +44,20 @@ public static class DateTimeHelper
     /// <summary>
     /// Convierte un Clarion Date y Time a DateTime de .NET
     /// </summary>
-    public static DateTime FromClarionDateTime(int clarionDate, int clarionTime)
+    public static DateTime? FromClarionDateTime(int? clarionDate, int? clarionTime)
     {
-        DateTime date = FromClarionDate(clarionDate).Value;
-        TimeSpan time = FromClarionTime(clarionTime);
-        return date.Add(time);
+        DateTime? date = FromClarionDate(clarionDate);
+        if (!date.HasValue)
+        {
+            return null;
+        }
+
+        TimeSpan? time = clarionTime.HasValue ? FromClarionTime(clarionTime.Value) : (TimeSpan?)null;
+        if (!time.HasValue)
+        {
+            return null;
+        }
+
+        return date.Value.Add(time.Value);
     }
 }

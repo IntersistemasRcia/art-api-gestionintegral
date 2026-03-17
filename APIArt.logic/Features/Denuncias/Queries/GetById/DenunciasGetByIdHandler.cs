@@ -30,7 +30,16 @@ public class DenunciasGetByIdHandler : IRequestHandler<DenunciasGetByIdQuery, De
 
         record.TrimAllStrings();
 
-        var data = mapper.Map<DenunciaVm>(record);
-        return data;
+        try
+        {
+            var data = mapper.Map<DenunciaVm>(record);
+            return data;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al mapear Denuncia: {ex.Message}");
+            throw;
+        }
+        
     }
 }

@@ -150,7 +150,7 @@ public class DenunciaVm
 
     public string? Estado { get; set; }
 
-    public int DenunciaCanalIngresoInterno { get; set; }
+    public int? DenunciaCanalIngresoInterno { get; set; }
 
     //DenunciaSiniestro
     public DateTime? SiniestroFechaHora { get; set; }
@@ -167,7 +167,7 @@ public class DenunciaVm
 
     public string? ConIniTipoSiniestro { get; set; }
 
-    public int ConIniCodLocalidad { get; set; }
+    public int? ConIniCodLocalidad { get; set; }
 
     public string? ConIniCodPostal { get; set; }
 
