@@ -27,7 +27,9 @@ public class DenunciaPatchHandler : IRequestHandler<DenunciaPatchCommand, Denunc
         if (entity == null)
             throw new NotFoundException("Denuncia no encontrada");
 
-        var denunciaSiniestro = (await unitOfWork.Repository<DenunciaSiniestro>().GetAllAsync(x => x.Denuncia == request.Interno)).OrderBy(x => x.UpdatedAt).LastOrDefault();
+        var denunciaSiniestro = (await unitOfWork.Repository<DenunciaSiniestro>().GetAllAsync(x => x.Denuncia == entity.DenunciaNro)).OrderBy(x => x.UpdatedAt).LastOrDefault();
+        if (denunciaSiniestro == null)
+            throw new NotFoundException("DenunciaSiniestro no encontrado");
 
         // Obtener el valor de Estado del PatchDocument (si existe)
         var nuevoEstado = string.Empty;
