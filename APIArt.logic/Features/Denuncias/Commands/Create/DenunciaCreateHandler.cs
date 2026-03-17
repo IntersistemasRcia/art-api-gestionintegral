@@ -29,7 +29,8 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
 
             await unitOfWork.BeginTransactionAsync();
 
-            var last = await unitOfWork.Repository<Denuncia>().GetLastInternoAsync(x => x.DenunciaNro < 9000000);
+            //var last = await unitOfWork.Repository<Denuncia>().GetLastInternoAsync(x => x.DenunciaNro < 9000000);
+            var last = await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<Denuncia>("SELECT TOP 1 * FROM Denuncia WHERE DenunciaNro < 9000000 ORDER BY DenunciaNro DESC", transaction: unitOfWork.DbTransaction);
 
             //var dateTimeNow = DateTime.Now;
             record.DenunciaNro = last.DenunciaNro + 1;
