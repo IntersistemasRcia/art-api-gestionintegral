@@ -43,15 +43,15 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
                 {
                     Denuncia = record.DenunciaNro.Value,
                     Descripcion = request.Descripcion,
-                    SiniestroFecha = DateTimeHelper.ToClarionDate(request.FechaHoraSiniestro),
-                    SiniestroHora = DateTimeHelper.ToClarionTime(request.FechaHoraSiniestro),
+                    SiniestroFecha = request.FechaHoraSiniestro.HasValue ? DateTimeHelper.ToClarionDate(request.FechaHoraSiniestro.Value) : (int?)null,
+                    SiniestroHora = request.FechaHoraSiniestro.HasValue ? DateTimeHelper.ToClarionTime(request.FechaHoraSiniestro.Value) : (int?)null,
                     EnViaPublica = request.EnViaPublica,
                     Roam = request.Roam,
                     RoamNumero = request.RoamNumero,
                     RoamAnio = (short) request.RoamAnio,
                     RoamInterno = (short)request.RoamInterno,
                     Estado = request.Estado,
-                    TomaConocimientoFecha = DateTimeHelper.ToClarionDate(request.FechaHoraTomaConocimientoSiniestro),
+                    TomaConocimientoFecha = request.FechaHoraTomaConocimientoSiniestro.HasValue ? DateTimeHelper.ToClarionDate(request.FechaHoraTomaConocimientoSiniestro.Value) : (int?)null,
                 }
             };
 
