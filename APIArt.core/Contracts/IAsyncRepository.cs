@@ -28,5 +28,7 @@ public interface IAsyncRepository<T> where T : BaseModel
 
     Task<int> CountAsync(Expression<Func<T, bool>> criteria);
 
+    Task<int> CountAsync(Expression<Func<T, bool>> criteria, string include);
+
     void Patch(T Entity, JsonPatchDocument model);
 }
