@@ -1,6 +1,7 @@
 using APIArt.core.Vms;
 using APIArt.logic.Features.CertificadosCoberturaLog.Commands.Create;
 using APIArt.logic.Features.CertificadosCoberturaLog.Queries.GetAll;
+using APIArt.logic.Features.CertificadosCoberturaLog.Queries.GetById;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -25,12 +26,25 @@ public class CertificadosCoberturaLogController : BaseApiController
         return Ok(result);
     }
 
+    [HttpGet("{id}", Name = "GetCertificadoCoberturaLogById")]
+    [ProducesResponseType(typeof(CertificadoCoberturaLogVm), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetByIdAsync(int id)
+    {
+        var result = await _mediator.Send(new CertificadosCoberturaLogGetByIdQuery(id));
+
+        if (result == null)
+            return NotFound();
+
+        return Ok(result);
+    }
+
     [HttpPost]
     [ProducesResponseType(typeof(CertificadoCoberturaLogVm), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<CertificadoCoberturaLogVm>> CreateAsync([FromBody] CertificadoCoberturaLogCreateCommand command)
     {
         var result = await _mediator.Send(command);
-        return CreatedAtAction(nameof(GetAllAsync), new { cuit = result.CuitEmpleador }, result);
+        return CreatedAtRoute("GetCertificadoCoberturaLogById", new { id = result.Interno }, result);
     }
 }
