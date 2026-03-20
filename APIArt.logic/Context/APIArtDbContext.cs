@@ -1,4 +1,4 @@
-﻿using APIArt.core.Models.Common;
+﻿using APIArt.core.Models.CertificadosCoberturaLog;
 using APIArt.core.Models.Common;
 using APIArt.core.Models.Denuncias;
 using APIArt.core.Models.FormulariosRAR;
@@ -1174,6 +1174,8 @@ public partial class APIArtDbContext : DbContext
     public virtual DbSet<SRTComercializadorOrganizador> SRTComercializadoresOrganizadores { get; set; }
 
     public virtual DbSet<SRTComercializadorGOrganizador> SRTComercializadoresGOrganizadores { get; set; }
+
+    public virtual DbSet<CertificadoCoberturaLog> CertificadosCoberturaLog { get; set; }
 
     #endregion
 
