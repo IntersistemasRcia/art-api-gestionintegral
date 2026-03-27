@@ -1,4 +1,5 @@
 ﻿using APIArt.core.Models;
+using APIArt.core.Models.CertificadosCoberturaLog;
 using APIArt.core.Models.Denuncias;
 using APIArt.core.Models.FormulariosRAR;
 using APIArt.core.Models.FormulariosRGRL;
@@ -95,6 +96,8 @@ public class MappingProfile : Profile
         CreateMap<RefAgenteCausante, RefAgenteCausanteVm>();
 
         CreateMap<Denuncia, DenunciaVm>()
+            .ForMember(s => s.DenunciaSiniestros, d => d.MapFrom(x => x.DenunciaSiniestros))
+            .ForMember(s => s.Estado, d => d.MapFrom(x => x.DenunciaSiniestros.OrderBy(x => x.CreatedAt).LastOrDefault().Estado))
             .ForMember(s => s.ConIniTelefono, d => d.MapFrom(x => x.DenunciaContactoInicial.Telefono))
             .ForMember(s => s.ConIniApellidoNombres, d => d.MapFrom(x => x.DenunciaContactoInicial.ApellidoNombres))
             .ForMember(s => s.ConIniRelacionConFamiliar, d => d.MapFrom(x => x.DenunciaContactoInicial.RelacionConFamiliar))
@@ -119,15 +122,16 @@ public class MappingProfile : Profile
             .ForMember(s => s.EstTrabContextoDenuncia, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.ContextoDenuncia))
             .ForMember(s => s.EstTrabVerificaContactoInicial, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.VerificaContactoInicial))
             .ForMember(s => s.EstTrabPrestadorTraslado, d => d.MapFrom(x => x.DenunciaEstadoTrabajador.PrestadorTraslado))
-            .ForMember(s => s.SiniestroFechaHora, d => d.MapFrom(x => DateTimeHelper.FromClarionDate(x.DenunciaSiniestros.FirstOrDefault().SiniestroFecha.Value)))
-            .ForMember(s => s.SiniestroTomaConocimientoFechaHora, d => d.MapFrom(x => DateTimeHelper.FromClarionDate(x.DenunciaSiniestros.FirstOrDefault().TomaConocimientoFecha.Value)));
+            .ForMember(s => s.SiniestroFechaHora, d => d.MapFrom(x => DateTimeHelper.FromClarionDate(x.DenunciaSiniestros.FirstOrDefault().SiniestroFecha)))
+            .ForMember(s => s.SiniestroTomaConocimientoFechaHora, d => d.MapFrom(x => DateTimeHelper.FromClarionDate(x.DenunciaSiniestros.FirstOrDefault().TomaConocimientoFecha)));
 
         CreateMap<Denuncia, DenunciaGetAllVm>()
+            .ForMember(s => s.Estado, d => d.MapFrom(x => x.DenunciaSiniestros.OrderBy(x => x.UpdatedAt).LastOrDefault().Estado))
             .ForMember(s => s.EmpleadoNombre, d => d.MapFrom(x => x.AfiNombre != null ? x.AfiNombre.Trim() : string.Empty))
             .ForMember(s => s.EmpleadoCuil, d => d.MapFrom(x => x.AfiCuil))
             .ForMember(s => s.EmpleadorCUIT, d => d.MapFrom(x => x.EmpCuit))
             .ForMember(s => s.EmpleadorPoliza, d => d.MapFrom(x => x.EmpPoliza))
-            .ForMember(s => s.EmpleadorRazonSocial, d => d.MapFrom(x => x.EmpRazonSocial));            
+            .ForMember(s => s.EmpleadorRazonSocial, d => d.MapFrom(x => x.EmpRazonSocial));
 
         CreateMap<RefPais, PaisVm>()
             .ForMember(s => s.Codigo, d => d.MapFrom(x => x.Interno));
@@ -146,7 +150,7 @@ public class MappingProfile : Profile
         CreateMap<EmpleadorTrabajador, EmpleadorTrabajadorVm>();
 
         CreateMap<DenunciaSiniestro, DenunciaSiniestroVm>()
-            .ForMember(s => s.FechaHoraSiniestro, d => d.MapFrom(x => DateTimeHelper.FromClarionDateTime(x.SiniestroFecha.Value, x.SiniestroHora.Value)));
+            .ForMember(s => s.FechaHoraSiniestro, d => d.MapFrom(x => DateTimeHelper.FromClarionDateTime(x.SiniestroFecha, x.SiniestroHora)));
 
         CreateMap<DenunciaInstancia, DenunciaInstanciaVm>();
 
@@ -226,6 +230,8 @@ public class MappingProfile : Profile
         CreateMap<SRTComercializadorOrganizadorCreateCommand, SRTComercializadorOrganizador>();
 
         CreateMap<SRTComercializadorOrganizadorUpdateCommand, SRTComercializadorOrganizador>();
+
+        CreateMap<CertificadoCoberturaLog, CertificadoCoberturaLogVm>();
 
         #endregion
 

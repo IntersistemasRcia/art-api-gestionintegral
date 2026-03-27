@@ -148,13 +148,13 @@ public class DenunciaVm
 
     public bool? AvisoEmpleadorSinContratoVigente { get; set; }
 
-    public DenunciaEstadoEnum? Estado { get; set; }
+    public string? Estado { get; set; }
 
-    public int DenunciaCanalIngresoInterno { get; set; }
+    public int? DenunciaCanalIngresoInterno { get; set; }
 
     //DenunciaSiniestro
-    public DateTime SiniestroFechaHora { get; set; }
-    public DateTime SiniestroTomaConocimientoFechaHora { get; set; }
+    public DateTime? SiniestroFechaHora { get; set; }
+    public DateTime? SiniestroTomaConocimientoFechaHora { get; set; }
 
     //DenunciaContectoInicial
     public string? ConIniTelefono { get; set; }
@@ -167,7 +167,7 @@ public class DenunciaVm
 
     public string? ConIniTipoSiniestro { get; set; }
 
-    public int ConIniCodLocalidad { get; set; }
+    public int? ConIniCodLocalidad { get; set; }
 
     public string? ConIniCodPostal { get; set; }
 
