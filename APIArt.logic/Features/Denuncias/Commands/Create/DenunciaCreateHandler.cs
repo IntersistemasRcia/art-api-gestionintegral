@@ -29,13 +29,14 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
 
             await unitOfWork.BeginTransactionAsync();
 
-            var last = await unitOfWork.Repository<Denuncia>().GetLastInternoAsync(x => x.DenunciaNro < 9000000);
+            //var last = await unitOfWork.Repository<Denuncia>().GetLastInternoAsync(x => x.DenunciaNro < 9000000);
+            var last = await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<Denuncia>("SELECT TOP 1 * FROM Denuncia WHERE DenunciaNro < 9000000 ORDER BY DenunciaNro DESC", transaction: unitOfWork.DbTransaction);
 
             //var dateTimeNow = DateTime.Now;
             record.DenunciaNro = last.DenunciaNro + 1;
 
 
-            record.NroPreDenuncia = request.Estado == (int)DenunciaEstadoEnum.Borrador ? 0 : await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<int>("SELECT ISNULL(MAX(NroPreDenuncia), 0) + 1 FROM Denuncia", transaction: unitOfWork.DbTransaction);
+            record.NroPreDenuncia = request.Estado == "Borrador" ? 0 : await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<int>("SELECT ISNULL(MAX(NroPreDenuncia), 0) + 1 FROM Denuncia", transaction: unitOfWork.DbTransaction);
 
             record.DenunciaSiniestros = new List<DenunciaSiniestro>
             {
@@ -43,15 +44,15 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
                 {
                     Denuncia = record.DenunciaNro.Value,
                     Descripcion = request.Descripcion,
-                    SiniestroFecha = DateTimeHelper.ToClarionDate(request.FechaHoraSiniestro),
-                    SiniestroHora = DateTimeHelper.ToClarionTime(request.FechaHoraSiniestro),
+                    SiniestroFecha = request.FechaHoraSiniestro.HasValue ? DateTimeHelper.ToClarionDate(request.FechaHoraSiniestro.Value) : (int?)null,
+                    SiniestroHora = request.FechaHoraSiniestro.HasValue ? DateTimeHelper.ToClarionTime(request.FechaHoraSiniestro.Value) : (int?)null,
                     EnViaPublica = request.EnViaPublica,
                     Roam = request.Roam,
                     RoamNumero = request.RoamNumero,
                     RoamAnio = (short) request.RoamAnio,
                     RoamInterno = (short)request.RoamInterno,
-                    Estado = "Pendiente",
-                    TomaConocimientoFecha = DateTimeHelper.ToClarionDate(request.FechaHoraTomaConocimientoSiniestro)
+                    Estado = request.Estado,
+                    TomaConocimientoFecha = request.FechaHoraTomaConocimientoSiniestro.HasValue ? DateTimeHelper.ToClarionDate(request.FechaHoraTomaConocimientoSiniestro.Value) : (int?)null,
                 }
             };
 

@@ -3906,9 +3906,6 @@ namespace APIArt.logic.Migrations
                         .HasColumnType("nchar(50)")
                         .IsFixedLength();
 
-                    b.Property<int?>("Estado")
-                        .HasColumnType("int");
-
                     b.Property<int>("NroPreDenuncia")
                         .HasColumnType("int");
 

@@ -9,10 +9,12 @@ namespace APIArt.logic.Features.Denuncias.Specs;
 
 public class DenunciasSpec : BaseSpecification<Denuncia>
 {
-    public DenunciasSpec(DenunciasGetAllQuery query)
-        : base(x => (!query.EmpCuit.HasValue || x.EmpCuit == query.EmpCuit) && (!query.Estado.HasValue || (int)x.Estado.Value == query.Estado))
+    public DenunciasSpec(DenunciasGetAllQuery query) : base()
     {
         AddInclude(x => x.Include(x => x.DenunciaCanalIngreso)!);
+        AddInclude(x => x.Include(x => x.DenunciaSiniestros)!);
+
+        Criteria = x => (!query.EmpCuit.HasValue || x.EmpCuit == query.EmpCuit) && (string.IsNullOrEmpty(query.Estado) || x.DenunciaSiniestros.OrderByDescending(y => y.UpdatedAt).FirstOrDefault().Estado == query.Estado);
 
         Pagination = new ISpecification<Denuncia>.PaginationDetails
         {
