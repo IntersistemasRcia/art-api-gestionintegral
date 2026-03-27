@@ -1,4 +1,5 @@
 ﻿using APIArt.core.Models;
+using APIArt.core.Models.CertificadosCoberturaLog;
 using APIArt.core.Models.Denuncias;
 using APIArt.core.Models.FormulariosRAR;
 using APIArt.core.Models.FormulariosRGRL;
@@ -229,6 +230,8 @@ public class MappingProfile : Profile
         CreateMap<SRTComercializadorOrganizadorCreateCommand, SRTComercializadorOrganizador>();
 
         CreateMap<SRTComercializadorOrganizadorUpdateCommand, SRTComercializadorOrganizador>();
+
+        CreateMap<CertificadoCoberturaLog, CertificadoCoberturaLogVm>();
 
         #endregion
 

@@ -2717,6 +2717,73 @@ namespace APIArt.logic.Migrations
                     b.ToTable("CCMMCasosTipoValoracionDanio", (string)null);
                 });
 
+            modelBuilder.Entity("APIArt.core.Models.CertificadosCoberturaLog.CertificadoCoberturaLog", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<long>("CuitEmpleador")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("DeletedObs")
+                        .HasMaxLength(500)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<string>("Destinatario")
+                        .HasMaxLength(255)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<DateTime>("FechaHora")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long>("Poliza")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("RazonSocial")
+                        .HasMaxLength(255)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("TipoCertificado")
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Interno")
+                        .HasName("PK_CertificadosCoberturaLog");
+
+                    b.HasIndex(new[] { "CuitEmpleador" }, "IX_CertificadosCoberturaLog_CuitEmpleador");
+
+                    b.ToTable("CertificadosCoberturaLog", (string)null);
+                });
+
             modelBuilder.Entity("APIArt.core.Models.Conciliadore", b =>
                 {
                     b.Property<int>("Interno")
