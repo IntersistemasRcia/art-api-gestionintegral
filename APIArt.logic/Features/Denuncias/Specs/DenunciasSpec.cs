@@ -2,7 +2,6 @@
 using APIArt.core.Models.Denuncias;
 using APIArt.core.Specification;
 using APIArt.logic.Features.Denuncias.Queries.GetAll;
-using Azure.Core;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
