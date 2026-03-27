@@ -30937,8 +30937,8 @@ namespace APIArt.logic.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
 
                     b.Property<string>("Color")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("ContextoDenuncia")
                         .HasColumnType("nvarchar(max)");
@@ -30963,8 +30963,8 @@ namespace APIArt.logic.Migrations
                         .HasColumnType("nvarchar(2)");
 
                     b.Property<string>("Gravedad")
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("Habla")
                         .HasMaxLength(2)

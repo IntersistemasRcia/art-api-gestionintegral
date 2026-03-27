@@ -10,13 +10,13 @@ public class DenunciaEstadoTrabajador : AuditableModel
     [StringLength(2)]
     public string? EstaConsciente { get; set; }
 
-    [StringLength(50)]
+    [StringLength(100)]
     public string? Color { get; set; }
 
     [StringLength(2)]
     public string? Habla { get; set; }
 
-    [StringLength(50)]
+    [StringLength(100)]
     public string? Gravedad { get; set; }
 
     [StringLength(2)]
