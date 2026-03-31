@@ -2,6 +2,7 @@
 using APIArt.core.Vms;
 using APIArt.logic.Features.Empresas.Commands.ParametroUpdate;
 using APIArt.logic.Features.Empresas.Queries.GetByCUIT;
+using APIArt.logic.Features.Empresas.Queries.GetById;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -32,6 +33,16 @@ public class EmpresasController : BaseApiController
     public async Task<IActionResult> GetByCUITAsync([FromQuery] EmpresasGetByCUITQuery query)
     {
         var result = await _mediator.Send(query);
+
+        return Ok(result);
+    }
+
+    [HttpGet("{id:int}")]
+    [ProducesResponseType(typeof(EmpresaVm), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetByIdAsync([FromRoute] int id)
+    {
+        var result = await _mediator.Send(new EmpresasGetByIdQuery(id));
 
         return Ok(result);
     }
