@@ -101,7 +101,7 @@ builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo
     {
-        Title = "MiSanatorio API Gestion",
+        Title = "ART API Gestion Integral",
         Version = "v1"
     });
 
