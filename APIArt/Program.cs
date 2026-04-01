@@ -9,10 +9,15 @@ using ArtApiGestionIntegral.core.Contracts;
 using ArtApiGestionIntegral.logic.Features.Denuncias.Commands.Update;
 using ArtApiGestionIntegral.logic.Services.Email;
 using ArtApiGestionIntegral.logic.Validation;
+using ArtApiGestionIntegral.Swagger;
 using FluentValidation;
 using MediatR;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 using padron.Services;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,17 +33,51 @@ builder.Services.AddScoped<IDataConnection, DataConnection>();
 //UoW
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
-//Autenticación por JWT
-//builder.Services.AddHttpContextAccessor()
-//    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(opt =>
-//    {
-//        opt.TokenValidationParameters = new TokenValidationParameters
-//        {
-//            ValidateIssuerSigningKey = true,
-//            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"])),
-//            ValidateLifetime = true,
-//        };
-//    });
+//JWT
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(opt =>
+{
+    opt.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuerSigningKey = true,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"])),
+        ValidateIssuer = false,
+        ValidateAudience = false,
+        ValidateLifetime = true,
+    };
+
+    // Eventos para depurar problemas de autenticación
+    opt.Events = new JwtBearerEvents
+    {
+        OnMessageReceived = context =>
+        {
+            var authHeader = context.Request.Headers["Authorization"].FirstOrDefault();
+            Console.WriteLine($"Authorization Header: {authHeader ?? "NO HEADER"}");
+            return Task.CompletedTask;
+        },
+        OnAuthenticationFailed = context =>
+        {
+            Console.WriteLine($"Authentication failed: {context.Exception.Message}");
+            Console.WriteLine($"Exception: {context.Exception}");
+            return Task.CompletedTask;
+        },
+        OnTokenValidated = context =>
+        {
+            Console.WriteLine($"Token validated for: {context.Principal?.Identity?.Name}");
+            return Task.CompletedTask;
+        },
+        OnChallenge = context =>
+        {
+            Console.WriteLine($"OnChallenge: {context.Error}, {context.ErrorDescription}");
+            return Task.CompletedTask;
+        }
+    };
+});
 
 //MediatR
 foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
@@ -56,6 +95,29 @@ builder.Services.AddEndpointsApiExplorer();
 //builder.Services.AddSwaggerGen();
 // Leer la configuración de Swagger
 var swaggerEnabled = builder.Configuration.GetValue<bool>("Swagger:Enabled");
+
+//Swagger/OpenAPI con esquema JWT Bearer
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "MiSanatorio API Gestion",
+        Version = "v1"
+    });
+
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.ApiKey,
+        Scheme = "Bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Ingresa: Bearer {tu token JWT}"
+    });
+
+    options.OperationFilter<SecurityRequirementsOperationFilter>();
+    options.DocumentFilter<SecurityRequirementsDocumentFilter>();
+});
 
 builder.Services.AddSwaggerGen();
 
@@ -84,9 +146,6 @@ builder.Services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBeh
 //Email
 builder.Services.AddTransient<IEmailService, EmailService>();
 
-//HttpContext accesible por fuera de los controllers
-//builder.Services.AddHttpContextAccessor();
-
 //ARCA
 Environment.SetEnvironmentVariable("ARCA_FOLDER", builder.Configuration.GetSection("ARCA_Config:ARCA_FOLDER").Value);
 builder.Services.AddScoped<GetPersonaService>();
@@ -100,6 +159,7 @@ if (swaggerEnabled)
     app.UseSwaggerUI(options =>
     {
         options.SwaggerEndpoint("/swagger/v1/swagger.json", "API ART V1");
+        options.ConfigObject.AdditionalItems["persistAuthorization"] = true;
     });
 }
 
