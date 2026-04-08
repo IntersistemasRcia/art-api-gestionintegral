@@ -17,8 +17,8 @@ public class DenunciasSpec : BaseSpecification<Denuncia>
         Criteria = x => (!query.EmpCuit.HasValue || x.EmpCuit == query.EmpCuit)
             && (string.IsNullOrEmpty(query.Estado) || x.DenunciaSiniestros.OrderByDescending(y => y.UpdatedAt).FirstOrDefault().Estado == query.Estado)
             && (query.Tipo == DenunciaTipoFiltro.Todas
-                || (query.Tipo == DenunciaTipoFiltro.PreDenuncias && x.DenunciaNro == 0)
-                || (query.Tipo == DenunciaTipoFiltro.DenunciasRegistradas && x.DenunciaNro != 0));
+                || (query.Tipo == DenunciaTipoFiltro.PreDenuncias && x.NroPreDenuncia != 0)
+                || (query.Tipo == DenunciaTipoFiltro.DenunciasRegistradas && x.NroPreDenuncia == 0));
 
         Pagination = new ISpecification<Denuncia>.PaginationDetails
         {
