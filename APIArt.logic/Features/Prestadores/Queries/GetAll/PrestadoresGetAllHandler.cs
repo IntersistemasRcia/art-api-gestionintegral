@@ -28,7 +28,7 @@ public class PrestadoresGetAllHandler : IRequestHandler<PrestadoresGetAllQuery, 
         var data = _mapper.Map<IReadOnlyCollection<PrestadorVm>>(list);
         foreach (var item in data)
         {
-            item.RazonSocial = (await _unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == item.CUIT)).RazonSocial ?? string.Empty;
+            item.RazonSocial = (await _unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == item.CUIT))?.RazonSocial ?? string.Empty;
         }
 
         return data;

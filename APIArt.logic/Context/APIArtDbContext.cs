@@ -16,20 +16,16 @@ public partial class APIArtDbContext : DbContext
 {
     private readonly IHttpContextAccessor _httpContextAccessor;
 
-    public APIArtDbContext(IHttpContextAccessor httpContextAccessor)
+    public APIArtDbContext(DbContextOptions<APIArtDbContext> options, IHttpContextAccessor httpContextAccessor)
+        : base(options)
     {
         _httpContextAccessor = httpContextAccessor;
     }
 
-    public APIArtDbContext(DbContextOptions<APIArtDbContext> options)
-        : base(options)
-    {
-    }
-
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
-        //var userId = httpContextAccessor.HttpContext?.User?.Claims?.FirstOrDefault(x => x.Type == "userId")?.Value ?? "Sin Datos";
-        var userId = _httpContextAccessor?.HttpContext?.Items["User"]?.ToString() ?? "Sin Datos";
+        var user = _httpContextAccessor.HttpContext?.User;
+        var userId = user?.FindFirst("userId")?.Value ?? "System";
 
         foreach (var entry in ChangeTracker.Entries<AuditableModel>())
         {
