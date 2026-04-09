@@ -26,7 +26,13 @@ public class DenunciasGetAllHandler : IRequestHandler<DenunciasGetAllQuery, Pagi
         request.PageIndex = Math.Max(1, request.PageIndex);
         request.PageSize = Math.Max(1, request.PageSize);
 
-        var totalRecords = await unitOfWork.Repository<Denuncia>().CountAsync(x => (!request.EmpCuit.HasValue || x.EmpCuit == request.EmpCuit) && (string.IsNullOrEmpty(request.Estado) || x.DenunciaSiniestros.Any(y => y.Estado.Trim() == request.Estado)), "DenunciaSiniestros");
+        var totalRecords = await unitOfWork.Repository<Denuncia>().CountAsync(x =>
+            (!request.EmpCuit.HasValue || x.EmpCuit == request.EmpCuit)
+            && (string.IsNullOrEmpty(request.Estado) || x.DenunciaSiniestros.Any(y => y.Estado.Trim() == request.Estado))
+            && (request.Tipo == DenunciaTipoFiltro.Todas
+                || (request.Tipo == DenunciaTipoFiltro.PreDenuncias && x.NroPreDenuncia != 0)
+                || (request.Tipo == DenunciaTipoFiltro.DenunciasRegistradas && x.NroPreDenuncia == 0)),
+            "DenunciaSiniestros");
         
         if (totalRecords == 0) 
         {
