@@ -5,7 +5,7 @@ namespace APIArt.logic.Features.Denuncias.Commands.Create;
 
 public class DenunciaCreateCommand : IRequest<DenunciaVm>
 {
-    public int? NroPreDenuncia { get; set; };
+    public int? NroPreDenuncia { get; set; }
     public double? SiniestroNro { get; set; }
 
     public string? SiniestroTipo { get; set; }
