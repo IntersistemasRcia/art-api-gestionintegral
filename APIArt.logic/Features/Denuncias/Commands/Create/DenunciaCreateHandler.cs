@@ -36,7 +36,8 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
             record.DenunciaNro = last.DenunciaNro + 1;
 
 
-            record.NroPreDenuncia = request.Estado == "Borrador" ? 0 : await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<int>("SELECT ISNULL(MAX(NroPreDenuncia), 0) + 1 FROM Denuncia", transaction: unitOfWork.DbTransaction);
+            //record.NroPreDenuncia = request.Estado == "Borrador" ? 0 : await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<int>("SELECT ISNULL(MAX(NroPreDenuncia), 0) + 1 FROM Denuncia", transaction: unitOfWork.DbTransaction);
+            record.NroPreDenuncia = !request.NroPreDenuncia.HasValue ? await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<int>("SELECT ISNULL(MAX(NroPreDenuncia), 0) + 1 FROM Denuncia", transaction: unitOfWork.DbTransaction) : request.NroPreDenuncia.Value;
 
             record.DenunciaSiniestros = new List<DenunciaSiniestro>
             {
