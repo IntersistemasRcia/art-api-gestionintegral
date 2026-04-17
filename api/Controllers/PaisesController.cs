@@ -1,0 +1,31 @@
+﻿using core.Features.Paises.Queries;
+using core.Features.Paises.Queries.GetAll;
+using core.Features.Paises.Queries.GetByCodigo;
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+
+namespace api.Controllers;
+
+public class PaisesController : BaseApiController
+{
+    private readonly IMediator _mediator;
+
+    public PaisesController(IMediator mediator)
+    {
+        _mediator = mediator;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetAllAsync()
+    {
+        var result = await _mediator.Send(new PaisesGetAllQuery());
+        return Ok(result);
+    }
+
+    [HttpGet("{codigo}")]
+    public async Task<IActionResult> GetByCodigoAsync(int codigo)
+    {
+        var result = await _mediator.Send(new PaisesGetByCodigoQuery(codigo));
+        return Ok(result);
+    }
+}

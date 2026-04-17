@@ -1,0 +1,21 @@
+﻿using core.Contracts;
+using core.Vms;
+using MediatR;
+
+namespace core.Features.FormulariosRGRL.Queries.GetByCUIT;
+
+public class FormRGRLGetBySpecsQuery : IRequest<Pagination<FormularioRGRLVm>>, IPagination
+{
+    public FormRGRLGetBySpecsQuery()
+    {
+    }
+
+    public double? CUIT { get; set; }
+
+    // Paginación
+    public int PageIndex { get; set; } = IPagination.DefaultPageIndex;
+    public int PageSize { get; set; } = IPagination.DefaultPageSize;
+
+    // Order
+    public string? OrderBy { get; set; }
+}

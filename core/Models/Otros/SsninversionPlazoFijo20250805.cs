@@ -1,0 +1,37 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace core.Models;
+
+public partial class SsninversionPlazoFijo20250805
+{
+    public int Interno { get; set; }
+
+    public int? SsninvInterno { get; set; }
+
+    public string? TipoPf { get; set; }
+
+    public string? Bic { get; set; }
+
+    public string? Cdf { get; set; }
+
+    public DateOnly? FechaConstitucion { get; set; }
+
+    public DateOnly? FechaVencimiento { get; set; }
+
+    public string? Moneda { get; set; }
+
+    public decimal? ValorNominalOrigen { get; set; }
+
+    public decimal? ValorNominalNacional { get; set; }
+
+    public string? CodigoAfectacion { get; set; }
+
+    public string? TipoTasa { get; set; }
+
+    public decimal? Tasa { get; set; }
+
+    public string? TituloDeuda { get; set; }
+
+    public string? CodigoTitulo { get; set; }
+}

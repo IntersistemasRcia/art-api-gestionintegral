@@ -1,0 +1,32 @@
+﻿using core.Contracts;
+using core.Exceptions;
+using core.Models.SRT;
+using ArtApiGestionIntegral.core.Vms;
+using AutoMapper;
+using MediatR;
+
+namespace core.Features.SRTComercializadores.Commands.Delete;
+
+public class SRTComercializadorDeleteHandler : IRequestHandler<SRTComercializadorDeleteCommand, bool>
+{
+    private readonly IUnitOfWork unitOfWork;
+    private readonly IMapper mapper;
+
+    public SRTComercializadorDeleteHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    {
+        this.unitOfWork = unitOfWork;
+        this.mapper = mapper;
+    }
+
+    public async Task<bool> Handle(SRTComercializadorDeleteCommand request, CancellationToken cancellationToken)
+    {
+        var record = await unitOfWork.Repository<SRTComercializador>().GetFirstOrDefaultAsync(request.Id);
+        if (record == null)
+            throw new NotFoundException("No existe Comercializador");
+
+        unitOfWork.Repository<SRTComercializador>().Delete(record);
+        await unitOfWork.CommitAsync();
+
+        return true;
+    }
+}
