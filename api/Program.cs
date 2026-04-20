@@ -18,6 +18,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using padron.Services;
 using System.Text;
+using Microsoft.AspNetCore.Mvc.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -88,7 +89,17 @@ foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
 //AutoMapper
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MappingProfile>());
 
-builder.Services.AddControllers().AddNewtonsoftJson(); ;
+builder.Services.AddControllers(options =>
+{
+    if (builder.Environment.IsDevelopment())
+    {
+        options.Filters.Add(new AllowAnonymousFilter());
+    }
+    else
+    {
+        options.Filters.Add(new AuthorizeFilter(JwtBearerDefaults.AuthenticationScheme));
+    }
+}).AddNewtonsoftJson();
 builder.Services.AddEndpointsApiExplorer();
 
 //Swagger

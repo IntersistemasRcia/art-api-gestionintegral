@@ -139,6 +139,8 @@ public class MappingProfile : Profile
         CreateMap<RefPais, PaisVm>()
             .ForMember(s => s.Codigo, d => d.MapFrom(x => x.Interno));
 
+        CreateMap<SRTProvincia, SRTProvinciaVm>();
+
         CreateMap<AfiliadoDato, AfiliadoVm>();
 
         CreateMap<RefLocalidad, LocalidadVm>()
@@ -198,6 +200,8 @@ public class MappingProfile : Profile
             .ForMember(n => n.FechRecaudacion, x => x.MapFrom(s => DateTimeHelper.FromClarionDate(s.FechRecaudacion.Value)));
 
         CreateMap<SRTComercializadorAsociado, SRTComercializadorAsociadoResponse>();
+
+        CreateMap<SRTLocalidad, SRTLocalidadVm>();
 
         #endregion
 
