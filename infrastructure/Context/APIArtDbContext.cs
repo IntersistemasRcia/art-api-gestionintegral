@@ -6,7 +6,6 @@ using core.Models.FormulariosRGRL;
 using core.Models.SRT;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
-using System.Diagnostics;
 using System.Reflection;
 
 namespace core.Models;
@@ -5841,28 +5840,7 @@ public partial class APIArtDbContext : DbContext
             entity.Property(e => e.Valor)
                 .HasColumnType("numeric(7, 2)")
                 .HasColumnName("VALOR");
-        });
-
-        modelBuilder.Entity<SRTLocalidad>(entity =>
-        {
-            entity.HasKey(e => e.Interno);
-
-            entity.ToTable("SRTLocalidad");
-
-            entity.Property(e => e.Codigo)
-                .HasMaxLength(4)
-                .IsUnicode(false);
-            entity.Property(e => e.Nombre)
-                .HasMaxLength(47)
-                .IsUnicode(false);
-            entity.Property(e => e.NombreCompleto)
-                .HasMaxLength(59)
-                .IsUnicode(false);
-            entity.Property(e => e.NombreProvincia)
-                .HasMaxLength(9)
-                .IsUnicode(false);
-            entity.Property(e => e.ProvinciaDgi).HasColumnName("ProvinciaDGI");
-        });
+        });        
 
         modelBuilder.Entity<SrtlocalidadCodPostal>(entity =>
         {
