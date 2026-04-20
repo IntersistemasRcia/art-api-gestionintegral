@@ -57,7 +57,7 @@ public class SRTComercializadoresAsociadosController : BaseApiController
         return Ok(await _mediator.Send(command));
     }
 
-    [HttpPut("{id}/baja")]
+    [HttpPut("{id}/Baja")]
     [ProducesResponseType(typeof(SRTComercializadorAsociadoResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -67,7 +67,7 @@ public class SRTComercializadoresAsociadosController : BaseApiController
         return Ok(await _mediator.Send(command));
     }
 
-    [HttpPut("{id}/reactivar")]
+    [HttpPut("{id}/Reactivar")]
     [ProducesResponseType(typeof(SRTComercializadorAsociadoResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
