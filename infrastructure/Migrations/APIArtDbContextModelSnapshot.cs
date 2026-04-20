@@ -18,7 +18,7 @@ namespace core.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .UseCollation("Modern_Spanish_CI_AS")
-                .HasAnnotation("ProductVersion", "10.0.5")
+                .HasAnnotation("ProductVersion", "10.0.6")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -13063,6 +13063,57 @@ namespace core.Migrations
                     b.ToTable("Sistemas");
                 });
 
+            modelBuilder.Entity("core.Models.SrtLotesSiniestro", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<int?>("EnvioFecha")
+                        .HasColumnType("int");
+
+                    b.Property<byte?>("EnvioSecuencia")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("Estado")
+                        .HasMaxLength(1)
+                        .IsUnicode(false)
+                        .HasColumnType("char(1)")
+                        .IsFixedLength();
+
+                    b.Property<string>("MotivoBaja")
+                        .HasMaxLength(2)
+                        .HasColumnType("nvarchar(2)");
+
+                    b.Property<double?>("NroSiniestroBaja")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Registro")
+                        .HasMaxLength(1000)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<string>("RegistroTipo")
+                        .HasMaxLength(2)
+                        .IsUnicode(false)
+                        .HasColumnType("char(2)")
+                        .IsFixedLength();
+
+                    b.Property<double?>("SiniestroNro")
+                        .HasColumnType("float");
+
+                    b.Property<string>("TipoEnvio")
+                        .HasMaxLength(2)
+                        .HasColumnType("nvarchar(2)");
+
+                    b.HasKey("Interno")
+                        .HasName("SRTLS_PorInterno");
+
+                    b.ToTable("SRTLotesSiniestros", (string)null);
+                });
+
             modelBuilder.Entity("core.Models.Srtaseguradora", b =>
                 {
                     b.Property<int>("Interno")
@@ -14363,46 +14414,6 @@ namespace core.Migrations
                         .HasName("SRTLotVis_FixRelFec");
 
                     b.ToTable("SRTLoteVisitas_Fix_03_03_02", (string)null);
-                });
-
-            modelBuilder.Entity("core.Models.SrtlotesSiniestro", b =>
-                {
-                    b.Property<int>("Interno")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
-
-                    b.Property<int?>("EnvioFecha")
-                        .HasColumnType("int");
-
-                    b.Property<byte?>("EnvioSecuencia")
-                        .HasColumnType("tinyint");
-
-                    b.Property<string>("Estado")
-                        .HasMaxLength(1)
-                        .IsUnicode(false)
-                        .HasColumnType("char(1)")
-                        .IsFixedLength();
-
-                    b.Property<string>("Registro")
-                        .HasMaxLength(1000)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(1000)");
-
-                    b.Property<string>("RegistroTipo")
-                        .HasMaxLength(2)
-                        .IsUnicode(false)
-                        .HasColumnType("char(2)")
-                        .IsFixedLength();
-
-                    b.Property<double?>("SiniestroNro")
-                        .HasColumnType("float");
-
-                    b.HasKey("Interno")
-                        .HasName("SRTLS_PorInterno");
-
-                    b.ToTable("SRTLotesSiniestros", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.SrtmotivosBaja", b =>

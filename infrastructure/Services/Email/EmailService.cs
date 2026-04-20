@@ -27,7 +27,7 @@ public class EmailService : IEmailService
     {
         try
         {
-            _emailConfig = _config.GetSection(emailConfiguration).Get<EmailConfiguration>();
+            _emailConfig = (EmailConfiguration)_config.GetSection(emailConfiguration).GetSection("EmailConfiguration");
             var mailMessage = CreateEmailMessage(message);
 
             await SendAsync(mailMessage);
