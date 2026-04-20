@@ -575,7 +575,7 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<SrtloteVisitasFix030302> SrtloteVisitasFix030302s { get; set; }
 
-    public virtual DbSet<SrtlotesSiniestro> SrtlotesSiniestros { get; set; }
+    public virtual DbSet<SrtLotesSiniestro> SrtlotesSiniestros { get; set; }
 
     public virtual DbSet<SrtmotivosBaja> SrtmotivosBajas { get; set; }
 
@@ -6046,7 +6046,7 @@ public partial class APIArtDbContext : DbContext
             entity.Property(e => e.Viejo).IsUnicode(false);
         });
 
-        modelBuilder.Entity<SrtlotesSiniestro>(entity =>
+        modelBuilder.Entity<SrtLotesSiniestro>(entity =>
         {
             entity.HasKey(e => e.Interno).HasName("SRTLS_PorInterno");
 
