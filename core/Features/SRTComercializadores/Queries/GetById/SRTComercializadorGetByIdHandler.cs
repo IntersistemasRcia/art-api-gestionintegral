@@ -27,26 +27,7 @@ public class SRTComercializadorGetByIdHandler : IRequestHandler<SRTComercializad
             throw new NotFoundException("No se encontró SRTComercializador");
 
         record.TrimAllStrings();
-        var data = mapper.Map<SRTComercializadorVm>(record);
-
-        if (data.ReferenteDatosInterno > 0)
-        {
-            var referenteDato = await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(data.ReferenteDatosInterno.Value);
-            if (referenteDato != null)
-            {
-                referenteDato.TrimAllStrings();
-                data.ReferenteRazonSocial = referenteDato.RazonSocial;
-                data.ReferenteDomicilioCalle = referenteDato.DomicilioCalle;
-                data.ReferenteDomicilioNro = referenteDato.DomicilioNro;
-                data.ReferenteDomicilioPiso = referenteDato.DomicilioPiso;
-                data.ReferenteDomicilioDpto = referenteDato.DomicilioDpto;
-                data.ReferenteDomicilioEntreCalle1 = referenteDato.DomicilioEntreCalle1;
-                data.ReferenteDomicilioEntreCalle2 = referenteDato.DomicilioEntreCalle2;
-                data.ReferenteCodLocalidadSrt = referenteDato.CodLocalidadSrt;
-                data.ReferenteCodLocalidadPostal = referenteDato.CodLocalidadPostal;
-                data.ReferenteFechaNacimiento = DateTimeHelper.FromClarionDate(referenteDato.FechaNacimiento);
-            }
-        }
+        var data = mapper.Map<SRTComercializadorVm>(record);        
 
         var srtComercializador = (await unitOfWork.Repository<SRTComercializadorAsociado>().GetAllAsync(x => x.SRTComercializadorInterno == record.Interno)).RegistrosVigentesActivos();
         foreach (var comercializadorAsociado in srtComercializador)
@@ -61,7 +42,7 @@ public class SRTComercializadorGetByIdHandler : IRequestHandler<SRTComercializad
                         if (comercializadorGOrganizador != null)
                         {
                             comercializadorGOrganizador.TrimAllStrings();
-                            data.ComercializadoresAsociados.Add(new SRTComercializadorAsociadoVm
+                            data.ComercializadorAsociados.Add(new SRTComercializadorAsociadoVm
                             {
                                 AsociadoId = comercializadorAsociado.AsociadoId,
                                 Tipo = comercializadorAsociado.Tipo,
@@ -78,7 +59,7 @@ public class SRTComercializadorGetByIdHandler : IRequestHandler<SRTComercializad
                         if (comercializadorGrupo != null)
                         {
                             comercializadorGrupo.TrimAllStrings();
-                            data.ComercializadoresAsociados.Add(new SRTComercializadorAsociadoVm
+                            data.ComercializadorAsociados.Add(new SRTComercializadorAsociadoVm
                             {
                                 AsociadoId = comercializadorAsociado.AsociadoId,
                                 Tipo = comercializadorAsociado.Tipo,
@@ -92,7 +73,7 @@ public class SRTComercializadorGetByIdHandler : IRequestHandler<SRTComercializad
             }
             else
             {
-                data.ComercializadoresAsociados.Add(new SRTComercializadorAsociadoVm
+                data.ComercializadorAsociados.Add(new SRTComercializadorAsociadoVm
                 {
                     AsociadoId = 0,
                     Tipo = "Independiente",

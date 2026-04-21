@@ -8,10 +8,11 @@ internal class SRTComercializadorAsociadosCfg : IEntityTypeConfiguration<SRTCome
     public void Configure(EntityTypeBuilder<SRTComercializadorAsociado> builder)
     {
         builder.Property(e => e.Interno).HasColumnName("SRTComercializadorAsociadoInterno");
+        builder.Property(e => e.SRTComercializadorInterno).HasColumnName("SRTComercializadorInterno");
 
-        builder.HasOne(e => e.SRTComercializador)
-            .WithMany(e => e.Asociados)
-            .HasForeignKey(e => e.SRTComercializadorInterno)
-            .HasPrincipalKey(e => e.Interno);
+        //builder.HasOne(e => e.SRTComercializador)
+        //    .WithMany(e => e.ComercializadorAsociados)
+        //    .HasForeignKey(e => e.SRTComercializadorInterno)
+        //    .HasPrincipalKey(e => e.Interno);
     }
 }

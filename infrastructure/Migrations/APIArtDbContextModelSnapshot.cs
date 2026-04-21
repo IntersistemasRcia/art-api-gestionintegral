@@ -12385,7 +12385,8 @@ namespace core.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<int>("SRTComercializadorInterno")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("SRTComercializadorInterno");
 
                     b.Property<string>("Tipo")
                         .HasColumnType("nvarchar(max)");
@@ -32082,13 +32083,11 @@ namespace core.Migrations
 
             modelBuilder.Entity("core.Models.SRT.SRTComercializadorAsociado", b =>
                 {
-                    b.HasOne("core.Models.SRT.SRTComercializador", "SRTComercializador")
-                        .WithMany("Asociados")
+                    b.HasOne("core.Models.SRT.SRTComercializador", null)
+                        .WithMany("ComercializadorAsociados")
                         .HasForeignKey("SRTComercializadorInterno")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("SRTComercializador");
                 });
 
             modelBuilder.Entity("core.Models.SRT.SRTComercializadorOrganizador", b =>
@@ -32189,7 +32188,7 @@ namespace core.Migrations
 
             modelBuilder.Entity("core.Models.SRT.SRTComercializador", b =>
                 {
-                    b.Navigation("Asociados");
+                    b.Navigation("ComercializadorAsociados");
                 });
 #pragma warning restore 612, 618
         }

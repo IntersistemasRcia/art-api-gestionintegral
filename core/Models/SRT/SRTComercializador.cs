@@ -30,5 +30,5 @@ public class SRTComercializador : AuditableModel
 
     public double? ServiciosAdicionales { get; set; }
 
-    public List<SRTComercializadorAsociado>? Asociados { get; set; } = [];
+    public List<SRTComercializadorAsociado>? ComercializadorAsociados { get; set; } = [];
 }

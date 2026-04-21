@@ -186,8 +186,16 @@ public class MappingProfile : Profile
         CreateMap<VComercializador, SRTComercializadorVm>()            ;
 
         CreateMap<SRTComercializador, SRTComercializadorVm>()
-            .ForMember(n => n.ReferenteRazonSocial, x => x.MapFrom(s => s.ReferenteDatos.RazonSocial));            
-            //.ForMember(n => n.ReferenteDomicilioCalle, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.DomicilioCalle.Trim() : string.Empty));
+            .ForMember(n => n.ReferenteRazonSocial, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.RazonSocial : null))
+            .ForMember(n => n.ReferenteDomicilioCalle, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.DomicilioCalle : null))
+            .ForMember(n => n.ReferenteDomicilioNro, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.DomicilioNro : null))
+            .ForMember(n => n.ReferenteDomicilioPiso, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.DomicilioPiso : null))
+            .ForMember(n => n.ReferenteDomicilioDpto, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.DomicilioDpto : null))
+            .ForMember(n => n.ReferenteDomicilioEntreCalle1, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.DomicilioEntreCalle1 : null))
+            .ForMember(n => n.ReferenteDomicilioEntreCalle2, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.DomicilioEntreCalle2 : null))
+            .ForMember(n => n.ReferenteCodLocalidadSrt, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.CodLocalidadSrt : null))
+            .ForMember(n => n.ReferenteCodLocalidadPostal, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.CodLocalidadPostal : null))
+            .ForMember(n => n.ReferenteFechaNacimiento, x => x.MapFrom(s => s.ReferenteDatos != null ? DateTimeHelper.FromClarionDate(s.ReferenteDatos.FechaNacimiento) : null));
 
         CreateMap<SRTComercializadorGOrganizador, SRTComercializadorGOrganizadorVm>();
 
@@ -200,6 +208,8 @@ public class MappingProfile : Profile
             .ForMember(n => n.FechRecaudacion, x => x.MapFrom(s => DateTimeHelper.FromClarionDate(s.FechRecaudacion.Value)));
 
         CreateMap<SRTComercializadorAsociado, SRTComercializadorAsociadoResponse>();
+
+        CreateMap<SRTComercializadorAsociado, SRTComercializadorAsociadoVm>();
 
         CreateMap<SRTLocalidad, SRTLocalidadVm>();
 

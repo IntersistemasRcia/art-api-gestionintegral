@@ -52,7 +52,7 @@ public class SRTComercializadorVm
 
     public DateTime? ReferenteFechaNacimiento { get; set; }
 
-    public List<SRTComercializadorAsociadoVm> ComercializadoresAsociados { get; set; } = [];
+    public List<SRTComercializadorAsociadoVm> ComercializadorAsociados { get; set; } = [];
 }
 
 public class SRTComercializadorAsociadoVm

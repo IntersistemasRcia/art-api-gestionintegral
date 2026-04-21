@@ -40,7 +40,7 @@ public class SRTComercializadorCfg : IEntityTypeConfiguration<SRTComercializador
             .WithMany()
             .HasForeignKey(x => x.ReferenteDatosInterno);
 
-        builder.HasMany<SRTComercializadorAsociado>()
+        builder.HasMany(x => x.ComercializadorAsociados)
             .WithOne()
             .HasForeignKey(x => x.SRTComercializadorInterno)
             .HasPrincipalKey(x => x.Interno);

@@ -30,7 +30,10 @@ public class SRTPolizaAsignarComercializadorAsociadoHandler : IRequestHandler<SR
             var comercializadorAsociado = await _unitOfWork.Repository<SRTComercializadorAsociado>().GetFirstOrDefaultAsync(request.SRTComercializadorAsociadoInterno);
             if (comercializadorAsociado == null || comercializadorAsociado.FechaBaja != null || comercializadorAsociado.DeletedAt != null)
                 throw new BadRequestException("SRTComercializadorAsociado no encontrado");
-        }
+
+            if (comercializadorAsociado.SRTComercializadorInterno != entity.SRTComercializadorInterno)
+                throw new BadRequestException("El SRTComercializadorAsociado no pertenece al SRTComercializador de la póliza");
+        }        
 
         var historial = _mapper.Map<SRTPolizaHistorial>(entity);
         await _unitOfWork.Repository<SRTPolizaHistorial>().AddAsync(historial, false);
