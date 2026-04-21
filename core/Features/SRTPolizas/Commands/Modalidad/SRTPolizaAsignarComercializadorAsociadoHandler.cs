@@ -28,8 +28,13 @@ public class SRTPolizaAsignarComercializadorAsociadoHandler : IRequestHandler<SR
         if (request.SRTComercializadorAsociadoInterno > 0)
         {
             var comercializadorAsociado = await _unitOfWork.Repository<SRTComercializadorAsociado>().GetFirstOrDefaultAsync(request.SRTComercializadorAsociadoInterno);
-            if (comercializadorAsociado == null || comercializadorAsociado.FechaBaja != null || comercializadorAsociado.DeletedAt != null)
+            if (comercializadorAsociado == null)
                 throw new BadRequestException("SRTComercializadorAsociado no encontrado");
+
+            if (comercializadorAsociado.FechaBaja != null || comercializadorAsociado.DeletedAt != null)
+            {
+                throw new BadRequestException("SRTComercializadorAsociado con baja lógica");
+            }
 
             if (comercializadorAsociado.SRTComercializadorInterno != entity.SRTComercializadorInterno)
                 throw new BadRequestException("El SRTComercializadorAsociado no pertenece al SRTComercializador de la póliza");

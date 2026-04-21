@@ -65,14 +65,19 @@ public class SRTComercializadoresGetAllHandler : IRequestHandler<SRTComercializa
                 }
                 else
                 {
-                    item.ComercializadorAsociados.Add(new SRTComercializadorAsociadoVm
-                    {
-                        AsociadoId = 0,
-                        Tipo = "Independiente",
-                        Descripcion = string.Empty,
-                        Interno = 0
-                    });
+                    
                 }
+            }
+
+            if (item.ComercializadorAsociados.Count == 0)
+            {
+                item.ComercializadorAsociados.Add(new SRTComercializadorAsociadoVm
+                {
+                    AsociadoId = 0,
+                    Tipo = "Independiente",
+                    Descripcion = string.Empty,
+                    Interno = 0
+                });
             }
         }
 
