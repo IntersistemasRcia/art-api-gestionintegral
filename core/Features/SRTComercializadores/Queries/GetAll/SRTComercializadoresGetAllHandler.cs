@@ -25,7 +25,6 @@ public class SRTComercializadoresGetAllHandler : IRequestHandler<SRTComercializa
     public async Task<IReadOnlyList<SRTComercializadorVm>> Handle(SRTComercializadoresGetAllQuery request, CancellationToken cancellationToken)
     {
         var list = await unitOfWork.Repository<SRTComercializador>().GetAllAsync(new SRTComercializadoresSpec(request));
-
         var data = mapper.Map<IReadOnlyList<SRTComercializadorVm>>(list);
 
         foreach (var item in data)

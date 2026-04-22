@@ -1,11 +1,11 @@
 ﻿using core.Contracts;
 using core.Exceptions;
 using core.Helpers;
-using core.Models;
 using core.Models.SRT;
 using ArtApiGestionIntegral.core.Vms;
 using AutoMapper;
 using MediatR;
+using core.Features.SRTComercializadores.Specs;
 
 namespace core.Features.SRTComercializadores.Queries.GetById;
 
@@ -22,15 +22,15 @@ public class SRTComercializadorGetByIdHandler : IRequestHandler<SRTComercializad
 
     public async Task<SRTComercializadorVm> Handle(SRTComercializadorGetByIdQuery request, CancellationToken cancellationToken)
     {
-        var record = await unitOfWork.Repository<SRTComercializador>().GetFirstOrDefaultAsync(request.Id);
+        var record = await unitOfWork.Repository<SRTComercializador>().GetFirstOrDefaultAsync(new SRTComercializadoresSpec(request));
         if (record == null)
             throw new NotFoundException("No se encontró SRTComercializador");
 
         record.TrimAllStrings();
+        record.ComercializadorAsociados = record.ComercializadorAsociados.RegistrosVigentesActivos();
         var data = mapper.Map<SRTComercializadorVm>(record);        
 
-        var srtComercializador = (await unitOfWork.Repository<SRTComercializadorAsociado>().GetAllAsync(x => x.SRTComercializadorInterno == record.Interno)).RegistrosVigentesActivos();
-        foreach (var comercializadorAsociado in srtComercializador)
+        foreach (var comercializadorAsociado in data.ComercializadorAsociados)
         {
             if (comercializadorAsociado.AsociadoId > 0)
             {
@@ -38,17 +38,12 @@ public class SRTComercializadorGetByIdHandler : IRequestHandler<SRTComercializad
                 {
                     case "Organizador":
 
-                        var comercializadorGOrganizador = await unitOfWork.Repository<SRTComercializadorGOrganizador>().GetFirstOrDefaultAsync(comercializadorAsociado.AsociadoId);
-                        if (comercializadorGOrganizador != null)
+                        var comercializadorOrganizador = await unitOfWork.Repository<SRTComercializadorOrganizador>().GetFirstOrDefaultAsync(comercializadorAsociado.AsociadoId);
+                        if (comercializadorOrganizador != null)
                         {
-                            comercializadorGOrganizador.TrimAllStrings();
-                            data.ComercializadorAsociados.Add(new SRTComercializadorAsociadoVm
-                            {
-                                AsociadoId = comercializadorAsociado.AsociadoId,
-                                Tipo = comercializadorAsociado.Tipo,
-                                Descripcion = comercializadorGOrganizador.Descripcion,
-                                Interno = comercializadorGOrganizador.Interno
-                            });
+                            comercializadorOrganizador.TrimAllStrings();
+                            comercializadorAsociado.Descripcion = comercializadorOrganizador.Observaciones;
+                            comercializadorAsociado.Interno = comercializadorOrganizador.Interno;
                         }
 
                         break;
@@ -59,28 +54,27 @@ public class SRTComercializadorGetByIdHandler : IRequestHandler<SRTComercializad
                         if (comercializadorGrupo != null)
                         {
                             comercializadorGrupo.TrimAllStrings();
-                            data.ComercializadorAsociados.Add(new SRTComercializadorAsociadoVm
-                            {
-                                AsociadoId = comercializadorAsociado.AsociadoId,
-                                Tipo = comercializadorAsociado.Tipo,
-                                Descripcion = comercializadorGrupo.Descripcion,
-                                Interno = comercializadorGrupo.Interno
-                            });
+                            comercializadorAsociado.Descripcion = comercializadorGrupo.Descripcion;
+                            comercializadorAsociado.Interno = comercializadorGrupo.Interno;
                         }
                         break;
                 }
 
             }
             else
+            {                
+            }            
+        }
+
+        if (data.ComercializadorAsociados.Count == 0)
+        {
+            data.ComercializadorAsociados.Add(new SRTComercializadorAsociadoVm
             {
-                data.ComercializadorAsociados.Add(new SRTComercializadorAsociadoVm
-                {
-                    AsociadoId = 0,
-                    Tipo = "Independiente",
-                    Descripcion = string.Empty,
-                    Interno = 0
-                });
-            }
+                AsociadoId = 0,
+                Tipo = "Independiente",
+                Descripcion = string.Empty,
+                Interno = 0
+            });
         }
 
         return data;
