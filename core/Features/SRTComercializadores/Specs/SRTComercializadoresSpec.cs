@@ -32,7 +32,7 @@ public class SRTComercializadoresSpec : BaseSpecification<SRTComercializador>
 
     public SRTComercializadoresSpec(SRTComercializadorGetByIdQuery query) : base(x => x.Interno == query.Id)
     {
-        AddInclude(x => x.Include(y => y.ComercializadorAsociados)!);
+        AddInclude(x => x.Include(y => y.ComercializadorAsociados.RegistrosVigentesActivos())!);
         AddInclude(x => x.Include(y => y.ReferenteDatos)!);        
     }
 }
