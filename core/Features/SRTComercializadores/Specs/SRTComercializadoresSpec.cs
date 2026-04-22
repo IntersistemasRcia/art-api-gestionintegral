@@ -11,6 +11,7 @@ public class SRTComercializadoresSpec : BaseSpecification<SRTComercializador>
     public SRTComercializadoresSpec(SRTComercializadoresGetAllQuery query) : base()
     {
         AddInclude(x => x.Include(y => y.ComercializadorAsociados)!);
+        AddInclude(x => x.Include(y => y.ReferenteDatos)!);
         if (!string.IsNullOrEmpty(query.ComercializadoresOrganizadoresInternos))
         {
             query.ComercializadoresOrganizadoresInternos?.Split(',').ToList().ForEach(x =>
