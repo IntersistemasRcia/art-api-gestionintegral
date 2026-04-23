@@ -31,7 +31,7 @@ public class SRTComercializadoresGetAllHandler : IRequestHandler<SRTComercializa
         {
             item.TrimAllStrings();
 
-            foreach (var comercializadorAsociado in item.ComercializadorAsociados)
+            foreach (var comercializadorAsociado in item.ComercializadorAsociados.RegistrosVigentesActivos())
             {
                 if (comercializadorAsociado.AsociadoId > 0)
                 {

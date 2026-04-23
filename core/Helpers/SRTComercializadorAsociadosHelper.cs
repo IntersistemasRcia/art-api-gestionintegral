@@ -10,6 +10,11 @@ public static class SRTComercializadorAsociadosHelper
         return usuarioEmpresas.Where(x => x.FechaBaja == null && x.DeletedAt == null).ToList();
     }
 
+    public static List<SRTComercializadorAsociadoVm> RegistrosVigentesActivos(this IReadOnlyList<SRTComercializadorAsociadoVm> usuarioEmpresas)
+    {
+        return usuarioEmpresas.Where(x => x.FechaBaja == null && x.DeletedAt == null).ToList();
+    }
+
     public static List<SRTComercializadorAsociado> RegistrosActivos(this IReadOnlyList<SRTComercializadorAsociado> usuarioEmpresas)
     {
         return usuarioEmpresas.Where(x => x.DeletedAt == null).ToList();

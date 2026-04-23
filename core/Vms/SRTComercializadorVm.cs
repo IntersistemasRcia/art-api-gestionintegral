@@ -1,4 +1,6 @@
-﻿namespace ArtApiGestionIntegral.core.Vms;
+﻿using System.Text.Json.Serialization;
+
+namespace ArtApiGestionIntegral.core.Vms;
 
 public class SRTComercializadorVm
 {
@@ -64,4 +66,10 @@ public class SRTComercializadorAsociadoVm
     public string? Descripcion { get; set; }
 
     public int Interno { get; set; }
+
+    [JsonIgnore]
+    public DateTime? FechaBaja { get; set; }
+
+    [JsonIgnore]
+    public DateTime? DeletedAt { get; set; }
 }
