@@ -14,7 +14,7 @@ jobs:
     env:
       DOTNET_VERSION: '10.0.x'
       BUILD_CONFIGURATION: 'Release'
-      DOTNET_PROJECT: 'APIArt/ArtApiGestionIntegral.csproj'
+      DOTNET_PROJECT: 'api/api.csproj'
       BACKUP_SUBFOLDER: 'releases'
       KEEP_BACKUPS: '5'
     steps:

@@ -1,0 +1,13 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace core.Models;
+
+public partial class RefProvMonedum
+{
+    public int Interno { get; set; }
+
+    public string? Descripcion { get; set; }
+
+    public string? Observaciones { get; set; }
+}

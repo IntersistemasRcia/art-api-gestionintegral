@@ -1,0 +1,29 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace core.Models;
+
+public partial class SsnbienesUso
+{
+    public int Interno { get; set; }
+
+    public int? SsnpreConInterno { get; set; }
+
+    public int? SsnbiUsDeInterno { get; set; }
+
+    public decimal? VoantReexpresado { get; set; }
+
+    public decimal? Altas { get; set; }
+
+    public decimal? Bajas { get; set; }
+
+    public decimal? AaantReexpresadas { get; set; }
+
+    public decimal? DepsPeriodo { get; set; }
+
+    public decimal? DepsBajas { get; set; }
+
+    public string? DominioRodado { get; set; }
+
+    public int? SsnafeInterno { get; set; }
+}
