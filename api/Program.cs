@@ -95,10 +95,10 @@ builder.Services.AddControllers(options =>
     {
         options.Filters.Add(new AllowAnonymousFilter());
     }
-    else
-    {
-        options.Filters.Add(new AuthorizeFilter(JwtBearerDefaults.AuthenticationScheme));
-    }
+    //else
+    //{
+    //    options.Filters.Add(new AuthorizeFilter(JwtBearerDefaults.AuthenticationScheme));
+    //}
 }).AddNewtonsoftJson();
 builder.Services.AddEndpointsApiExplorer();
 
