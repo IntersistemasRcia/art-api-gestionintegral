@@ -18,8 +18,8 @@ public class EmpresasGetAllHandler(
     public async Task<IReadOnlyList<EmpresaConEstadisticasVm>> Handle(EmpresasGetAllQuery request, CancellationToken cancellationToken)
     {
         var list = await uow.Repository<ReferenteDato>().GetAllAsync(new EmpresaSpec(request));
-        if (list == null || !list.Any())
-            throw new NotFoundException("No se encontraron Empresas");
+        //if (list == null || !list.Any())
+        //    throw new NotFoundException("No se encontraron Empresas");
 
         List<EmpresaConEstadisticasVm> resultList = [];
         foreach (var item in list)
@@ -31,7 +31,7 @@ public class EmpresasGetAllHandler(
                 .ExecuteScalarAsync<int>(
                     "SELECT COUNT(1)" +
                     " FROM Usuarios" +
-                    " WHERE EmpresaId=@EmpresaId"
+                    " WHERE Id IN (SELECT UsuarioId FROM UsuariosEmpresas WHERE EmpresaId=@EmpresaId)"
                     , new { EmpresaId = result.Interno }
                 );
             var parEntValor = await uow.Connection.SQL(SqlInformation.ARTAuth)
