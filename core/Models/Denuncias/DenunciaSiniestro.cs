@@ -211,4 +211,10 @@ public partial class DenunciaSiniestro : AuditableModel
     public string? FormaIngreso { get; set; }
 
     public DateTime? DefuncionFecha { get; set; }
+
+    public DateTime? FechaAnulacion { get; set; }
+
+    public string? UsuarioAnulacion { get; set; }
+
+    public string? MotivoAnulacion { get; set; }    
 }
