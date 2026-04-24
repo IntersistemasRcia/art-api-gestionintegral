@@ -5,6 +5,7 @@ using core.Models.SRT;
 using ArtApiGestionIntegral.core.Vms;
 using AutoMapper;
 using MediatR;
+using core.Exceptions;
 
 namespace core.Features.SRTComercializadores.Commands.Create;
 
@@ -21,6 +22,22 @@ public class SRTComercializadorCreateHandler : IRequestHandler<SRTComercializado
 
     public async Task<SRTComercializadorVm> Handle(SRTComercializadorCreateCommand request, CancellationToken cancellationToken)
     {
+        foreach (var asociado in request.ComercializadorAsociados)
+        {
+            if (asociado.Tipo == "Grupo")
+            {
+                var grupo = await unitOfWork.Repository<SRTComercializadorGOrganizador>().GetFirstOrDefaultAsync(x => x.Interno == asociado.AsociadoId);
+                if (grupo == null)
+                    throw new BadRequestException($"No existe el SRTComercializadorGOrganizador con Interno {asociado.AsociadoId}.");
+            }
+            else if (asociado.Tipo == "Organizador")
+            {
+                var organizador = await unitOfWork.Repository<SRTComercializadorOrganizador>().GetFirstOrDefaultAsync(x => x.Interno == asociado.AsociadoId);
+                if (organizador == null)
+                    throw new BadRequestException($"No existe el SRTComercializadorOrganizador con Interno {asociado.AsociadoId}.");
+            }            
+        }
+
         var entity = mapper.Map<SRTComercializador>(request);
 
         var referenteDatos = await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == request.Cuil);
@@ -61,7 +78,7 @@ public class SRTComercializadorCreateHandler : IRequestHandler<SRTComercializado
         }
 
         entity.ReferenteDatosInterno = referenteDatos.Interno;
-
+       
         await unitOfWork.Repository<SRTComercializador>().AddAsync(entity);
 
         await unitOfWork.CommitAsync();

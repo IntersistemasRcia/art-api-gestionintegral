@@ -1,6 +1,7 @@
 ﻿using core.Models;
 using ArtApiGestionIntegral.core.Vms;
 using MediatR;
+using core.Features.SRTAsociados.Commands.Create;
 
 namespace core.Features.SRTComercializadores.Commands.Create;
 
@@ -30,7 +31,7 @@ public class SRTComercializadorCreateCommand : IRequest<SRTComercializadorVm>
 
     public double? ServiciosAdicionales { get; set; }
 
-    public int SRTComercializadorOrganizadorInterno { get; set; }
+    //public int SRTComercializadorOrganizadorInterno { get; set; }
 
     public string? RazonSocial { get; set; }
 
@@ -50,4 +51,5 @@ public class SRTComercializadorCreateCommand : IRequest<SRTComercializadorVm>
 
     public int CodPostal { get; set; }
 
+    public IReadOnlyList<SRTComercializadorAsociadosCreateCommand> ComercializadorAsociados { get; set; } = [];
 }
