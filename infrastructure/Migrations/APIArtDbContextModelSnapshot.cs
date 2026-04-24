@@ -4889,6 +4889,9 @@ namespace core.Migrations
                     b.Property<int?>("Fecha")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("FechaAnulacion")
+                        .HasColumnType("datetime2");
+
                     b.Property<int?>("FechaInasistencia")
                         .HasColumnType("int");
 
@@ -4942,6 +4945,9 @@ namespace core.Migrations
 
                     b.Property<double?>("IntercurrenciaNumeroAnterior")
                         .HasColumnType("float");
+
+                    b.Property<string>("MotivoAnulacion")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("NaturalezaLesion1")
                         .HasColumnType("int");
@@ -5087,6 +5093,9 @@ namespace core.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UsuarioAnulacion")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("ZonaCuerpo1")
