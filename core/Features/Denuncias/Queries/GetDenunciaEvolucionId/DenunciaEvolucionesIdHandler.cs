@@ -22,7 +22,7 @@ public class DenunciaEvolucionesIdHandler : IRequestHandler<DenunciaEvolucionesI
 
     public async Task<DenunciaInstanciaVm> Handle(DenunciaEvolucionesIdQuery request, CancellationToken cancellationToken)
     {
-        var denuncia = await unitOfWork.Repository<Denuncia>().GetFirstOrDefaultAsync(request.Denuncia);
+        var denuncia = await unitOfWork.Repository<Denuncia>().GetFirstOrDefaultAsync(x => x.DenunciaNro == request.Denuncia);
         if (denuncia == null)
         {
             throw new NotFoundException("No se encontró la denuncia");

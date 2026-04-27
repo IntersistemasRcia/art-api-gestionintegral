@@ -22,7 +22,7 @@ public class CreateDenunciaEvolucionHandler : IRequestHandler<CreateDenunciaEvol
     {
         try
         {
-            var denuncia = await unitOfWork.Repository<Denuncia>().GetFirstOrDefaultAsync(request.Denuncia);
+            var denuncia = await unitOfWork.Repository<Denuncia>().GetFirstOrDefaultAsync(x => x.DenunciaNro == request.Denuncia);
             if (denuncia == null)
             {
                 throw new BadRequestException($"No se encontró la denuncia con ID {request.Denuncia}");
