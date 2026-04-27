@@ -31,10 +31,7 @@ public class FormRGRLGetBySpecsHandler : IRequestHandler<FormRGRLGetBySpecsQuery
         request.PageSize = Math.Max(1, request.PageSize);
         var list = await unitOfWork.Repository<RespuestaFormulario>().GetAllAsync(new FormRGRLSpec(request));
 
-        if (list == null || !list.Any())
-            throw new NotFoundException("No se encontraron Formularios RGRL");
-
-        var data = mapper.Map<List<FormularioRGRLVm>>(list.OrderByDescending(x => x.CreacionFechaHora));
+        var data = mapper.Map<List<FormularioRGRLVm>>(list);
 
         return new Pagination<FormularioRGRLVm>
         {

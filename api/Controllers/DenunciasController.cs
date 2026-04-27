@@ -3,9 +3,13 @@ using core.Features.Denuncias.Commands.Create;
 using core.Features.Denuncias.Commands.Patch;
 using core.Features.Denuncias.Queries.GetAll;
 using core.Features.Denuncias.Queries.GetById;
+using core.Features.Denuncias.Queries.GetDenunciaEvolucionId;
+using core.Features.Denuncias.Queries.GetDenunciasEvoluciones;
 using core.Features.Denuncias.Commands.Update;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using core.Features.Denuncias.Commands.CreateDenunciaEvolucion;
+using ArtApiGestionIntegral.core.Vms;
 
 namespace api.Controllers;
 
@@ -35,13 +39,41 @@ public class DenunciasController : BaseApiController
     }
 
     [HttpPost]
-    [ProducesResponseType(typeof(IReadOnlyList<AfiliadoVm>), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(DenunciaVm), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<DenunciaVm>> CreateAsync([FromBody] DenunciaCreateCommand command)
     {
         var result = await _mediator.Send(command);
         return CreatedAtRoute("GetDenunciaById", new { id = result.Interno }, result);
-    }   
+    }
+
+    [ProducesResponseType(typeof(DenunciaInstanciaVm), StatusCodes.Status200OK)]
+    [HttpGet("{denunciaId}/Evoluciones/{id}", Name = "GetDenunciaEvolucionById")]
+    public async Task<IActionResult> GetDenunciaEvolucionByIdAsync(int denunciaId, int id)
+    {
+        var ret = await _mediator.Send(new DenunciaEvolucionesIdQuery(id, denunciaId));
+
+        return Ok(ret);
+    }
+
+    [ProducesResponseType(typeof(IReadOnlyList<DenunciaInstanciaVm>), StatusCodes.Status200OK)]
+    [HttpGet("{denunciaId}/Evoluciones")]
+    public async Task<IActionResult> GetDenunciaEvolucionesAsync(int denunciaId)
+    {
+        var ret = await _mediator.Send(new DenunciaEvolucionesQuery(denunciaId));
+
+        return Ok(ret);
+    }
+
+    [HttpPost("{id}/Evolucion")]
+    [ProducesResponseType(typeof(DenunciaVm), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<DenunciaVm>> CreateEvolucionAsync(int id, [FromBody] CreateDenunciaEvolucionCommand command)
+    {
+        command.Denuncia = id;
+        var result = await _mediator.Send(command);
+        return CreatedAtRoute("GetDenunciaEvolucionById", new { denunciaId = id, id = result.Interno }, result);
+    }
 
     [HttpPut("{id}")]
     public async Task<ActionResult<DenunciaVm>> UpdateAsync(int id, [FromBody] DenunciaUpdateCommand command)
