@@ -1,6 +1,7 @@
 ﻿using ArtApiGestionIntegral.core.Vms;
 using AutoMapper;
 using core.Features.Denuncias.Commands.Create;
+using core.Features.Denuncias.Commands.CreateDenunciaEvolucion;
 using core.Features.Denuncias.Commands.Patch;
 using core.Features.Denuncias.Commands.Update;
 using core.Features.FormulariosRAR.Commands.Create;
@@ -246,6 +247,9 @@ public class MappingProfile : Profile
         CreateMap<DenunciaUpdateCommand, Denuncia>();
 
         CreateMap<DenunciaPatchCommand, Denuncia>();
+
+        CreateMap<CreateDenunciaEvolucionCommand, DenunciaInstancia>()
+            .ForMember(d => d.TrasladoPrestadorCuit, x => x.MapFrom(s => s.TrasladoPrestadorCUIT));
 
         CreateMap<DenunciaInstanciaImagenCreateCommand, DenunciaInstanciaImagen>()
             .ForMember(s => s.Imagen, opt => opt.Ignore());

@@ -16,14 +16,7 @@ public class FormRGRLSpec : BaseSpecification<RespuestaFormulario>
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);
-        AddInclude(x => x.Include(x => x.Formulario)!);
-
-        // Implementación de paginación
-        Pagination = new ISpecification<RespuestaFormulario>.PaginationDetails
-        {
-            Skip = (query.PageIndex - 1) * query.PageSize,
-            Take = query.PageSize
-        };
+        AddInclude(x => x.Include(x => x.Formulario)!);        
 
         // Ordenamiento múltiple
         if (!string.IsNullOrWhiteSpace(query.OrderBy))
@@ -47,7 +40,7 @@ public class FormRGRLSpec : BaseSpecification<RespuestaFormulario>
                     nameof(RespuestaFormulario.FechaSrt) => x => x.FechaSrt,
                     nameof(RespuestaFormulario.CompletadoFechaHora) => x => x.CompletadoFechaHora,
                     nameof(RespuestaFormulario.InternoFormulario) => x => x.InternoFormulario,
-                    _ => null
+                    _ => x => x.Interno // Ordenamiento por defecto si el campo no coincide
                 };
 #pragma warning restore CS8600 // Converting null literal or possible null value to non-nullable type.
 
@@ -64,6 +57,13 @@ public class FormRGRLSpec : BaseSpecification<RespuestaFormulario>
             if (orderSet.Count > 0)
                 Order = orderSet;
         }
+
+        // Implementación de paginación
+        Pagination = new ISpecification<RespuestaFormulario>.PaginationDetails
+        {
+            Skip = (query.PageIndex - 1) * query.PageSize,
+            Take = query.PageSize
+        };
     }
 
     public FormRGRLSpec() : base()
