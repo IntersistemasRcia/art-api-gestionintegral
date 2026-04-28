@@ -1,3 +1,4 @@
+using core.Features.Denuncias.Queries.GetDenunciasEvoluciones;
 using core.Models.Denuncias;
 using core.Specification;
 using Microsoft.EntityFrameworkCore;
@@ -12,8 +13,9 @@ public class DenunciaInstanciasSpec : BaseSpecification<DenunciaInstancia>
         AddInclude(x => x.Include(x => x.DenunciaInstanciaImagenes)!);
     }
 
-    public DenunciaInstanciasSpec(int denunciaId, bool byDenuncia)
-        : base(x => x.Denuncia == denunciaId)
+    public DenunciaInstanciasSpec(DenunciaEvolucionesQuery query) : base(x => 
+    (x.Denuncia == query.DenunciaId) && (string.IsNullOrEmpty(query.Tipo) || x.TipoInstancia == query.Tipo)
+    )
     {
         AddInclude(x => x.Include(x => x.DenunciaInstanciaImagenes)!);
     }

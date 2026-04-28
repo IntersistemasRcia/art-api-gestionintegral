@@ -28,7 +28,7 @@ public class DenunciaEvolucionesHandler : IRequestHandler<DenunciaEvolucionesQue
             throw new NotFoundException("No se encontró la denuncia");
         }
 
-        var records = await unitOfWork.Repository<DenunciaInstancia>().GetAllAsync(new DenunciaInstanciasSpec(request.DenunciaId, true));
+        var records = await unitOfWork.Repository<DenunciaInstancia>().GetAllAsync(new DenunciaInstanciasSpec(request));
 
         foreach (var record in records)
         {

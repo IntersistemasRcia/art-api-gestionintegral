@@ -58,9 +58,10 @@ public class DenunciasController : BaseApiController
 
     [ProducesResponseType(typeof(IReadOnlyList<DenunciaInstanciaVm>), StatusCodes.Status200OK)]
     [HttpGet("{denunciaId}/Evoluciones")]
-    public async Task<IActionResult> GetDenunciaEvolucionesAsync(int denunciaId)
+    public async Task<IActionResult> GetDenunciaEvolucionesAsync(int denunciaId, [FromQuery] DenunciaEvolucionesQuery query)
     {
-        var ret = await _mediator.Send(new DenunciaEvolucionesQuery(denunciaId));
+        query.DenunciaId = denunciaId;
+        var ret = await _mediator.Send(query);
 
         return Ok(ret);
     }
