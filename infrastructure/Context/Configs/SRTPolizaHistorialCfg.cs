@@ -1,5 +1,4 @@
-﻿using ArtApiGestionIntegral.core.Vms;
-using core.Models.SRT;
+﻿using core.Models.SRT;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -11,7 +10,7 @@ public class SRTPolizaHistoralCfg : IEntityTypeConfiguration<SRTPolizaHistorial>
     {
         //builder.Property(e => e.Interno).HasColumnName("SRTPolizaHistorialInterno");
 
-        //builder.HasKey(e => e.Interno).HasName("SRTPolHis_PorSRTPolizaHistorialInterno");
+        builder.HasIndex(e => e.SRTPolizaInterno);
 
         //builder.ToTable("SRTPolizasHistorial");        
 
