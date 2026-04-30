@@ -4254,6 +4254,21 @@ namespace core.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(2000)");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DeletedObs")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("Denuncia")
                         .HasColumnType("int");
 
@@ -4403,6 +4418,12 @@ namespace core.Migrations
                         .HasMaxLength(10)
                         .IsUnicode(false)
                         .HasColumnType("varchar(10)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Interno")
                         .HasName("PorInternoDenunciaInstancia");
@@ -12981,6 +13002,8 @@ namespace core.Migrations
                         .HasColumnName("Vigencia_Hasta");
 
                     b.HasKey("Interno");
+
+                    b.HasIndex("SRTPolizaInterno");
 
                     b.ToTable("SRTPolizasHistorial");
                 });

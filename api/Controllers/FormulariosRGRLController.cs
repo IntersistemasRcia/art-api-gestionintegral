@@ -5,12 +5,13 @@ using core.Features.FormulariosRGRL.Commands.Delete;
 using core.Features.FormulariosRGRL.Commands.Patch;
 using core.Features.FormulariosRGRL.Commands.Update;
 using core.Features.FormulariosRGRL.Queries.GetAll;
-using core.Features.FormulariosRGRL.Queries.GetByCUIT;
 using core.Features.FormulariosRGRL.Queries.GetById;
 using MediatR;
 using Microsoft.AspNetCore.JsonPatch;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
+using core.Features.FormulariosRGRL.Queries.GetBySpecs.v0;
+using core.Features.FormulariosRGRL.Queries.GetBySpecs.v1;
 
 namespace api.Controllers;
 
@@ -23,16 +24,16 @@ public class FormulariosRGRLController : BaseApiController
         _mediator = mediator;
     }
 
-    //[HttpGet]
-    //public async Task<ActionResult<IReadOnlyList<FormularioRGRLVm>>> GetAllAsync()
-    //{
-    //    var ret = await _mediator.Send(new FormRGRLGetAllQuery());
-
-    //    return Ok(ret);
-    //}
-
     [HttpGet]
     public async Task<ActionResult<Pagination<FormularioRGRLVm>>> GetBySpecAsync([FromQuery] FormRGRLGetBySpecsQuery query)
+    {
+        var ret = await _mediator.Send(query);
+
+        return Ok(ret);
+    }
+
+    [HttpPost("GetBySpecs")]
+    public async Task<ActionResult<Pagination<FormularioRGRLVm>>> GetBySpecV1Async([FromBody] FormRGRLGetBySpecsV1Query query)
     {
         var ret = await _mediator.Send(query);
 

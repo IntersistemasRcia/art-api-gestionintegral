@@ -3,12 +3,11 @@ using core.Exceptions;
 using core.Models.FormulariosRAR;
 using core.Models.FormulariosRGRL;
 using core.Vms;
-using core.Features.FormulariosRGRL.Specs;
+using core.Features.FormulariosRGRL.Specs.v0;
 using AutoMapper;
 using MediatR;
 
-
-namespace core.Features.FormulariosRGRL.Queries.GetByCUIT;
+namespace core.Features.FormulariosRGRL.Queries.GetBySpecs.v0;
 
 public class FormRGRLGetBySpecsHandler : IRequestHandler<FormRGRLGetBySpecsQuery, Pagination<FormularioRGRLVm>>
 {

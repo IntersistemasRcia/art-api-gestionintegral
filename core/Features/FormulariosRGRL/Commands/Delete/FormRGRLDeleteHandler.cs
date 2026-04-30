@@ -1,7 +1,7 @@
 ﻿using core.Contracts;
 using core.Exceptions;
 using core.Models.FormulariosRGRL;
-using core.Features.FormulariosRGRL.Specs;
+using core.Features.FormulariosRGRL.Specs.v0;
 using MediatR;
 
 namespace core.Features.FormulariosRGRL.Commands.Delete;

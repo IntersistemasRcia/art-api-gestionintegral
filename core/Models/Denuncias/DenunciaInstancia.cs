@@ -2,7 +2,7 @@
 
 namespace core.Models.Denuncias;
 
-public partial class DenunciaInstancia : BaseModel
+public partial class DenunciaInstancia : AuditableModel
 {
     public int Denuncia { get; set; }
 

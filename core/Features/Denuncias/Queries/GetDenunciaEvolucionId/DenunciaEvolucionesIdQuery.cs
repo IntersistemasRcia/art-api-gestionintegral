@@ -5,12 +5,12 @@ namespace core.Features.Denuncias.Queries.GetDenunciaEvolucionId;
 
 public class DenunciaEvolucionesIdQuery : IRequest<DenunciaInstanciaVm>
 {
-    public int Denuncia { get; set; }
+    public int DenunciaNro { get; set; }
     public int Interno { get; set; }
 
-    public DenunciaEvolucionesIdQuery(int interno, int denuncia)
+    public DenunciaEvolucionesIdQuery(int interno, int denunciaNro)
     {
         Interno = interno;
-        Denuncia = denuncia;
+        DenunciaNro = denunciaNro;
     }
 }

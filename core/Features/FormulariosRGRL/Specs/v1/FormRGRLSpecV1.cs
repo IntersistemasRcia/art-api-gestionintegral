@@ -1,18 +1,16 @@
 ﻿using core.Contracts;
-using core.Models.FormulariosRAR;
 using core.Models.FormulariosRGRL;
 using core.Specification;
-using core.Features.FormulariosRGRL.Queries.GetByCUIT;
-using core.Features.FormulariosRGRL.Queries.GetById;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
+using core.Features.FormulariosRGRL.Queries.GetBySpecs.v1;
 
-namespace core.Features.FormulariosRGRL.Specs;
+namespace core.Features.FormulariosRGRL.Specs.v1;
 
-public class FormRGRLSpec : BaseSpecification<RespuestaFormulario>
+public class FormRGRLSpecV1 : BaseSpecification<RespuestaFormulario>
 {
-    public FormRGRLSpec(FormRGRLGetBySpecsQuery query) : base (x =>
-        !query.CUIT.HasValue || x.RefEstablecimiento!.ReferenteDatos!.CUIT == query.CUIT)
+    public FormRGRLSpecV1(FormRGRLGetBySpecsV1Query query) : base (x =>
+        query.RolName == "Administrador" || query.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno))
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);
@@ -64,23 +62,5 @@ public class FormRGRLSpec : BaseSpecification<RespuestaFormulario>
             Skip = (query.PageIndex - 1) * query.PageSize,
             Take = query.PageSize
         };
-    }
-
-    public FormRGRLSpec() : base()
-    {
-        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
-        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);
-        AddInclude(x => x.Include(x => x.Formulario)!);
-    }
-
-    public FormRGRLSpec(FormRGRLGetByIdQuery query) : base(x => x.Interno == query.Interno)
-    {
-        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
-        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);
-        AddInclude(x => x.Include(x => x.Formulario)!);
-        AddInclude(x => x.Include(x => x.RespuestasCuestionario!).ThenInclude(x => x.Cuestionario)!);
-        AddInclude(x => x.Include(x => x.RespuestasResponsable!));
-        AddInclude(x => x.Include(x => x.RespuestasContratista!));
-        AddInclude(x => x.Include(x => x.RespuestasGremio!));
-    }
+    }    
 }
