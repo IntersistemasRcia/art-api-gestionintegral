@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using core.Models.Common;
 
 namespace core.Models;
 
-public partial class AvisoObra
+public partial class AvisoObra : BaseModel
 {
-    public int Interno { get; set; }
-
     public double EmpleadorCuit { get; set; }
 
     public string EmpleadorRazonSocial { get; set; } = null!;
