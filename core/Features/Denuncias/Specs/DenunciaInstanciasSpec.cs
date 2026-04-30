@@ -14,7 +14,7 @@ public class DenunciaInstanciasSpec : BaseSpecification<DenunciaInstancia>
     }
 
     public DenunciaInstanciasSpec(DenunciaEvolucionesQuery query) : base(x => 
-    (x.Denuncia == query.DenunciaId) && 
+    (x.Denuncia == query.DenunciaNro) && 
     (string.IsNullOrEmpty(query.Tipo) || x.TipoInstancia == query.Tipo) &&
     ((string.IsNullOrEmpty(query.AutorizacionEstado) && query.AutorizacionEstado != "Todos") || x.AutorizacionEstado == AutorizacionEstado(query.AutorizacionEstado)) &&
     (query.VerTodas == true || query.CreatedBy.Contains(x.CreatedBy))

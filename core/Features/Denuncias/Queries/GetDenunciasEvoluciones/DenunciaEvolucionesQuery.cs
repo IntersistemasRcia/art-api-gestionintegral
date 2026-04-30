@@ -9,7 +9,7 @@ public class DenunciaEvolucionesQuery : IRequest<IReadOnlyList<DenunciaInstancia
 {
     [JsonIgnore]
     [BindNever]
-    public int DenunciaId { get; set; }
+    public int DenunciaNro { get; set; }
 
     public string? Tipo { get; set; }
 
