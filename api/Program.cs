@@ -19,6 +19,7 @@ using Microsoft.OpenApi;
 using padron.Services;
 using System.Text;
 using Microsoft.AspNetCore.Mvc.Authorization;
+using infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -160,6 +161,8 @@ builder.Services.AddTransient<IEmailService, EmailService>();
 //ARCA
 Environment.SetEnvironmentVariable("ARCA_FOLDER", builder.Configuration.GetSection("ARCA_Config:ARCA_FOLDER").Value);
 builder.Services.AddScoped<GetPersonaService>();
+
+builder.Services.AddScoped<IUsuarioService, UsuarioService>();
 
 var app = builder.Build();
 

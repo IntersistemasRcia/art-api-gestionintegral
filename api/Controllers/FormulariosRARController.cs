@@ -5,11 +5,12 @@ using core.Features.FormulariosRAR.Commands.Delete;
 using core.Features.FormulariosRAR.Commands.Patch;
 using core.Features.FormulariosRAR.Commands.Update;
 using core.Features.FormulariosRAR.Queries.GetAll;
-using core.Features.FormulariosRAR.Queries.GetByCUIT;
 using core.Features.FormulariosRAR.Queries.GetById;
 using MediatR;
 using Microsoft.AspNetCore.JsonPatch;
 using Microsoft.AspNetCore.Mvc;
+using core.Features.FormulariosRAR.Queries.GetBySpecs.v0;
+using core.Features.FormulariosRAR.Queries.GetBySpecs.v1;
 
 namespace api.Controllers;
 
@@ -31,7 +32,15 @@ public class FormulariosRARController : BaseApiController
     //}
 
     [HttpGet]
-    public async Task<ActionResult<Pagination<FormularioRARVm>>> GetBySpecsAsync([FromQuery]FormRARGetBySpecsQuery query)
+    public async Task<ActionResult<Pagination<FormularioRARVm>>> GetBySpecsAsync([FromQuery] FormRARGetBySpecsQuery query)
+    {
+        var ret = await _mediator.Send(query);
+
+        return Ok(ret);
+    } 
+   
+    [HttpPost("GetBySpecs")]
+    public async Task<ActionResult<Pagination<FormularioRARVm>>> GetBySpecsV1Async([FromBody] FormRARGetBySpecsV1Query query)
     {
         var ret = await _mediator.Send(query);
 

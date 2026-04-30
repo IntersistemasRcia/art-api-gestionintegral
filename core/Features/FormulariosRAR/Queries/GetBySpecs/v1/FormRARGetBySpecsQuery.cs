@@ -1,16 +1,18 @@
 ﻿using core.Contracts;
 using core.Vms;
 using MediatR;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using System.Text.Json.Serialization;
 
-namespace core.Features.FormulariosRAR.Queries.GetByCUIT;
+namespace core.Features.FormulariosRAR.Queries.GetBySpecs.v1;
 
-public class FormRARGetBySpecsQuery : IRequest<Pagination<FormularioRARVm>>, IPagination
+public class FormRARGetBySpecsV1Query : IRequest<Pagination<FormularioRARVm>>, IPagination
 {
-    public FormRARGetBySpecsQuery()
+    public FormRARGetBySpecsV1Query()
     {
     }    
 
-    public double? CUIT { get; set; }
+    public List<int>? EmpresasId { get; set; }
 
     public DateTime? FechaPresentacion { get; set; }
 
@@ -22,4 +24,8 @@ public class FormRARGetBySpecsQuery : IRequest<Pagination<FormularioRARVm>>, IPa
 
     // Order
     public string? OrderBy { get; set; }
+
+    [JsonIgnore]
+    [BindNever]
+    public string? RolName { get; set; }
 }

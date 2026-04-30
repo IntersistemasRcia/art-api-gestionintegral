@@ -1,28 +1,21 @@
 ﻿using core.Contracts;
 using core.Models.FormulariosRAR;
 using core.Specification;
-using core.Features.FormulariosRAR.Queries.GetByCUIT;
-using core.Features.FormulariosRAR.Queries.GetById;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
+using core.Features.FormulariosRAR.Queries.GetBySpecs.v1;
 
-namespace core.Features.FormulariosRAR.Specs;
+namespace core.Features.FormulariosRAR.Specs.v1;
 
-public class FormRARSpec : BaseSpecification<FormularioRAR>
+public class FormRARSpecV1 : BaseSpecification<FormularioRAR>
 {
-    public FormRARSpec(FormRARGetBySpecsQuery query) : base(x =>
-        (!query.CUIT.HasValue || x.RefEstablecimiento!.ReferenteDatos!.CUIT == query.CUIT)
+    public FormRARSpecV1(FormRARGetBySpecsV1Query query) : base(x =>
+        (query.RolName == "Administrador" || query.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno))
         && (!query.FechaPresentacion.HasValue || x.FechaPresentacion == query.FechaPresentacion.Value)
         && (!query.RefEstablecimientoId.HasValue || x.InternoEstablecimiento == query.RefEstablecimientoId.Value))
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!.ThenInclude(x => x.RefEmpleador));
-        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);
-
-        Pagination = new ISpecification<FormularioRAR>.PaginationDetails
-        {
-            Skip = (query.PageIndex - 1) * query.PageSize,
-            Take = query.PageSize
-        };
+        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);        
 
         // Ordenamiento múltiple
         if (!string.IsNullOrWhiteSpace(query.OrderBy))
@@ -64,18 +57,24 @@ public class FormRARSpec : BaseSpecification<FormularioRAR>
             if (orderSet.Count > 0)
                 Order = orderSet;
         }
+
+        Pagination = new ISpecification<FormularioRAR>.PaginationDetails
+        {
+            Skip = (query.PageIndex - 1) * query.PageSize,
+            Take = query.PageSize
+        };
     }
 
-    public FormRARSpec() : base()
+    public FormRARSpecV1() : base()
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);
     }
 
-    public FormRARSpec(FormRARGetByIdQuery query) : base(x => x.Interno == query.Interno)
-    {
-        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!.ThenInclude(x => x.RefEmpleador)!);
-        AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);
-        AddInclude(x => x.Include(x => x.FormularioRARDetalle)!.ThenInclude(x => x.RefAgenteCausante)!);
-    }
+    //public FormRARSpecV1(FormRARGetByIdQuery query) : base(x => x.Interno == query.Interno)
+    //{
+    //    AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!.ThenInclude(x => x.RefEmpleador)!);
+    //    AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);
+    //    AddInclude(x => x.Include(x => x.FormularioRARDetalle)!.ThenInclude(x => x.RefAgenteCausante)!);
+    //}
 }

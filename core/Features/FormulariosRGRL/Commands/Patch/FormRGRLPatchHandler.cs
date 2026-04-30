@@ -4,7 +4,7 @@ using core.Models;
 using core.Models.FormulariosRGRL;
 using core.Vms;
 using core.Features.FormulariosRGRL.Queries.GetById;
-using core.Features.FormulariosRGRL.Specs;
+using core.Features.FormulariosRGRL.Specs.v0;
 using AutoMapper;
 using MediatR;
 

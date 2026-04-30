@@ -2,7 +2,7 @@
 using core.Vms;
 using MediatR;
 
-namespace core.Features.FormulariosRGRL.Queries.GetByCUIT;
+namespace core.Features.FormulariosRGRL.Queries.GetBySpecs.v0;
 
 public class FormRGRLGetBySpecsQuery : IRequest<Pagination<FormularioRGRLVm>>, IPagination
 {

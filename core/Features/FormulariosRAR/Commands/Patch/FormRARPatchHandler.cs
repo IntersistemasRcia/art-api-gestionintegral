@@ -4,7 +4,7 @@ using core.Models;
 using core.Models.FormulariosRAR;
 using core.Vms;
 using core.Features.FormulariosRAR.Queries.GetById;
-using core.Features.FormulariosRAR.Specs;
+using core.Features.FormulariosRAR.Specs.v0;
 using AutoMapper;
 using MediatR;
 

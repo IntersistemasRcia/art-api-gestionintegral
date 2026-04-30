@@ -2,12 +2,11 @@
 using core.Exceptions;
 using core.Models.FormulariosRAR;
 using core.Vms;
-using core.Features.FormulariosRAR.Specs;
+using core.Features.FormulariosRAR.Specs.v0;
 using AutoMapper;
 using MediatR;
 
-
-namespace core.Features.FormulariosRAR.Queries.GetByCUIT;
+namespace core.Features.FormulariosRAR.Queries.GetBySpecs.v0;
 
 public class ForRARGetBySpecsHandler : IRequestHandler<FormRARGetBySpecsQuery, Pagination<FormularioRARVm>>
 {
