@@ -279,6 +279,20 @@ public class MappingProfile : Profile
 
         CreateMap<SRTComercializadorAsociadosUpdateCommand, SRTComercializadorAsociado>();
 
+        CreateMap<AvisoObra, AvisoObraVm>()
+            .ForMember(d => d.EmpleadorCUIT, x => x.MapFrom(s => s.EmpleadorCuit));
+
+        CreateMap<VAvisoObraUltimo, AvisoObraVm>()
+            .ForMember(d => d.EmpleadorCUIT, x => x.MapFrom(s => s.EmpleadorCuit));
+
+        CreateMap<core.Features.AvisosObra.Commands.Create.AvisoObraCreateCommand, AvisoObra>()
+            .ForMember(d => d.Interno, x => x.Ignore())
+            .ForMember(d => d.EmpleadorCuit, x => x.MapFrom(s => s.EmpleadorCUIT));
+
+        CreateMap<core.Features.AvisosObra.Commands.Update.AvisoObraUpdateCommand, AvisoObra>()
+            .ForMember(d => d.Interno, x => x.Ignore())
+            .ForMember(d => d.EmpleadorCuit, x => x.MapFrom(s => s.EmpleadorCUIT));
+
         #endregion
 
         CreateMap<EstablecimientoUpdateVms, RefEstablecimiento>()
