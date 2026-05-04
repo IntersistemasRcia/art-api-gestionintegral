@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using core.Models.Common;
 
 namespace core.Models;
 
-public partial class SvccPresentacion
+public partial class SvccPresentacion : BaseModel
 {
-    public int Interno { get; set; }
-
     public double? EmpleadorCuit { get; set; }
 
     public int? IdPresentacion { get; set; }

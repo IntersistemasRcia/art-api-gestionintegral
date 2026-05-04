@@ -279,6 +279,91 @@ public class MappingProfile : Profile
 
         CreateMap<SRTComercializadorAsociadosUpdateCommand, SRTComercializadorAsociado>();
 
+        CreateMap<AvisoObra, AvisoObraVm>()
+            .ForMember(d => d.EmpleadorCUIT, x => x.MapFrom(s => s.EmpleadorCuit));
+
+        CreateMap<VAvisoObraUltimo, AvisoObraVm>()
+            .ForMember(d => d.EmpleadorCUIT, x => x.MapFrom(s => s.EmpleadorCuit));
+
+        CreateMap<core.Features.AvisosObra.Commands.Create.AvisoObraCreateCommand, AvisoObra>()
+            .ForMember(d => d.Interno, x => x.Ignore())
+            .ForMember(d => d.EmpleadorCuit, x => x.MapFrom(s => s.EmpleadorCUIT));
+
+        CreateMap<core.Features.AvisosObra.Commands.Update.AvisoObraUpdateCommand, AvisoObra>()
+            .ForMember(d => d.Interno, x => x.Ignore())
+            .ForMember(d => d.EmpleadorCuit, x => x.MapFrom(s => s.EmpleadorCUIT));
+
+        CreateMap<SvccEmpresaTercerizadum, EmpresaTercerizadaVm>()
+            .ForMember(d => d.EmpleadorCUIT, x => x.MapFrom(s => s.EmpleadorCuit))
+            .ForMember(d => d.CUIT, x => x.MapFrom(s => s.Cuit))
+            .ForMember(d => d.CIIU, x => x.MapFrom(s => s.Ciiu));
+
+        CreateMap<SvccEstablecimientoDeclarado, EstablecimientoDeclaradoVm>()
+            .ForMember(d => d.EmpleadorCUIT, x => x.MapFrom(s => s.EmpleadorCuit));
+
+        CreateMap<SvccPuesto, PuestoVm>();
+
+        CreateMap<SvccSector, SectorVm>();
+
+        CreateMap<SvccResponsable, ResponsableVm>();
+
+        CreateMap<SvccContratistum, ContratistaVm>()
+            .ForMember(d => d.CUIT, x => x.MapFrom(s => s.Cuit))
+            .ForMember(d => d.CIIU, x => x.MapFrom(s => s.Ciiu));
+
+        CreateMap<SvccPresentacion, PresentacionVm>();
+
+        CreateMap<SvccSustancium, SustanciaVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+
+        CreateMap<SvccUtilizacion, UtilizacionVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+
+        CreateMap<SvccPuestoAfectado, PuestoAfectadoVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+
+        CreateMap<SvccMedidaPreventiva, MedidaPreventivaVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+
+        CreateMap<SvccElementoProteccion, ElementoProteccionVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+
+        CreateMap<SvccEquipoRadiologico, EquipoRadiologicoVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+
+        CreateMap<SvccDosimetrium, DosimetriaVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+
+        CreateMap<SvccResponsableUso, ResponsableUsoVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+
+        CreateMap<SvccResponsableInstalacion, ResponsableInstalacionVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+
+        CreateMap<SvccEncargadoProteccion, EncargadoProteccionVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+
+        CreateMap<SvccProveedor, ProveedorVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+
+        CreateMap<SvccComprador, CompradorVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+
+        CreateMap<SvccEstudioAmbiental, EstudioAmbientalVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+
+        CreateMap<SvccEstudioBiologico, EstudioBiologicoVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+
+        CreateMap<SvccTrabajador, TrabajadorVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+
+        CreateMap<SvccActividad, ActividadVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+
+        CreateMap<SvccExamenMedico, ExamenMedicoVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+
         #endregion
 
         CreateMap<EstablecimientoUpdateVms, RefEstablecimiento>()
