@@ -1,6 +1,0 @@
-@APIArt_HostAddress = http://localhost:5005
-
-GET {{APIArt_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

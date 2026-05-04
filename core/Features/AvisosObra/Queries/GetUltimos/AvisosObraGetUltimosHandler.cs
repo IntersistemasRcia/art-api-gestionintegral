@@ -41,7 +41,7 @@ public class AvisosObraGetUltimosHandler : IRequestHandler<AvisosObraGetUltimosQ
         
             specification.Pagination = new()
             {
-                Skip = request.PageIndex * request.PageSize,
+                Skip = (request.PageIndex - 1) * request.PageSize,
                 Take = request.PageSize
             };
 
