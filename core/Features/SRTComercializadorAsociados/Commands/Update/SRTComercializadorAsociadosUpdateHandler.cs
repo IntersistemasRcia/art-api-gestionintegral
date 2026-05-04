@@ -23,7 +23,7 @@ public class SRTComercializadorAsociadosUpdateHandler : IRequestHandler<SRTComer
         if (entity == null)
             throw new NotFoundException($"No existe la asociación con Interno {request.Id}.");
 
-        var usadaEnPolizas = await unitOfWork.Repository<SRTPoliza>().CountAsync(p => p.SRTComercializadorInterno == entity.Interno);
+        var usadaEnPolizas = await unitOfWork.Repository<SRTPoliza>().CountAsync(p => p.SRTComercializadorAsociadoInterno == entity.Interno);
         if (usadaEnPolizas > 0)
             throw new BadRequestException("No se puede modificar la asociación porque fue utilizada en pólizas.");
 
