@@ -1,17 +1,16 @@
+using core.Contracts;
 using core.Vms;
 using MediatR;
 
 namespace core.Features.AvisosObra.Queries.GetUltimos;
 
-public class AvisosObraGetUltimosQuery : IRequest<IReadOnlyList<AvisoObraVm>>
+public class AvisosObraGetUltimosQuery : IRequest<IReadOnlyList<AvisoObraVm>>, IPagination
 {
-    public double Cuit { get; set; }
+    public double[] Cuits { get; set; } = [];
 
     public short? ObraNumero { get; set; }
 
     public int? ObraSecuencia { get; set; }
-
-    public int? Skip { get; set; }
-
-    public int? Take { get; set; }
+    public int PageIndex { get; set; } = IPagination.DefaultPageIndex;
+    public int PageSize { get; set; } = IPagination.DefaultPageSize;
 }

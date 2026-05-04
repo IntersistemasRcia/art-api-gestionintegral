@@ -35,15 +35,19 @@ public class AvisoObraController : BaseApiController
         return Ok(result);
     }
 
-    [HttpGet("ultimos")]
+    [HttpPost("ultimos")]
     [ProducesResponseType(typeof(IReadOnlyList<AvisoObraVm>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> GetUltimosAsync([FromQuery] AvisosObraGetUltimosQuery query)
+    public async Task<IActionResult> GetUltimosAsync([FromBody] AvisosObraGetUltimosQuery query)
     {
-        if (query.Cuit <= 0)
-            query.Cuit = GetCuitFromClaims();
+        if (query.Cuits is null || query.Cuits.Length == 0)
+        {
+            var cuit = GetCuitFromClaims();
+            if (cuit > 0)
+                query.Cuits = [cuit];
+        }
 
-        if (query.Cuit <= 0)
+        if (query.Cuits is null || query.Cuits.Length == 0 || query.Cuits.Any(c => c <= 0))
             return BadRequest("CUIT inválido o no provisto");
 
         var result = await _mediator.Send(query);
