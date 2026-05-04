@@ -22,7 +22,8 @@ public class AvisosObraGetUltimosHandler : IRequestHandler<AvisosObraGetUltimosQ
 
     public async Task<IReadOnlyList<AvisoObraVm>> Handle(AvisosObraGetUltimosQuery request, CancellationToken cancellationToken)
     {
-        Expression<Func<VAvisoObraUltimo, bool>> criteria = x => x.EmpleadorCuit == request.Cuit;
+        var cuits = request.Cuits ?? [];
+        Expression<Func<VAvisoObraUltimo, bool>> criteria = x => cuits.Contains(x.EmpleadorCuit);
 
         if (request.ObraNumero.HasValue)
         {
@@ -37,15 +38,12 @@ public class AvisosObraGetUltimosHandler : IRequestHandler<AvisosObraGetUltimosQ
         }
 
         var specification = new BaseSpecification<VAvisoObraUltimo>(criteria);
-
-        if (request.Skip.HasValue || request.Take.HasValue)
-        {
+        
             specification.Pagination = new()
             {
-                Skip = request.Skip ?? 0,
-                Take = request.Take ?? 100
+                Skip = request.PageIndex * request.PageSize,
+                Take = request.PageSize
             };
-        }
 
         var list = await _unitOfWork.Repository<VAvisoObraUltimo>().GetAllAsync(specification);
 
