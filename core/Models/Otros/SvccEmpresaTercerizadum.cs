@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using core.Models.Common;
 
 namespace core.Models;
 
-public partial class SvccEmpresaTercerizadum
+public partial class SvccEmpresaTercerizadum : BaseModel
 {
-    public int Interno { get; set; }
-
     public double? EmpleadorCuit { get; set; }
 
     public int? IdEmpresaTercerizada { get; set; }

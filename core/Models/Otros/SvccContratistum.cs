@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using core.Models.Common;
 
 namespace core.Models;
 
-public partial class SvccContratistum
+public partial class SvccContratistum : BaseModel
 {
-    public int Interno { get; set; }
-
     public int? EstablecimientoDeclaradoInterno { get; set; }
 
     public int? IdContratista { get; set; }

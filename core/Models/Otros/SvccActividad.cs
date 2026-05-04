@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using core.Models.Common;
 
 namespace core.Models;
 
-public partial class SvccActividad
+public partial class SvccActividad : BaseModel
 {
-    public int Interno { get; set; }
-
     public int? TrabajadorInterno { get; set; }
 
     public int? PuestoInterno { get; set; }
@@ -31,3 +30,5 @@ public partial class SvccActividad
 
     public DateOnly? FechaInsert { get; set; }
 }
+
+

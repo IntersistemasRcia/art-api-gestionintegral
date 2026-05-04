@@ -26,4 +26,8 @@
     <ProjectReference Include="..\core\core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="core\Migrations\" />
+  </ItemGroup>
+
 </Project>
