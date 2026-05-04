@@ -26,9 +26,9 @@ public class SRTComercializadorAsociadosBajaHandler : IRequestHandler<SRTComerci
         if (entity.FechaBaja != null)
             throw new BadRequestException("La asociación ya se encuentra dada de baja.");
 
-        var usadaEnPolizas = await unitOfWork.Repository<SRTPoliza>().CountAsync(p => p.SRTComercializadorInterno == entity.Interno);
+        var usadaEnPolizas = await unitOfWork.Repository<SRTPoliza>().CountAsync(p => p.SRTComercializadorAsociadoInterno == entity.Interno);
         if (usadaEnPolizas > 0)
-            throw new BadRequestException("No se puede dar de baja la asociación porque fue utilizada en pólizas.");
+            throw new BadRequestException("No se puede modificar o eliminar esta asociación porque ya está siendo utilizada en una Póliza");
 
         entity.FechaBaja = DateTime.Now;
 
