@@ -10749,6 +10749,18 @@ public partial class APIArtDbContext : DbContext
 
             entity.Property(e => e.EmpleadorCuit).HasColumnName("EmpleadorCUIT");
             entity.Property(e => e.Observaciones).IsUnicode(false);
+            entity.Property(e => e.PresentacionFecha)
+                .HasConversion(
+                    v => v.HasValue ? v.Value.ToDateTime(TimeOnly.MinValue) : (DateTime?)null,
+                    v => v.HasValue ? DateOnly.FromDateTime(v.Value) : (DateOnly?)null);
+            entity.Property(e => e.ConsolidacionFecha)
+                .HasConversion(
+                    v => v.HasValue ? v.Value.ToDateTime(TimeOnly.MinValue) : (DateTime?)null,
+                    v => v.HasValue ? DateOnly.FromDateTime(v.Value) : (DateOnly?)null);
+            entity.Property(e => e.FechaInsert)
+                .HasConversion(
+                    v => v.HasValue ? v.Value.ToDateTime(TimeOnly.MinValue) : (DateTime?)null,
+                    v => v.HasValue ? DateOnly.FromDateTime(v.Value) : (DateOnly?)null);
         });
 
         modelBuilder.Entity<SvccPresentacion202503281516>(entity =>

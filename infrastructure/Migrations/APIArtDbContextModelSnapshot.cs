@@ -23454,15 +23454,15 @@ namespace core.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
 
-                    b.Property<DateOnly?>("ConsolidacionFecha")
-                        .HasColumnType("date");
+                    b.Property<DateTime?>("ConsolidacionFecha")
+                        .HasColumnType("datetime2");
 
                     b.Property<double?>("EmpleadorCuit")
                         .HasColumnType("float")
                         .HasColumnName("EmpleadorCUIT");
 
-                    b.Property<DateOnly?>("FechaInsert")
-                        .HasColumnType("date");
+                    b.Property<DateTime?>("FechaInsert")
+                        .HasColumnType("datetime2");
 
                     b.Property<int?>("IdMotivo")
                         .HasColumnType("int");
@@ -23480,8 +23480,8 @@ namespace core.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(max)");
 
-                    b.Property<DateOnly?>("PresentacionFecha")
-                        .HasColumnType("date");
+                    b.Property<DateTime?>("PresentacionFecha")
+                        .HasColumnType("datetime2");
 
                     b.Property<int?>("Version")
                         .HasColumnType("int");

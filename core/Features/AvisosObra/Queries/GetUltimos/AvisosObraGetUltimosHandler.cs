@@ -1,9 +1,12 @@
 using AutoMapper;
 using core.Contracts;
+using core.Exceptions;
 using core.Helpers;
 using core.Models;
+using core.Models.ARTAuth;
 using core.Specification;
 using core.Vms;
+using Dapper;
 using MediatR;
 using System.Linq.Expressions;
 
@@ -13,37 +16,57 @@ public class AvisosObraGetUltimosHandler : IRequestHandler<AvisosObraGetUltimosQ
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
+    private readonly IUsuarioService _usuarioService;
 
-    public AvisosObraGetUltimosHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public AvisosObraGetUltimosHandler(IUnitOfWork unitOfWork, IMapper mapper, IUsuarioService usuarioService)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _usuarioService = usuarioService;
     }
 
     public async Task<IReadOnlyList<AvisoObraVm>> Handle(AvisosObraGetUltimosQuery request, CancellationToken cancellationToken)
     {
+        Expression<Func<VAvisoObraUltimo, bool>>? criteria = null;
         var cuits = request.Cuits ?? [];
-        Expression<Func<VAvisoObraUltimo, bool>> criteria = x => cuits.Contains(x.EmpleadorCuit);
+        if (cuits.Length == 0)
+        {
+            var role = _usuarioService.GetRolName();
+            if (role != "Administrador")
+            {
+                throw new BadRequestException("El campo Cuits es requerido para usuarios no administradores.");
+            }
+        }
+        else
+        {
+            criteria = x => cuits.Contains(x.EmpleadorCuit);
+        }
 
-        if (request.ObraNumero.HasValue)
+        if (request.ObraNumero.HasValue && request.ObraNumero.Value > 0)
         {
             var obraNumero = request.ObraNumero.Value;
-            criteria = criteria.And(x => x.ObraNumero == obraNumero);
+            criteria = criteria == null 
+                ? x => x.ObraNumero == obraNumero 
+                : criteria.And(x => x.ObraNumero == obraNumero);
         }
 
-        if (request.ObraSecuencia.HasValue)
+        if (request.ObraSecuencia.HasValue && request.ObraSecuencia.Value > 0)
         {
             var obraSecuencia = request.ObraSecuencia.Value;
-            criteria = criteria.And(x => x.ObraSecuencia == obraSecuencia);
+            criteria = criteria == null 
+                ? x => x.ObraSecuencia == obraSecuencia 
+                : criteria.And(x => x.ObraSecuencia == obraSecuencia);
         }
 
-        var specification = new BaseSpecification<VAvisoObraUltimo>(criteria);
-        
-            specification.Pagination = new()
-            {
-                Skip = (request.PageIndex - 1) * request.PageSize,
-                Take = request.PageSize
-            };
+        var specification = criteria == null 
+            ? new BaseSpecification<VAvisoObraUltimo>() 
+            : new BaseSpecification<VAvisoObraUltimo>(criteria);
+
+        specification.Pagination = new()
+        {
+            Skip = (request.PageIndex - 1) * request.PageSize,
+            Take = request.PageSize
+        };
 
         var list = await _unitOfWork.Repository<VAvisoObraUltimo>().GetAllAsync(specification);
 

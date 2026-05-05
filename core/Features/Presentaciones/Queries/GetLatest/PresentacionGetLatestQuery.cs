@@ -3,11 +3,11 @@ using MediatR;
 
 namespace core.Features.Presentaciones.Queries.GetLatest;
 
-public class PresentacionGetLatestQuery : IRequest<PresentacionVm?>
+public class PresentacionGetLatestQuery : IRequest<IReadOnlyList<PresentacionVm>>
 {
-    public double EmpleadorCuit { get; set; }
+    public List<double>? EmpleadorCuit { get; set; }
 
-    public PresentacionGetLatestQuery(double empleadorCuit)
+    public PresentacionGetLatestQuery(List<double>? empleadorCuit)
     {
         EmpleadorCuit = empleadorCuit;
     }

@@ -14,6 +14,8 @@ public interface IUnitOfWork : IDisposable
 
     SqlConnection SqlConnection { get; }
 
+    SqlConnection ARTAuthConnection { get; }
+
     IDbTransaction DbTransaction { get; }
 
     IDataConnection Connection { get; }

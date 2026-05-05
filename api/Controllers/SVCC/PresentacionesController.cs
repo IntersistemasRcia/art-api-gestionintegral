@@ -50,22 +50,14 @@ public class PresentacionesController : BaseApiController
         return Ok(result);
     }
 
-    [HttpGet("Ultima")]
+    [HttpPost("Ultima")]
     [Authorize(Roles = ROLES_ADMITIDOS)]
     [ProducesResponseType(typeof(PresentacionVm), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> GetLatestAsync([FromQuery] double? empleadorCuit)
-    {
-        var cuit = empleadorCuit ?? GetCuitFromClaims();
-
-        if (cuit <= 0)
-            return BadRequest("EmpleadorCuit is required");
-
-        var result = await _mediator.Send(new PresentacionGetLatestQuery(cuit));
-
-        if (result == null)
-            return NotFound();
-
+    public async Task<IActionResult> GetLatestAsync([FromBody] PresentacionGetLatestQuery query)
+    {        
+        var result = await _mediator.Send(query);
+     
         return Ok(result);
     }
 

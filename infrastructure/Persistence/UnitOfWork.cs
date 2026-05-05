@@ -78,6 +78,14 @@ public class UnitOfWork(
         }
     }
 
+    public SqlConnection ARTAuthConnection
+    {
+        get
+        {
+            return connection.SQL(SqlInformation.ARTAuth);
+        }
+    }
+
     public IDbTransaction DbTransaction => _transaction.GetDbTransaction();
 
     public IDataConnection Connection => connection;
