@@ -1,16 +1,15 @@
 using AutoMapper;
 using core.Contracts;
 using core.Exceptions;
+using core.Features.Presentaciones.Specs;
 using core.Models;
-using core.Models.ARTAuth;
 using core.Vms;
-using Dapper;
 using MediatR;
 
 namespace core.Features.Presentaciones.Queries.GetLatest;
 
 public class PresentacionGetLatestHandler
-    : IRequestHandler<PresentacionGetLatestQuery, IReadOnlyList<PresentacionVm>>
+    : IRequestHandler<PresentacionGetLatestQuery, Pagination<PresentacionVm>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -23,25 +22,28 @@ public class PresentacionGetLatestHandler
         _usuarioService = usuarioService;
     }
 
-    public async Task<IReadOnlyList<PresentacionVm>> Handle(
-        PresentacionGetLatestQuery request, CancellationToken cancellationToken)
+    public async Task<Pagination<PresentacionVm>> Handle(PresentacionGetLatestQuery request, CancellationToken cancellationToken)
     {
-        if (request.EmpleadorCuit == null || request.EmpleadorCuit.Count == 0)
+        request.Rol = _usuarioService.GetRolName();
+        if (request.Rol != "Administrador")
         {
-            var role = _usuarioService.GetRolName();
-            if (role != "Administrador")
+            if (request.EmpleadorCuit == null || request.EmpleadorCuit.Count == 0)
             {
                 throw new BadRequestException("El campo EmpleadorCuit es requerido para usuarios no administradores.");
             }
-        }        
+        }
 
-        var entity = request.EmpleadorCuit == null || request.EmpleadorCuit.Count == 0 
-            ? await _unitOfWork.Repository<SvccPresentacion>().GetAllAsync()
-            : await _unitOfWork.Repository<SvccPresentacion>().GetAllAsync(x => request.EmpleadorCuit.Contains(x.EmpleadorCuit.Value));
+        var totalRecords = await _unitOfWork.Repository<SvccPresentacion>().CountAsync(x => (request.Rol == "Administrador" && (request.EmpleadorCuit == null || !request.EmpleadorCuit.Any())) || request.EmpleadorCuit.Contains(x.EmpleadorCuit.Value));
+        var list = await _unitOfWork.Repository<SvccPresentacion>().GetAllAsync(new PresentacionesSpecs(request));
 
-        if (entity == null)
-            return null;
+        var data = _mapper.Map<List<PresentacionVm>>(list);
 
-        return _mapper.Map<IReadOnlyList<SvccPresentacion>, IReadOnlyList<PresentacionVm>>(entity);
+        return new Pagination<PresentacionVm>
+        {
+            Count = totalRecords,
+            Index = request.PageIndex,
+            Size = request.PageSize > totalRecords ? totalRecords : request.PageSize,
+            Data = data
+        };
     }
 }

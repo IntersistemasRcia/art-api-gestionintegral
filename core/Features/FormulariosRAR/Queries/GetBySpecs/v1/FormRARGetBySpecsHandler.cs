@@ -1,11 +1,13 @@
-﻿using core.Contracts;
+﻿using AutoMapper;
+using core.Contracts;
 using core.Exceptions;
-using core.Models.FormulariosRAR;
-using core.Vms;
 using core.Features.FormulariosRAR.Specs.v1;
-using AutoMapper;
-using MediatR;
+using core.Models.FormulariosRAR;
+using core.Models.FormulariosRGRL;
+using core.Vms;
 using Dapper;
+using MediatR;
+using System.Linq.Expressions;
 
 
 namespace core.Features.FormulariosRAR.Queries.GetBySpecs.v1;
@@ -24,19 +26,28 @@ public class ForRARGetBySpecsV1Handler : IRequestHandler<FormRARGetBySpecsV1Quer
     }
 
     public async Task<Pagination<FormularioRARVm>> Handle(FormRARGetBySpecsV1Query request, CancellationToken cancellationToken)
-    {        
+    {
         var rolName = usuarioService.GetRolName();
         request.RolName = rolName;
-
-        if (request.RolName != "Administrador")
+        if (rolName != "Administrador")
         {
-            var usuarioEmpresas = await unitOfWork.SqlConnection.QueryAsync<int>("SELECT EmpresaId FROM [ARTAuth].[dbo].[UsuariosEmpresas] WHERE UsuarioId = @UserId", new { UserId = usuarioService.GetUserId() });
+            if (request.EmpresasId == null || !request.EmpresasId.Any())
+            {
+                throw new BadRequestException("Debe especificar las empresas para filtrar por el Rol del usuario");
+            }
+            //else
+            //{
+            //    var usuarioEmpresas = (await unitOfWork.ARTAuthConnection.QueryAsync<UsuarioEmpresa>("SELECT * FROM UsuariosEmpresas WHERE UsuarioId = @UserId", new { UserId = usuarioService.GetUserId() })).ToList();
 
-            usuarioService.TieneAccesoEmpresas(request.EmpresasId, usuarioEmpresas.ToList());
+            //    usuarioService.TieneAccesoEmpresas(request.EmpresasId, usuarioEmpresas.Select(x => x.EmpresaId).ToList());
+            //}
         }
 
+        Expression<Func<FormularioRAR, bool>> filter = null;
+
+            
         var totalRecords = await unitOfWork.Repository<FormularioRAR>().CountAsync(x =>
-            (request.RolName == "Administrador" || request.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno))
+            (request.RolName == "Administrador" && (request.EmpresasId == null || !request.EmpresasId.Any())) || request.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno)
             && (!request.FechaPresentacion.HasValue || x.FechaPresentacion == request.FechaPresentacion.Value)
             && (!request.RefEstablecimientoId.HasValue || x.InternoEstablecimiento == request.RefEstablecimientoId.Value));
 

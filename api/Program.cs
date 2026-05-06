@@ -179,6 +179,8 @@ if (swaggerEnabled)
 
 app.UseMiddleware<ExceptionMiddleware>();
 
+app.UseStaticFiles(); // Servir archivos de wwwroot
+
 app.UseAuthentication();
 app.UseAuthorization();
 

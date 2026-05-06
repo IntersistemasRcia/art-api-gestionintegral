@@ -1,16 +1,16 @@
 ﻿using core.Contracts;
+using core.Features.FormulariosRGRL.Queries.GetBySpecs.v1;
 using core.Models.FormulariosRGRL;
 using core.Specification;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
-using core.Features.FormulariosRGRL.Queries.GetBySpecs.v1;
 
 namespace core.Features.FormulariosRGRL.Specs.v1;
 
 public class FormRGRLSpecV1 : BaseSpecification<RespuestaFormulario>
 {
     public FormRGRLSpecV1(FormRGRLGetBySpecsV1Query query) : base (x =>
-        query.RolName == "Administrador" || query.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno))
+        (query.RolName == "Administrador" && (query.EmpresasId == null || !query.EmpresasId.Any())) || query.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno))
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);

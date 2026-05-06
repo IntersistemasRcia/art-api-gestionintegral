@@ -3,6 +3,7 @@ using core.Contracts;
 using core.Exceptions;
 using core.Features.FormulariosRGRL.Queries.GetBySpecs.v1;
 using core.Features.FormulariosRGRL.Specs.v1;
+using core.Models.ARTAuth;
 using core.Models.FormulariosRGRL;
 using core.Vms;
 using Dapper;
@@ -29,15 +30,23 @@ public class FormRGRLGetBySpecsV1Handler : IRequestHandler<FormRGRLGetBySpecsV1Q
         var rolName = usuarioService.GetRolName();
         request.RolName = rolName;
 
-        if (request.RolName != "Administrador")
+        if (rolName != "Administrador")
         {
-            var usuarioEmpresas = await unitOfWork.SqlConnection.QueryAsync<int>("SELECT EmpresaId FROM [ARTAuth].[dbo].[UsuariosEmpresas] WHERE UsuarioId = @UserId", new { UserId = usuarioService.GetUserId() });
+            if (request.EmpresasId == null || !request.EmpresasId.Any())
+            {
+                throw new BadRequestException("Debe especificar las empresas para filtrar por el Rol del usuario");
+            }
+            //else
+            //{
+            //    var usuarioEmpresas = (await unitOfWork.ARTAuthConnection.QueryAsync<UsuarioEmpresa>("SELECT * FROM UsuariosEmpresas WHERE UsuarioId = @UserId", new { UserId = usuarioService.GetUserId() })).ToList();
 
-            usuarioService.TieneAccesoEmpresas(request.EmpresasId, usuarioEmpresas.ToList());
+            //    usuarioService.TieneAccesoEmpresas(request.EmpresasId, usuarioEmpresas.Select(x => x.EmpresaId).ToList());
+            //}
         }
 
         var totalRecords = await unitOfWork.Repository<RespuestaFormulario>().CountAsync(x =>
-            request.RolName == "Administrador" || request.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno));
+            (request.RolName == "Administrador" && (request.EmpresasId == null || !request.EmpresasId.Any())) || request.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno));
+        
 
         // Implementación de paginación
         request.PageIndex = Math.Max(1, request.PageIndex);

@@ -1,16 +1,17 @@
 ﻿using core.Contracts;
+using core.Features.FormulariosRAR.Queries.GetBySpecs.v1;
 using core.Models.FormulariosRAR;
 using core.Specification;
 using Microsoft.EntityFrameworkCore;
+using Org.BouncyCastle.Asn1.Ocsp;
 using System.Linq.Expressions;
-using core.Features.FormulariosRAR.Queries.GetBySpecs.v1;
 
 namespace core.Features.FormulariosRAR.Specs.v1;
 
 public class FormRARSpecV1 : BaseSpecification<FormularioRAR>
 {
     public FormRARSpecV1(FormRARGetBySpecsV1Query query) : base(x =>
-        (query.RolName == "Administrador" || query.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno))
+        (query.RolName == "Administrador" && (query.EmpresasId == null || !query.EmpresasId.Any())) || query.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno)
         && (!query.FechaPresentacion.HasValue || x.FechaPresentacion == query.FechaPresentacion.Value)
         && (!query.RefEstablecimientoId.HasValue || x.InternoEstablecimiento == query.RefEstablecimientoId.Value))
     {
