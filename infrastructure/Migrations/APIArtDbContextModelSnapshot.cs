@@ -23457,6 +23457,12 @@ namespace core.Migrations
                     b.Property<DateTime?>("ConsolidacionFecha")
                         .HasColumnType("datetime2");
 
+                    b.Property<byte[]>("ConstanciaArchivo")
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<string>("ConstanciaGUID")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<double?>("EmpleadorCuit")
                         .HasColumnType("float")
                         .HasColumnName("EmpleadorCUIT");

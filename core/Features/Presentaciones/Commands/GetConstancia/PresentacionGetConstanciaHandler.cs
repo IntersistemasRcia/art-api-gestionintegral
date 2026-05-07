@@ -5,233 +5,186 @@ using MediatR;
 using Microsoft.Extensions.Configuration;
 using System.Globalization;
 using System.Text;
+using System.Text.RegularExpressions;
+using WkHtmlToPdfDotNet;
 
 namespace core.Features.Presentaciones.Commands.GetConstancia;
 
 public class PresentacionGetConstanciaHandler : IRequestHandler<PresentacionGetConstanciaCommand, byte[]>
 {
-	private readonly IUnitOfWork _unitOfWork;
-	private readonly IConfiguration _configuration;
+    private readonly IUnitOfWork _unitOfWork;
+    private readonly IConfiguration _configuration;
+    private readonly IWkHtmlToPdfService _pdfService;
 
-	public PresentacionGetConstanciaHandler(IUnitOfWork unitOfWork, IConfiguration configuration)
-	{
-		_unitOfWork = unitOfWork;
-		_configuration = configuration;
-	}
+    public PresentacionGetConstanciaHandler(IUnitOfWork unitOfWork, IConfiguration configuration, IWkHtmlToPdfService pdfService)
+    {
+        _unitOfWork = unitOfWork;
+        _configuration = configuration;
+        _pdfService = pdfService;
+    }
 
-	public async Task<byte[]> Handle(
-		PresentacionGetConstanciaCommand request, CancellationToken cancellationToken)
-	{
-		var presentacion = await _unitOfWork.Repository<SvccPresentacion>()
-			.GetFirstOrDefaultAsync(x => x.Interno == request.Id);
+    public async Task<byte[]> Handle(
+        PresentacionGetConstanciaCommand request, CancellationToken cancellationToken)
+    {
+        var presentacion = await _unitOfWork.Repository<SvccPresentacion>()
+            .GetFirstOrDefaultAsync(x => x.Interno == request.Id);
 
-		if (presentacion == null)
-			throw new NotFoundException("Presentación no encontrada");
+        if (presentacion == null)
+            throw new NotFoundException("Presentación no encontrada");
 
-		return await GenerateConstanciaPdfAsync(presentacion, cancellationToken);
-	}
+        if (presentacion.ConstanciaArchivo == null)
+        {
+            GenerateConstancia(presentacion);
+            await _unitOfWork.Repository<SvccPresentacion>().UpdateAsync(presentacion);                
+        }
 
-	private async Task<byte[]> GenerateConstanciaPdfAsync(SvccPresentacion presentacion, CancellationToken cancellationToken)
-	{
-		// Generar GUID único de constancia
-		var constanciaGuid = Guid.NewGuid().ToString();
+        return presentacion.ConstanciaArchivo;
+    }
 
-		// Generar contenido simple sin HTML complejo
-		var pdfContent = new StringBuilder();
-		pdfContent.AppendLine("SISTEMA DE VIGILANCIA Y CONTROL");
-		pdfContent.AppendLine("DE SUSTANCIAS Y AGENTES CANCERÍGENOS");
-		pdfContent.AppendLine("");
-		pdfContent.AppendLine("CONSTANCIA DE PRESENTACIÓN");
-		pdfContent.AppendLine("");
-		pdfContent.AppendLine($"Ref.: SVCC - Muestra N° {presentacion.IdProgramaMuestra:D}");
-		pdfContent.AppendLine($"Presentación enviada el: {FormatFechaPresentacion(presentacion.PresentacionFecha)}");
-		pdfContent.AppendLine("");
-		pdfContent.AppendLine("Se deja constancia que la Declaración Jurada (DDJJ) fue");
-		pdfContent.AppendLine("cargada y enviada, quedando registrada con la fecha y");
-		pdfContent.AppendLine("hora indicada.");
-		pdfContent.AppendLine("");
-		pdfContent.AppendLine("Esta constancia confirma la acción realizada por el");
-		pdfContent.AppendLine("empleador y constituye prueba de la presentación efectuada.");
-		pdfContent.AppendLine("");
-		pdfContent.AppendLine("---");
-		pdfContent.AppendLine($"Código de generación: {constanciaGuid}");
-		pdfContent.AppendLine($"Generado: {DateTime.Now:dd/MM/yyyy HH:mm:ss}");
+    private void GenerateConstancia(SvccPresentacion record)
+    {
+        if (string.IsNullOrEmpty(record.ConstanciaGUID))
+        {
+            record.ConstanciaGUID = Guid.NewGuid().ToString();
+        }
 
-		// Convertir contenido a PDF
-		return await ConvertToPdfAsync(pdfContent.ToString(), cancellationToken);
-	}
+        string html = GenerateConstanciaHTML(record);
 
-	private async Task<byte[]> ConvertToPdfAsync(string content, CancellationToken cancellationToken)
-	{
-		var pdfBytes = GeneratePdfFromText(content);
-		return await Task.FromResult(pdfBytes);
-	}
+        record.ConstanciaArchivo = _pdfService
+            .GlobalSettings(ApplyGlobalSettings)
+            .CreatePdf(html);
+    }
 
-	private async Task<byte[]> ConvertHtmlToPdfAsync(string htmlContent, CancellationToken cancellationToken)
-	{
-		try
-		{
-			// Generar PDF sin dependencias externas complicadas
-			var pdfBytes = GeneratePdfFromText(htmlContent);
-			return await Task.FromResult(pdfBytes);
-		}
-		catch (Exception ex)
-		{
-			throw new BadRequestException($"Error al generar PDF: {ex.Message}");
-		}
-	}
+    private string GenerateConstanciaHTML(SvccPresentacion record)
+    {
+        string modelo = LoadTemplate();
 
-	private byte[] GeneratePdfFromText(string content)
-	{
-		// Generar PDF a partir de texto plano
-		using (var ms = new MemoryStream())
-		{
-			WritePdfHeader(ms);
-			int objCount = WritePdfObjects(ms, content.Split(new[] { "\n" }, StringSplitOptions.None).ToList());
-			WritePdfFooter(ms, objCount);
+        return Regex.Replace(modelo, "{{(.*?)}}", (m) =>
+        {
+            return m.Groups[1].Value switch
+            {
+                "Hoy" => DateTime.Now.ToString("dd/MM/yyyy") ?? "__/__/____",
+                "ARTLogoSRC" => _configuration["Parametros:ARTLogoSRC"],
+                "ARTDireccionCalleNombre" => _configuration["Parametros:ARTDireccionCalleNombre"] ?? "San Martin",
+                "ARTDireccionCalleAltura" => _configuration["Parametros:ARTDireccionCalleAltura"] ?? "588",
+                "ARTDireccionLocalidad" => _configuration["Parametros:ARTDireccionLocalidad"] ?? "C.A.B.A.",
+                "ARTDireccionProvincia" => _configuration["Parametros:ARTDireccionProvincia"] ?? "Buenos Aires",
+                "ARTAtencionClientesTelefono" => _configuration["Parametros:ARTAtencionClientesTelefono"] ?? "0800-333-2786",
+                "ARTAtencionClientesCorreo" => _configuration["Parametros:ARTAtencionClientesCorreo"] ?? "atencion.clientes@artmutualrural.org.ar",
+                "SRTPaginaSRC" => _configuration["Parametros:SRTPaginaSRC"],
+                "SRTTelefonoSRC" => _configuration["Parametros:SRTTelefonoSRC"],
+                "SRTLogoSRC" => _configuration["Parametros:SRTLogoSRC"],
+                "IdProgramaMuestra" => record.IdProgramaMuestra?.ToString("D", CultureInfo.CreateSpecificCulture("es-AR")) ?? "__",
+                "PresentacionFecha" => record.PresentacionFecha?.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture) ?? "__/__/____",
+                "ConstanciaGUID" => record.ConstanciaGUID ?? "",
+                _ => "",
+            };
+        });
+    }
 
-			return ms.ToArray();
-		}
-	}
+    private string LoadTemplate()
+    {
+        try
+        {
+            string modeloPath = _configuration["Parametros:ModeloConstanciaSVCC"];
+            if (!Path.IsPathRooted(modeloPath))
+            {
+                string wwwrootPath = FindWwwrootPath();
+                modeloPath = Path.Combine(wwwrootPath, modeloPath);
+            }
 
-	private void WritePdfHeader(MemoryStream ms)
-	{
-		var header = "%PDF-1.4\n";
-		ms.Write(Encoding.ASCII.GetBytes(header), 0, header.Length);
-	}
+            if (File.Exists(modeloPath))
+            {
+                return File.ReadAllText(modeloPath, Encoding.UTF8);
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Error loading template: {ex.Message}");
+        }
 
-	private int WritePdfObjects(MemoryStream ms, List<string> lines)
-	{
-		var positions = new Dictionary<int, long>();
-
-		// Object 1: Catalog
-		positions[1] = ms.Position;
-		WriteObject(ms, 1, "<< /Type /Catalog /Pages 2 0 R >>");
-
-		// Object 2: Pages
-		positions[2] = ms.Position;
-		WriteObject(ms, 2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
-
-		// Object 3: Page
-		positions[3] = ms.Position;
-		WriteObject(ms, 3, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>");
-
-		// Object 4: Content stream
-		positions[4] = ms.Position;
-		var contentStream = GenerateContentStream(lines);
-		WriteContentObject(ms, 4, contentStream);
-
-		// Object 5: Font
-		positions[5] = ms.Position;
-		WriteObject(ms, 5, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
-
-		// Store positions for xref
-		WriteXrefTable(ms, positions);
-
-		return positions.Count;
-	}
-
-	private void WriteObject(MemoryStream ms, int objNum, string content)
-	{
-		var objStart = $"{objNum} 0 obj\n";
-		var objEnd = "\nendobj\n";
-
-		ms.Write(Encoding.ASCII.GetBytes(objStart), 0, objStart.Length);
-		ms.Write(Encoding.ASCII.GetBytes(content), 0, content.Length);
-		ms.Write(Encoding.ASCII.GetBytes(objEnd), 0, objEnd.Length);
-	}
-
-	private void WriteContentObject(MemoryStream ms, int objNum, byte[] content)
-	{
-		var objStart = $"{objNum} 0 obj\n<< /Length {content.Length} >>\nstream\n";
-		var objEnd = "\nendstream\nendobj\n";
-
-		ms.Write(Encoding.ASCII.GetBytes(objStart), 0, objStart.Length);
-		ms.Write(content, 0, content.Length);
-		ms.Write(Encoding.ASCII.GetBytes(objEnd), 0, objEnd.Length);
-	}
-
-	private byte[] GenerateContentStream(List<string> lines)
-	{
-		var sb = new StringBuilder();
-		sb.AppendLine("BT");
-		sb.AppendLine("/F1 12 Tf");
-		sb.AppendLine("50 750 Td");
-
-		foreach (var line in lines.Take(50))
-		{
-			var escaped = EscapePdfString(line);
-			sb.AppendLine($"({escaped}) Tj");
-			sb.AppendLine("0 -18 Td");
-		}
-
-		sb.AppendLine("ET");
-		return Encoding.ASCII.GetBytes(sb.ToString());
-	}
-
-	private void WriteXrefTable(MemoryStream ms, Dictionary<int, long> positions)
-	{
-		var xrefPos = ms.Position;
-
-		var xref = "xref\n0 6\n";
-		xref += "0000000000 65535 f \n";
-
-		for (int i = 1; i <= 5; i++)
-		{
-			if (positions.ContainsKey(i))
-			{
-				xref += $"{positions[i]:D10} 00000 n \n";
-			}
-		}
-
-		ms.Write(Encoding.ASCII.GetBytes(xref), 0, xref.Length);
-
-		var trailer = $"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n{xrefPos}\n%%EOF";
-		ms.Write(Encoding.ASCII.GetBytes(trailer), 0, trailer.Length);
-	}
-
-	private void WritePdfFooter(MemoryStream ms, int objCount)
-	{
-		// Footer is written in WriteXrefTable
-	}
-
-	private string EscapePdfString(string input)
-	{
-		if (string.IsNullOrEmpty(input))
-			return string.Empty;
-
-		var sb = new StringBuilder();
-		foreach (char c in input)
-		{
-			if (c == '(' || c == ')' || c == '\\')
-				sb.Append('\\');
-
-			if (c >= 32 && c <= 126)
-				sb.Append(c);
-			else
-				sb.Append('?');
-		}
-
-		return sb.ToString();
-	}
-
-	private byte[] GenerateSimplePdf(string htmlContent)
-	{
-		// Este método no se usa
-		return new byte[0];
-	}
+        return GetDefaultTemplate();
+    }
 
 
 
-	private string FormatFechaPresentacion(DateOnly? fecha)
-	{
-		var cultureInfo = CultureInfo.GetCultureInfo("es-AR");
+    private void ApplyGlobalSettings(GlobalSettings settings)
+    {
+        settings.PaperSize = PaperKind.A4;
+        settings.Orientation = Orientation.Portrait;
+        settings.Margins = new(5, 5, 5, 5) { Unit = WkHtmlToPdfDotNet.Unit.Millimeters };
+    }
 
-		if (fecha == null)
-		{
-			return DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss", cultureInfo);
-		}
+    private string FindWwwrootPath()
+    {
+        List<string> possiblePaths = new()
+        {
+            Path.Combine(AppContext.BaseDirectory, "wwwroot"),
+            Path.Combine(AppContext.BaseDirectory, "..", "..", "api", "wwwroot"),
+            Path.Combine(Directory.GetCurrentDirectory(), "wwwroot"),
+            Path.Combine(Environment.CurrentDirectory, "wwwroot"),
+        };
 
-		return fecha.Value.ToString("dd/MM/yyyy", cultureInfo);
-	}
+        return possiblePaths.FirstOrDefault(p => Directory.Exists(p)) ?? possiblePaths[0];
+    }
+
+    private string GetDefaultTemplate()
+    {
+        return @"<html>
+            <head>
+                <meta charset=""UTF-8"">
+                <style>
+                    html { font-size: 12px; }
+                    body { margin: 0; }
+                    .flex { display: -webkit-box; }
+                    .column { -webkit-box-orient: vertical; }
+                    .row { -webkit-box-orient: horizontal; }
+                    .end { -webkit-box-pack: end; }
+                    .center { -webkit-box-pack: center; }
+                    .between { -webkit-box-pack: justify; }
+                    .grow { -webkit-box-flex: 1; }
+                    .content { height: 100%; font-family: ""Inter"", ""Outfit"", sans-serif; font-size: 1.5rem; }
+                    .title { text-align: center; color: #b66400; font-size: 2rem; font-weight: 700; margin: 3rem 0; }
+                    .pie-srt { margin: .25cm .85cm; min-height: 1.5cm; }
+                    .note { font-size: 0.95rem; color: gray; }
+                </style>
+            </head>
+            <body>
+                <div class=""flex column content"">
+                    <div class=""flex column"">
+                        <div class=""flex row between"">
+                            <img src=""{{ARTLogoSRC}}"" width=""160"" height=""75""/>
+                            <div class=""flex column"">
+                                <div class=""flex row end"">{{ARTDireccionCalleNombre}} {{ARTDireccionCalleAltura}}</div>
+                                <div class=""flex row end"">{{ARTDireccionLocalidad}} – {{ARTDireccionProvincia}}</div>
+                                <div class=""flex row end"">Tel: {{ARTAtencionClientesTelefono}}</div>
+                                <div class=""flex row end"">{{ARTAtencionClientesCorreo}}</div>
+                            </div>
+                        </div>
+                        <div class=""flex row center"">
+                            <div class=""title"">SISTEMA DE VIGILANCIA Y CONTROL DE SUSTANCIAS Y AGENTES CANCERÍGENOS</div>
+                        </div>
+                    </div>
+                    <div class=""flex row grow"">
+                        <div class=""column"">
+                            <p>Ref.: SVCC – Muestra N° {{IdProgramaMuestra}}</p>
+                            <p>Presentación enviada el {{PresentacionFecha}}</p>
+                            <p>Se deja constancia que la Declaración Jurada (DDJJ) fue cargada y enviada, quedando registrada con la fecha y hora indicada.</p>
+                            <p>Esta constancia confirma la acción realizada por el empleador y constituye prueba de la presentación efectuada.</p>
+                        </div>
+                    </div>
+                    <div class=""flex column end"">
+                        <div class=""flex row end"">
+                            <div class=""note"">Codigo de generación: {{ConstanciaGUID}}</div>
+                        </div>
+                        <div class=""flex row between pie-srt"">
+                            <div class=""flex column center""><img src=""{{SRTPaginaSRC}}"" width=""221"" height=""16""/></div>
+                            <div class=""flex column center""><img src=""{{SRTTelefonoSRC}}"" width=""126"" height=""12""/></div>
+                            <div class=""flex column center""><img src=""{{SRTLogoSRC}}"" width=""162"" height=""38""/></div>
+                        </div>
+                    </div>
+                </div>
+            </body>
+        </html>";
+    }
 }

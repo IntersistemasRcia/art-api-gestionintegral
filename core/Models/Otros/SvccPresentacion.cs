@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using core.Models.Common;
+﻿using core.Models.Common;
 
 namespace core.Models;
 
@@ -18,11 +16,15 @@ public partial class SvccPresentacion : BaseModel
 
     public int? Version { get; set; }
 
-    public DateOnly? PresentacionFecha { get; set; }
+    public DateTime? PresentacionFecha { get; set; }
 
-    public DateOnly? ConsolidacionFecha { get; set; }
+    public DateTime? ConsolidacionFecha { get; set; }
 
     public string? Observaciones { get; set; }
 
-    public DateOnly? FechaInsert { get; set; }
+    public string? ConstanciaGUID { get; set; }
+
+    public byte[]? ConstanciaArchivo { get; set; }
+
+    public DateTime? FechaInsert { get; set; }
 }

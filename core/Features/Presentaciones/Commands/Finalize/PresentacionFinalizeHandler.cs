@@ -31,7 +31,7 @@ public class PresentacionFinalizeHandler
             throw new NotFoundException("Presentación no encontrada");
 
         // Update presentation with finalization data
-        presentacion.PresentacionFecha = DateOnly.FromDateTime(DateTime.Now);
+        presentacion.PresentacionFecha = DateTime.Now;
         if (!string.IsNullOrEmpty(request.Observaciones))
             presentacion.Observaciones = request.Observaciones;
 
