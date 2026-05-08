@@ -18,14 +18,13 @@ public class PresentacionVm : BaseModel
 
     public int? Version { get; set; }
 
-    public DateOnly? PresentacionFecha { get; set; }
+    public DateTime? PresentacionFecha { get; set; }
 
-    public DateOnly? ConsolidacionFecha { get; set; }
+    public DateTime? ConsolidacionFecha { get; set; }
 
     public string? Observaciones { get; set; }
 
-    public DateOnly? FechaInsert { get; set; }
-
+    public DateTime? FechaInsert { get; set; }
     public string? ConstanciaGUID { get; set; }
 
     public byte[]? ConstanciaArchivo { get; set; }
