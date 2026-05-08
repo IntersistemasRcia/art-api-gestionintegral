@@ -30,7 +30,7 @@ public class PresentacionGetByIdHandler
 
         var ret = _mapper.Map<SvccPresentacion, PresentacionVm>(entity);
 
-        var referenteDatos = await _unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == vm.EmpleadorCuit);
+        var referenteDatos = await _unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == ret.EmpleadorCuit);
         if (referenteDatos != null)
         {
             ret.EmpleadorRazonSocial = referenteDatos.RazonSocial;
