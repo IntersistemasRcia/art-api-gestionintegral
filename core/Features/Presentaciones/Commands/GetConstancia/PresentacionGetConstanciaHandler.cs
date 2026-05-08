@@ -10,7 +10,7 @@ using WkHtmlToPdfDotNet;
 
 namespace core.Features.Presentaciones.Commands.GetConstancia;
 
-public class PresentacionGetConstanciaHandler : IRequestHandler<PresentacionGetConstanciaCommand, byte[]>
+public class PresentacionGetConstanciaHandler : IRequestHandler<PresentacionGetConstanciaCommand, byte[]?>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IConfiguration _configuration;
@@ -23,8 +23,7 @@ public class PresentacionGetConstanciaHandler : IRequestHandler<PresentacionGetC
         _pdfService = pdfService;
     }
 
-    public async Task<byte[]> Handle(
-        PresentacionGetConstanciaCommand request, CancellationToken cancellationToken)
+    public async Task<byte[]?> Handle(PresentacionGetConstanciaCommand request, CancellationToken cancellationToken)
     {
         var presentacion = await _unitOfWork.Repository<SvccPresentacion>()
             .GetFirstOrDefaultAsync(x => x.Interno == request.Id);
@@ -35,7 +34,7 @@ public class PresentacionGetConstanciaHandler : IRequestHandler<PresentacionGetC
         if (presentacion.ConstanciaArchivo == null)
         {
             GenerateConstancia(presentacion);
-            await _unitOfWork.Repository<SvccPresentacion>().UpdateAsync(presentacion);                
+            await _unitOfWork.Repository<SvccPresentacion>().UpdateAsync(presentacion, true);
         }
 
         return presentacion.ConstanciaArchivo;
