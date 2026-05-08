@@ -6,6 +6,8 @@ public class PresentacionVm : BaseModel
 {
     public double? EmpleadorCuit { get; set; }
 
+    public string? EmpleadorRazonSocial { get; set; }
+
     public int? IdPresentacion { get; set; }
 
     public int? NumeroDePoliza { get; set; }

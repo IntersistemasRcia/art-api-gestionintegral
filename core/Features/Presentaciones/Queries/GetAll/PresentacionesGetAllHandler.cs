@@ -39,6 +39,15 @@ public class PresentacionesGetAllHandler
         var pages = Convert.ToInt32(Math.Ceiling(count / Convert.ToDecimal(request.PageSize)));
         var data = _mapper.Map<IReadOnlyList<SvccPresentacion>, IReadOnlyList<PresentacionVm>>(list);
 
+        foreach (var vm in data)
+        {
+            var referenteDatos = await _unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == vm.EmpleadorCuit);
+            if (referenteDatos != null)
+            {
+                vm.EmpleadorRazonSocial = referenteDatos.RazonSocial;
+            }
+        }
+
         return new Pagination<PresentacionVm>
         {
             Index = request.PageIndex,

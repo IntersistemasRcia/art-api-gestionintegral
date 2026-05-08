@@ -1,5 +1,6 @@
 using AutoMapper;
 using core.Contracts;
+using core.Exceptions;
 using core.Models;
 using core.Vms;
 using MediatR;
@@ -25,8 +26,16 @@ public class PresentacionGetByIdHandler
             .GetFirstOrDefaultAsync(x => x.Interno == request.Id);
 
         if (entity == null)
-            return null;
+            throw new NotFoundException("No se encontró la presentación con el ID proporcionado.");
 
-        return _mapper.Map<SvccPresentacion, PresentacionVm>(entity);
+        var ret = _mapper.Map<SvccPresentacion, PresentacionVm>(entity);
+
+        var referenteDatos = await _unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == vm.EmpleadorCuit);
+        if (referenteDatos != null)
+        {
+            ret.EmpleadorRazonSocial = referenteDatos.RazonSocial;
+        }
+
+        return ret;
     }
 }

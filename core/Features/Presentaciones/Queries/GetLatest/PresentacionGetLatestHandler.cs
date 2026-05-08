@@ -37,6 +37,14 @@ public class PresentacionGetLatestHandler
         var list = await _unitOfWork.Repository<SvccPresentacion>().GetAllAsync(new PresentacionesSpecs(request));
 
         var data = _mapper.Map<List<PresentacionVm>>(list);
+        foreach (var vm in data)
+        {
+            var referenteDatos = await _unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == vm.EmpleadorCuit);
+            if (referenteDatos != null)
+            {
+                vm.EmpleadorRazonSocial = referenteDatos.RazonSocial;
+            }
+        }
 
         return new Pagination<PresentacionVm>
         {
