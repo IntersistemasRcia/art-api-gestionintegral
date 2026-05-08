@@ -85,7 +85,7 @@ public class PresentacionesController : BaseApiController
         return Ok(result);
     }
 
-    [HttpGet("Constancia/{id}")]
+    [HttpGet("{id}/Constancia")]
     [Authorize(Roles = ROLES_ADMITIDOS)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

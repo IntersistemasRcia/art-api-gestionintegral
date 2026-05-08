@@ -42,6 +42,7 @@ public class EmpleadorPagosComercializadorSpec : BaseSpecification<VEmpleadorPag
                 {
                     nameof(VEmpleadorPagosComercializador.Interno) => x => x.Interno,
                     nameof(VEmpleadorPagosComercializador.Periodo) => x => x.Periodo,
+                    nameof(VEmpleadorPagosComercializador.Cuit) => x => x.Cuit,
                     _ => null
                 };
 

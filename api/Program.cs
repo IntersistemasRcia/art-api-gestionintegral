@@ -1,25 +1,27 @@
-using core.Contracts;
-using core.Models;
-using core.Features.Denuncias.Commands.Create;
-using core.Persistence;
-using core.Services;
 using api.Mapping;
 using api.Middleware;
 using ArtApiGestionIntegral.core.Contracts;
-using core.Features.Denuncias.Commands.Update;
 using ArtApiGestionIntegral.logic.Services.Email;
 using ArtApiGestionIntegral.logic.Validation;
 using ArtApiGestionIntegral.Swagger;
+using core.Contracts;
+using core.Features.Denuncias.Commands.Create;
+using core.Features.Denuncias.Commands.Update;
+using core.Models;
+using core.Persistence;
+using core.Services;
 using FluentValidation;
+using infrastructure.Services;
 using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using padron.Services;
 using System.Text;
-using Microsoft.AspNetCore.Mvc.Authorization;
-using infrastructure.Services;
+using WkHtmlToPdfDotNet;
+using WkHtmlToPdfDotNet.Contracts;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -163,6 +165,8 @@ Environment.SetEnvironmentVariable("ARCA_FOLDER", builder.Configuration.GetSecti
 builder.Services.AddScoped<GetPersonaService>();
 
 builder.Services.AddScoped<IUsuarioService, UsuarioService>();
+builder.Services.AddSingleton<IConverter>(new SynchronizedConverter(new PdfTools()));
+builder.Services.AddScoped<IWkHtmlToPdfService, WkHtmlToPdfService>();
 
 var app = builder.Build();
 
