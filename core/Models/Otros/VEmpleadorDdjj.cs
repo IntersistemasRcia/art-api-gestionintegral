@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using core.Models.Common;
 
 namespace core.Models;
 
-public partial class VEmpleadorDdjj
-{
-    public int Interno { get; set; }
-
+public partial class VEmpleadorDdjj : BaseModel
+{    
     public double? Cuit { get; set; }
 
     public int? Periodo { get; set; }

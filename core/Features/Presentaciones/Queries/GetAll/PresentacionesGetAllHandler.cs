@@ -20,8 +20,7 @@ public class PresentacionesGetAllHandler
         _mapper = mapper;
     }
 
-    public async Task<Pagination<PresentacionVm>> Handle(
-        PresentacionesGetAllQuery request, CancellationToken cancellationToken)
+    public async Task<Pagination<PresentacionVm>> Handle(PresentacionesGetAllQuery request, CancellationToken cancellationToken)
     {
         if (request.EmpleadorCuit == null || request.EmpleadorCuit.Count == 0)
             throw new ArgumentException("EmpleadorCuit is required");
