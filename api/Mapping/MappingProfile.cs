@@ -214,6 +214,8 @@ public class MappingProfile : Profile
 
         CreateMap<SRTLocalidad, SRTLocalidadVm>();
 
+        CreateMap<VEmpleadorDdjj, VEmpleadorDDJJVm>();
+
         #endregion
 
         #region Commands to Models

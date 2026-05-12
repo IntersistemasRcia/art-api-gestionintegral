@@ -15,10 +15,11 @@ public class VEmpleadorDDJJGetAllHandler : IRequestHandler<VEmpleadorDDJJGetAllQ
     private readonly IMapper _mapper;
     private readonly IUsuarioService _usuarioService;
 
-    public VEmpleadorDDJJGetAllHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public VEmpleadorDDJJGetAllHandler(IUnitOfWork unitOfWork, IMapper mapper, IUsuarioService usuarioService)
     {
         _unitOfWork = unitOfWork;
         _mapper = mapper;
+        _usuarioService = usuarioService;
     }
 
     public async Task<Pagination<VEmpleadorDDJJVm>> Handle(VEmpleadorDDJJGetAllQuery request, CancellationToken cancellationToken)
