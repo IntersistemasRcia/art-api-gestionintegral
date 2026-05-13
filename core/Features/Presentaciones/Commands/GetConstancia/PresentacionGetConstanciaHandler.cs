@@ -74,7 +74,7 @@ public class PresentacionGetConstanciaHandler : IRequestHandler<PresentacionGetC
                 "SRTTelefonoSRC" => _configuration["Parametros:SRTTelefonoSRC"],
                 "SRTLogoSRC" => _configuration["Parametros:SRTLogoSRC"],
                 "IdProgramaMuestra" => record.IdProgramaMuestra?.ToString("D", CultureInfo.CreateSpecificCulture("es-AR")) ?? "__",
-                "PresentacionFecha" => record.PresentacionFecha?.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture) ?? "__/__/____",
+                "PresentacionFecha" => record.PresentacionFecha?.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture) ?? "__/__/____ __:__",
                 "ConstanciaGUID" => record.ConstanciaGUID ?? "",
                 _ => "",
             };
