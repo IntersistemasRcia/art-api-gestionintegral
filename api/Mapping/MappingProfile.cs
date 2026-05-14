@@ -4,6 +4,7 @@ using core.Features.Denuncias.Commands.Create;
 using core.Features.Denuncias.Commands.CreateDenunciaEvolucion;
 using core.Features.Denuncias.Commands.Patch;
 using core.Features.Denuncias.Commands.Update;
+using core.Features.EmpleadorPagosComercializador.Queries;
 using core.Features.FormulariosRAR.Commands.Create;
 using core.Features.FormulariosRAR.Commands.Patch;
 using core.Features.FormulariosRAR.Commands.Update;
@@ -215,6 +216,8 @@ public class MappingProfile : Profile
         CreateMap<SRTLocalidad, SRTLocalidadVm>();
 
         CreateMap<VEmpleadorDdjj, VEmpleadorDDJJVm>();
+
+        CreateMap<VEmpleadorPagosComercializador, EmpleadorPagoComercializadorResponse>();
 
         #endregion
 

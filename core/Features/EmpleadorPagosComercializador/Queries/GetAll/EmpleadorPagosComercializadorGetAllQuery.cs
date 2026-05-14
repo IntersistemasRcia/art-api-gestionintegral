@@ -1,11 +1,10 @@
 ﻿using core.Contracts;
-using core.Models;
 using core.Vms;
 using MediatR;
 
 namespace core.Features.EmpleadorPagosComercializador.Queries.GetAll;
 
-public class EmpleadorPagosComercializadorGetAllQuery : IRequest<Pagination<VEmpleadorPagosComercializador>>, IPagination
+public class EmpleadorPagosComercializadorGetAllQuery : IRequest<Pagination<EmpleadorPagoComercializadorResponse>>, IPagination
 {
     public int? Periodo { get; set; }
 
