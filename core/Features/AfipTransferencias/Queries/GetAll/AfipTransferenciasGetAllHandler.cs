@@ -24,7 +24,7 @@ public class AfipTransferenciasGetAllHandler : IRequestHandler<AfipTransferencia
 
     public async Task<Pagination<AfipTransferenciaVm>> Handle(AfipTransferenciasGetAllQuery request, CancellationToken cancellationToken)
     {
-        if (request.Periodo.HasValue)
+        if (request.FechaProceso.HasValue)
         {
             string input = request.FechaProceso.ToString();
 
@@ -49,9 +49,6 @@ public class AfipTransferenciasGetAllHandler : IRequestHandler<AfipTransferencia
         request.PageIndex = Math.Max(1, request.PageIndex);
         request.PageSize = Math.Max(1, request.PageSize);
         var list = await unitOfWork.Repository<AfipTransferencia>().GetAllAsync(new AfipTransferenciasSpec(request));
-
-        if (list == null || !list.Any())
-            throw new NotFoundException("No se encontraron AfipTransferencias");
 
         var data = mapper.Map<List<AfipTransferenciaVm>>(list);
 
