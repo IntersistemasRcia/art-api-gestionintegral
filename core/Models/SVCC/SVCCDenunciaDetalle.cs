@@ -2,10 +2,8 @@ using core.Models.Common;
 
 namespace core.Models.SVCC;
 
-public class SVCCDenunciaDetalle : BaseModel
+public class SVCCDenunciaDetalle : AuditableModel
 {
-    public int Interno { get; set; }
-
     public int? SvccDenunciaInterno { get; set; }
 
     public int? CodigoDetalle { get; set; }
@@ -21,4 +19,6 @@ public class SVCCDenunciaDetalle : BaseModel
     public int? CodigoMotivo { get; set; }
 
     public string? Observacion { get; set; }
+
+    public DateTime? NotificacionRegularizacion { get; set; }
 }
