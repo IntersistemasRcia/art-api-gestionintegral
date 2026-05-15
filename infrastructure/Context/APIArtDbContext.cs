@@ -4,6 +4,7 @@ using core.Models.Denuncias;
 using core.Models.FormulariosRAR;
 using core.Models.FormulariosRGRL;
 using core.Models.SRT;
+using core.Models.SVCC;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
@@ -1175,6 +1176,14 @@ public partial class APIArtDbContext : DbContext
     public virtual DbSet<SRTComercializadorAsociado> SRTComercializadorAsociados { get; set; }
 
     public virtual DbSet<SRTPolizaHistorial> SRTPolizasHistorial { get; set; }
+
+    public virtual DbSet<SRTComunicacionesLog> SRTComunicacionesLog { get; set; }
+
+    public virtual DbSet<SVCCDenuncia> SVCCDenuncias { get; set; }
+
+    public virtual DbSet<SVCCDenunciaDetalle> SVCCDenunciaDetalles { get; set; }
+
+    public virtual DbSet<SVCCDenunciasLog> SVCCDenunciasLog { get; set; }
 
     #endregion
 

@@ -18,7 +18,7 @@ namespace core.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .UseCollation("Modern_Spanish_CI_AS")
-                .HasAnnotation("ProductVersion", "10.0.6")
+                .HasAnnotation("ProductVersion", "10.0.8")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -12537,6 +12537,74 @@ namespace core.Migrations
                     b.ToTable("SRTComercializadoresOrganizadores");
                 });
 
+            modelBuilder.Entity("core.Models.SRT.SRTComunicacionesLog", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<double>("Cuit")
+                        .HasColumnType("float");
+
+                    b.Property<string>("EstadoFuncional")
+                        .HasMaxLength(254)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(254)");
+
+                    b.Property<DateTime?>("Fecha")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("IdPresentacion")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Observaciones")
+                        .HasMaxLength(254)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(254)");
+
+                    b.Property<string>("PayloadEnviado")
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(max)");
+
+                    b.Property<string>("PayloadRespuesta")
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(max)");
+
+                    b.Property<string>("ResultadoTecnico")
+                        .HasMaxLength(254)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(254)");
+
+                    b.Property<int>("SvccPreInterno")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TipoProceso")
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("Usuario")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("Interno")
+                        .HasName("SRT_Log_PorInterno");
+
+                    b.HasIndex(new[] { "Cuit", "Interno" }, "SRT_Log_PorCUIT")
+                        .IsDescending(false, true);
+
+                    b.HasIndex(new[] { "IdPresentacion", "Interno" }, "SRT_Log_PorIdPresentacion")
+                        .IsDescending(false, true);
+
+                    b.HasIndex(new[] { "SvccPreInterno", "Interno" }, "SRT_Log_PorSVCC_Pre_Interno")
+                        .IsDescending(false, true);
+
+                    b.ToTable("SRTComunicacionesLog", (string)null);
+                });
+
             modelBuilder.Entity("core.Models.SRT.SRTPoliza", b =>
                 {
                     b.Property<int>("Interno")
@@ -13075,6 +13143,221 @@ namespace core.Migrations
                         .HasName("PK__SRTProvi__0A430DE8B22B81B4");
 
                     b.ToTable("SRTProvincias", (string)null);
+                });
+
+            modelBuilder.Entity("core.Models.SVCC.SVCCDenuncia", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<decimal?>("CodigoDenuncia")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("CodigoEstablecimientoEmpresa")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("CodigoVisita")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal?>("Cuit")
+                        .HasPrecision(11)
+                        .HasColumnType("decimal(11,0)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DeletedObs")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("Estado")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("EstadoFecha")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaDenuncia")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("MotivoBaja")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("NotificacionBaja")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("Organismo")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("TipoOrganismo")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Interno")
+                        .HasName("SVCCDen_PorInterno");
+
+                    b.HasIndex(new[] { "CodigoDenuncia" }, "SVCCDen_PorCodigoDenuncia");
+
+                    b.HasIndex(new[] { "CodigoEstablecimientoEmpresa" }, "SVCCDen_PorCodigoEstablecimientoEmpresa");
+
+                    b.HasIndex(new[] { "CodigoVisita" }, "SVCCDen_PorCodigoVisita");
+
+                    b.HasIndex(new[] { "Cuit" }, "SVCCDen_PorCuit");
+
+                    b.HasIndex(new[] { "Estado" }, "SVCCDen_PorEstado");
+
+                    b.HasIndex(new[] { "MotivoBaja" }, "SVCCDen_PorMotivoBaja");
+
+                    b.ToTable("SVCCDenuncia", (string)null);
+                });
+
+            modelBuilder.Entity("core.Models.SVCC.SVCCDenunciaDetalle", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<int?>("CodigoDetalle")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CodigoMotivo")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CodigoResultado")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DeletedObs")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("FechaNotificacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaPlazoRegularizacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaRegularizacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("NotificacionRegularizacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Observacion")
+                        .HasMaxLength(1000)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<int?>("SvccDenunciaInterno")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Interno")
+                        .HasName("SVCCDenDet_PorInterno");
+
+                    b.HasIndex(new[] { "CodigoDetalle" }, "SVCCDenDet_PorCodigoDetalle");
+
+                    b.HasIndex(new[] { "CodigoMotivo" }, "SVCCDenDet_PorCodigoMotivo");
+
+                    b.HasIndex(new[] { "CodigoResultado" }, "SVCCDenDet_PorCodigoResultado");
+
+                    b.HasIndex(new[] { "SvccDenunciaInterno" }, "SVCCDenDet_PorSVCCDenunciaInterno");
+
+                    b.ToTable("SVCCDenunciaDetalle", (string)null);
+                });
+
+            modelBuilder.Entity("core.Models.SVCC.SVCCDenunciasLog", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<double>("Cuit")
+                        .HasColumnType("float");
+
+                    b.Property<string>("EstadoFuncional")
+                        .HasMaxLength(254)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(254)");
+
+                    b.Property<DateTime?>("Fecha")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Observaciones")
+                        .HasMaxLength(254)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(254)");
+
+                    b.Property<string>("PayloadEnviado")
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(max)");
+
+                    b.Property<string>("PayloadRespuesta")
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(max)");
+
+                    b.Property<string>("ResultadoTecnico")
+                        .HasMaxLength(254)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(254)");
+
+                    b.Property<int>("SvccDenInterno")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TipoProceso")
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("Usuario")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("Interno")
+                        .HasName("SVCCDen_Log_PorInterno");
+
+                    b.HasIndex(new[] { "Cuit", "Interno" }, "SVCCDen_Log_PorCUIT")
+                        .IsDescending(false, true);
+
+                    b.HasIndex(new[] { "SvccDenInterno", "Interno" }, "SVCCDen_Log_PorSVCCDen_Interno")
+                        .IsDescending(false, true);
+
+                    b.ToTable("SVCCDenunciasLog", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.Sistema", b =>
