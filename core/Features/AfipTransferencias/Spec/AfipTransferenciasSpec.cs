@@ -1,9 +1,9 @@
 ﻿using core.Contracts;
 using core.Models;
-using core.Models.Denuncias;
 using core.Specification;
 using core.Features.AfipTransferencias.Queries.GetAll;
 using System.Linq.Expressions;
+using core.Helpers;
 
 namespace core.Features.AfipTransferencias.Specs;
 
@@ -11,7 +11,8 @@ public class AfipTransferenciasSpec : BaseSpecification<AfipTransferencia>
 {
     public AfipTransferenciasSpec(AfipTransferenciasGetAllQuery query) : base(x =>
         (!query.Periodo.HasValue || x.Periodo == query.Periodo) &&
-        (!query.CuitContribuyente.HasValue || x.CuitContribuyente == query.CuitContribuyente)
+        (!query.CuitContribuyente.HasValue || x.CuitContribuyente == query.CuitContribuyente) &&
+        (!query.FechaProceso.HasValue || x.FechProc >= DateTimeHelper.ConvertirFecha(query.PrimerDia.Value) && x.FechProc <= DateTimeHelper.ConvertirFecha(query.UltimoDia.Value))
     )
     {
         //Order by
