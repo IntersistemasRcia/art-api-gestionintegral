@@ -1,9 +1,9 @@
 ﻿using core.Contracts;
 using core.Features.Denuncias.Queries.GetAll;
+using core.Helpers;
 using core.Models.Denuncias;
 using core.Specification;
 using Microsoft.EntityFrameworkCore;
-using Org.BouncyCastle.Asn1.Ocsp;
 using System.Linq.Expressions;
 
 namespace core.Features.Denuncias.Specs;
@@ -15,11 +15,19 @@ public class DenunciasSpec : BaseSpecification<Denuncia>
         AddInclude(x => x.Include(x => x.DenunciaCanalIngreso)!);
         AddInclude(x => x.Include(x => x.DenunciaSiniestros)!);
 
-        Criteria = x => (query.RolName == "Administrador" && (query.EmpCuit == null || !query.EmpCuit.Any())) || query.EmpCuit.Contains((long)x.EmpCuit)
-            && (string.IsNullOrEmpty(query.Estado) || x.DenunciaSiniestros.OrderByDescending(y => y.UpdatedAt).FirstOrDefault().Estado == query.Estado)
-            && (query.Tipo == DenunciaTipoFiltro.Todas
-                || (query.Tipo == DenunciaTipoFiltro.PreDenuncias && x.NroPreDenuncia != 0)
-                || (query.Tipo == DenunciaTipoFiltro.DenunciasRegistradas && x.NroPreDenuncia == 0));
+        if (query.EmpCuit != null && query.EmpCuit.Any())
+            Criteria = Criteria.And(x => query.EmpCuit.Contains((long)x.EmpCuit));
+
+        if (!string.IsNullOrEmpty(query.Estado))
+            Criteria = Criteria.And(x => x.DenunciaSiniestros.OrderByDescending(y => y.UpdatedAt).FirstOrDefault().Estado == query.Estado);
+
+        if (query.Tipo != DenunciaTipoFiltro.Todas)
+        {
+            if (query.Tipo == DenunciaTipoFiltro.PreDenuncias)
+                Criteria = Criteria.And(x => x.NroPreDenuncia != 0);
+            else if (query.Tipo == DenunciaTipoFiltro.DenunciasRegistradas)
+                Criteria = Criteria.And(x => x.NroPreDenuncia == 0);
+        }        
 
         Pagination = new ISpecification<Denuncia>.PaginationDetails
         {

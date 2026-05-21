@@ -1,11 +1,13 @@
-﻿using core.Contracts;
+﻿using AutoMapper;
+using core.Contracts;
 using core.Exceptions;
+using core.Features.Denuncias.Specs;
 using core.Helpers;
 using core.Models.Denuncias;
 using core.Vms;
-using core.Features.Denuncias.Specs;
-using AutoMapper;
 using MediatR;
+using System.Linq.Expressions;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace core.Features.Denuncias.Queries.GetAll;
 
@@ -39,13 +41,22 @@ public class DenunciasGetAllHandler : IRequestHandler<DenunciasGetAllQuery, Pagi
             }
         }
 
-        var totalRecords = await unitOfWork.Repository<Denuncia>().CountAsync(x =>
-            (request.RolName == "Administrador" && (request.EmpCuit == null || !request.EmpCuit.Any())) || request.EmpCuit.Contains((long)x.EmpCuit)
-            && (string.IsNullOrEmpty(request.Estado) || x.DenunciaSiniestros.Any(y => y.Estado.Trim() == request.Estado))
-            && (request.Tipo == DenunciaTipoFiltro.Todas
-                || (request.Tipo == DenunciaTipoFiltro.PreDenuncias && x.NroPreDenuncia != 0)
-                || (request.Tipo == DenunciaTipoFiltro.DenunciasRegistradas && x.NroPreDenuncia == 0)),
-            "DenunciaSiniestros");
+        Expression<Func<Denuncia, bool>> criteria = x => true;
+        if (request.EmpCuit != null && request.EmpCuit.Any())
+            criteria = criteria.And(x => request.EmpCuit.Contains((long)x.EmpCuit));
+
+        if (!string.IsNullOrEmpty(request.Estado))
+            criteria = criteria.And(x => x.DenunciaSiniestros.OrderByDescending(y => y.UpdatedAt).FirstOrDefault().Estado == request.Estado);
+
+        if (request.Tipo != DenunciaTipoFiltro.Todas)
+        {
+            if (request.Tipo == DenunciaTipoFiltro.PreDenuncias)
+                criteria = criteria.And(x => x.NroPreDenuncia != 0);
+            else if (request.Tipo == DenunciaTipoFiltro.DenunciasRegistradas)
+                criteria = criteria.And(x => x.NroPreDenuncia == 0);
+        }
+
+        var totalRecords = await unitOfWork.Repository<Denuncia>().CountAsync(criteria);
         
         if (totalRecords == 0) 
         {
