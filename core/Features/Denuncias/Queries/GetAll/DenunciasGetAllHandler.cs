@@ -13,11 +13,13 @@ public class DenunciasGetAllHandler : IRequestHandler<DenunciasGetAllQuery, Pagi
 {
     private readonly IUnitOfWork unitOfWork;
     private readonly IMapper mapper;
+    private readonly IUsuarioService usuarioService;
 
-    public DenunciasGetAllHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public DenunciasGetAllHandler(IUnitOfWork unitOfWork, IMapper mapper, IUsuarioService usuarioService)
     {
         this.unitOfWork = unitOfWork;
         this.mapper = mapper;
+        this.usuarioService = usuarioService;
     }
 
     public async Task<Pagination<DenunciaGetAllVm>> Handle(DenunciasGetAllQuery request, CancellationToken cancellationToken)
@@ -26,8 +28,19 @@ public class DenunciasGetAllHandler : IRequestHandler<DenunciasGetAllQuery, Pagi
         request.PageIndex = Math.Max(1, request.PageIndex);
         request.PageSize = Math.Max(1, request.PageSize);
 
+        var rolName = usuarioService.GetRolName();
+        request.RolName = rolName;
+
+        if (rolName != "Administrador")
+        {
+            if (request.EmpCuit == null || !request.EmpCuit.Any())
+            {
+                throw new BadRequestException("Debe especificar las empresas para filtrar por el Rol del usuario");
+            }
+        }
+
         var totalRecords = await unitOfWork.Repository<Denuncia>().CountAsync(x =>
-            (!request.EmpCuit.HasValue || x.EmpCuit == request.EmpCuit)
+            (request.RolName == "Administrador" && (request.EmpCuit == null || !request.EmpCuit.Any())) || request.EmpCuit.Contains((long)x.EmpCuit)
             && (string.IsNullOrEmpty(request.Estado) || x.DenunciaSiniestros.Any(y => y.Estado.Trim() == request.Estado))
             && (request.Tipo == DenunciaTipoFiltro.Todas
                 || (request.Tipo == DenunciaTipoFiltro.PreDenuncias && x.NroPreDenuncia != 0)

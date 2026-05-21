@@ -22,8 +22,8 @@ public class DenunciasController : BaseApiController
         _mediator = mediator;
     }
 
-    [HttpGet]
-    public async Task<ActionResult<Pagination<DenunciaVm>>> GetAllAsync([FromQuery] DenunciasGetAllQuery query)
+    [HttpPost("GetBySpecs")]
+    public async Task<ActionResult<Pagination<DenunciaVm>>> GetAllAsync([FromBody] DenunciasGetAllQuery query)
     {
         var ret = await _mediator.Send(query);
 

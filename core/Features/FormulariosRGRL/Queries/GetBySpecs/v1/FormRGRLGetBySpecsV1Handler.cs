@@ -35,13 +35,7 @@ public class FormRGRLGetBySpecsV1Handler : IRequestHandler<FormRGRLGetBySpecsV1Q
             if (request.EmpresasId == null || !request.EmpresasId.Any())
             {
                 throw new BadRequestException("Debe especificar las empresas para filtrar por el Rol del usuario");
-            }
-            //else
-            //{
-            //    var usuarioEmpresas = (await unitOfWork.ARTAuthConnection.QueryAsync<UsuarioEmpresa>("SELECT * FROM UsuariosEmpresas WHERE UsuarioId = @UserId", new { UserId = usuarioService.GetUserId() })).ToList();
-
-            //    usuarioService.TieneAccesoEmpresas(request.EmpresasId, usuarioEmpresas.Select(x => x.EmpresaId).ToList());
-            //}
+            }            
         }
 
         var totalRecords = await unitOfWork.Repository<RespuestaFormulario>().CountAsync(x =>
