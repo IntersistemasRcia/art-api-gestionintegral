@@ -2,6 +2,7 @@
 using ArtApiGestionIntegral.core.Vms;
 using core.Features.SRTPolizas.Commands.Modalidad;
 using core.Features.SRTPolizas.Queries.GetAll;
+using core.Features.SRTPolizas.Queries.GetAllAcotado;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,6 +20,15 @@ public class SRTPolizasController : BaseApiController
     [HttpGet]
     [ProducesResponseType(typeof(IReadOnlyList<SRTPolizaVm>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAllAsync([FromQuery] SRTPolizasGetAllQuery query)
+    {
+        var result = await _mediator.Send(query);
+
+        return Ok(result);
+    }
+
+    [HttpGet("Acotado")]
+    [ProducesResponseType(typeof(IReadOnlyList<SRTPolizaAcotadoVm>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetAllAcotadoAsync([FromQuery] SRTPolizasGetAllAcotadoQuery query)
     {
         var result = await _mediator.Send(query);
 

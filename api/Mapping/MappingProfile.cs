@@ -185,6 +185,17 @@ public class MappingProfile : Profile
             .ForMember(d => d.FirmanteEmpleadorDenominacion, x => x.MapFrom(s => s.FirmanteEmpleador != null ? s.FirmanteEmpleador.Denominacion : null))
             .ForMember(d => d.SRTComercializadorDenominacion, x => x.Ignore());
 
+        CreateMap<SRTPoliza, SRTPolizaAcotadoVm>()
+            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno))
+            .ForMember(d => d.SrtcomercializadorInterno, x => x.MapFrom(s => s.SRTComercializadorInterno))
+            .ForMember(d => d.ComercializadorCuil, x => x.MapFrom(s => s.SRTComercializador != null ? s.SRTComercializador.Cuil : null))
+            .ForMember(d => d.ComercializadorMatricula, x => x.MapFrom(s => s.SRTComercializador != null ? s.SRTComercializador.Matricula : null))
+            .ForMember(d => d.ComercializadorEmail, x => x.MapFrom(s => s.SRTComercializador != null ? s.SRTComercializador.Email : null))
+            .ForMember(d => d.ComercializadorTelefono, x => x.MapFrom(s => s.SRTComercializador != null ? s.SRTComercializador.Telefono : null))
+            .ForMember(d => d.ComercializadorMovil, x => x.MapFrom(s => s.SRTComercializador != null ? s.SRTComercializador.Movil : null))
+            .ForMember(d => d.ComercializadorReferenteRazonSocial, x => x.MapFrom(s => s.SRTComercializador != null && s.SRTComercializador.ReferenteDatos != null ? s.SRTComercializador.ReferenteDatos.RazonSocial : null))
+            .ForMember(d => d.SRTComercializadorDenominacion, x => x.Ignore());
+
         CreateMap<VComercializador, SRTComercializadorVm>()            ;
 
         CreateMap<SRTComercializador, SRTComercializadorVm>()
