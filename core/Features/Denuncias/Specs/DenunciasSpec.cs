@@ -1,7 +1,8 @@
 ﻿using core.Contracts;
+using core.Features.Denuncias.Queries.GetAll;
+using core.Helpers;
 using core.Models.Denuncias;
 using core.Specification;
-using core.Features.Denuncias.Queries.GetAll;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
@@ -14,11 +15,19 @@ public class DenunciasSpec : BaseSpecification<Denuncia>
         AddInclude(x => x.Include(x => x.DenunciaCanalIngreso)!);
         AddInclude(x => x.Include(x => x.DenunciaSiniestros)!);
 
-        Criteria = x => (!query.EmpCuit.HasValue || x.EmpCuit == query.EmpCuit)
-            && (string.IsNullOrEmpty(query.Estado) || x.DenunciaSiniestros.OrderByDescending(y => y.UpdatedAt).FirstOrDefault().Estado == query.Estado)
-            && (query.Tipo == DenunciaTipoFiltro.Todas
-                || (query.Tipo == DenunciaTipoFiltro.PreDenuncias && x.NroPreDenuncia != 0)
-                || (query.Tipo == DenunciaTipoFiltro.DenunciasRegistradas && x.NroPreDenuncia == 0));
+        if (query.EmpCuit != null && query.EmpCuit.Any())
+            Criteria = Criteria.And(x => query.EmpCuit.Contains((long)x.EmpCuit));
+
+        if (!string.IsNullOrEmpty(query.Estado))
+            Criteria = Criteria.And(x => x.DenunciaSiniestros.OrderByDescending(y => y.UpdatedAt).FirstOrDefault().Estado == query.Estado);
+
+        if (query.Tipo != DenunciaTipoFiltro.Todas)
+        {
+            if (query.Tipo == DenunciaTipoFiltro.PreDenuncias)
+                Criteria = Criteria.And(x => x.NroPreDenuncia != 0);
+            else if (query.Tipo == DenunciaTipoFiltro.DenunciasRegistradas)
+                Criteria = Criteria.And(x => x.NroPreDenuncia == 0);
+        }        
 
         Pagination = new ISpecification<Denuncia>.PaginationDetails
         {
