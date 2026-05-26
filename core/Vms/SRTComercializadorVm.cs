@@ -76,4 +76,6 @@ public class SRTComercializadorAsociadoVm
 
     [JsonIgnore]
     public DateTime? DeletedAt { get; set; }
+
+    public List<int> SRTComercializadoresInternos {  get; set; } = [];
 }

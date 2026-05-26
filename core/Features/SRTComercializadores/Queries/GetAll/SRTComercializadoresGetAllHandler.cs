@@ -6,6 +6,7 @@ using core.Features.SRTComercializadores.Specs;
 using core.Helpers;
 using core.Models;
 using core.Models.SRT;
+using Dapper;
 using MediatR;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -49,6 +50,8 @@ public class SRTComercializadoresGetAllHandler : IRequestHandler<SRTComercializa
                                 comercializadorAsociado.Interno = comercializadorOrganizador.Interno;
                                 comercializadorAsociado.CUIL = comercializadorOrganizador?.CUIL ?? 0;
                                 comercializadorAsociado.RazonSocial = referenteDatos?.RazonSocial ?? string.Empty;
+                                comercializadorAsociado.SRTComercializadoresInternos = (await unitOfWork.SqlConnection.QueryAsync<SRTComercializadorAsociado>("SELECT * FROM SRTComercializadorAsociados WHERE AsociadoId = @AsociadoId AND Tipo = @Tipo",
+                                    new { comercializadorAsociado.AsociadoId, comercializadorAsociado.Tipo })).ToList().RegistrosVigentesActivos().Select(X => X.SRTComercializadorInterno).ToList();
                             }
 
                             break;
@@ -58,13 +61,15 @@ public class SRTComercializadoresGetAllHandler : IRequestHandler<SRTComercializa
                             var comercializadorGrupo = await unitOfWork.Repository<SRTComercializadorGOrganizador>().GetFirstOrDefaultAsync(comercializadorAsociado.AsociadoId);
                             if (comercializadorGrupo != null)
                             {
-                                var referenteDatos = await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == comercializadorGrupo.CUIL);
+                                var referenteDatos = await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == comercializadorGrupo.CUIL);                                
 
                                 comercializadorGrupo.TrimAllStrings();
                                 comercializadorAsociado.Descripcion = comercializadorGrupo.Descripcion;
                                 comercializadorAsociado.Interno = comercializadorGrupo.Interno;
                                 comercializadorAsociado.CUIL = comercializadorGrupo?.CUIL ?? 0;
                                 comercializadorAsociado.RazonSocial = referenteDatos?.RazonSocial ?? string.Empty;
+                                comercializadorAsociado.SRTComercializadoresInternos = (await unitOfWork.SqlConnection.QueryAsync<SRTComercializadorAsociado>("SELECT * FROM SRTComercializadorAsociados WHERE AsociadoId = @AsociadoId AND Tipo = @Tipo", 
+                                    new { comercializadorAsociado.AsociadoId, comercializadorAsociado.Tipo })).ToList().RegistrosVigentesActivos().Select(X => X.SRTComercializadorInterno).ToList();
                             }
                             break;
                     }
