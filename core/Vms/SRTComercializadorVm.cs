@@ -67,6 +67,10 @@ public class SRTComercializadorAsociadoVm
 
     public int Interno { get; set; }
 
+    public long CUIL { get; set; }
+
+    public string? RazonSocial { get; set; }
+
     [JsonIgnore]
     public DateTime? FechaBaja { get; set; }
 

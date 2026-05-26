@@ -1,11 +1,12 @@
-﻿using core.Contracts;
-using core.Exceptions;
-using core.Helpers;
-using core.Models.SRT;
-using ArtApiGestionIntegral.core.Vms;
+﻿using ArtApiGestionIntegral.core.Vms;
 using AutoMapper;
-using MediatR;
+using core.Contracts;
+using core.Exceptions;
 using core.Features.SRTComercializadores.Specs;
+using core.Helpers;
+using core.Models;
+using core.Models.SRT;
+using MediatR;
 
 namespace core.Features.SRTComercializadores.Queries.GetById;
 
@@ -41,9 +42,13 @@ public class SRTComercializadorGetByIdHandler : IRequestHandler<SRTComercializad
                         var comercializadorOrganizador = await unitOfWork.Repository<SRTComercializadorOrganizador>().GetFirstOrDefaultAsync(comercializadorAsociado.AsociadoId);
                         if (comercializadorOrganizador != null)
                         {
+                            var referenteDatos = await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == comercializadorOrganizador.CUIL);
+
                             comercializadorOrganizador.TrimAllStrings();
                             comercializadorAsociado.Descripcion = comercializadorOrganizador.Observaciones;
                             comercializadorAsociado.Interno = comercializadorOrganizador.Interno;
+                            comercializadorAsociado.CUIL = comercializadorOrganizador?.CUIL ?? 0;
+                            comercializadorAsociado.RazonSocial = referenteDatos?.RazonSocial ?? string.Empty;
                         }
 
                         break;
@@ -53,9 +58,13 @@ public class SRTComercializadorGetByIdHandler : IRequestHandler<SRTComercializad
                         var comercializadorGrupo = await unitOfWork.Repository<SRTComercializadorGOrganizador>().GetFirstOrDefaultAsync(comercializadorAsociado.AsociadoId);
                         if (comercializadorGrupo != null)
                         {
+                            var referenteDatos = await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == comercializadorGrupo.CUIL);
+
                             comercializadorGrupo.TrimAllStrings();
                             comercializadorAsociado.Descripcion = comercializadorGrupo.Descripcion;
                             comercializadorAsociado.Interno = comercializadorGrupo.Interno;
+                            comercializadorAsociado.CUIL = comercializadorGrupo?.CUIL ?? 0;
+                            comercializadorAsociado.RazonSocial = referenteDatos?.RazonSocial ?? string.Empty;
                         }
                         break;
                 }
