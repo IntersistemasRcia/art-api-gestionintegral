@@ -24,7 +24,7 @@ public class SRTComercializadorAsociadosGetByComercializadorHandler : IRequestHa
     public async Task<IReadOnlyList<SRTComercializadorAsociadoResponse>> Handle(SRTComercializadorAsociadosGetByComercializadorQuery request, CancellationToken cancellationToken)
     {
         var records = (await unitOfWork.Repository<SRTComercializadorAsociado>()
-            .GetAllAsync(x => !request.SRTComercializadorInterno.HasValue || x.SRTComercializadorInterno == request.SRTComercializadorInterno));
+            .GetAllAsync(x => x.SRTComercializadorInterno == request.SRTComercializadorInterno));
 
         if (request.IncluirInactivos == false)
             records = records.RegistrosVigentesActivos();

@@ -21,13 +21,13 @@ public class SRTComercializadorAsociadosGetByIdHandler : IRequestHandler<SRTCome
 
     public async Task<SRTComercializadorAsociadoResponse?> Handle(SRTComercializadorAsociadosGetByIdQuery request, CancellationToken cancellationToken)
     {
-        var records = await _unitOfWork.Repository<SRTComercializadorAsociado>()
+        var record = await _unitOfWork.Repository<SRTComercializadorAsociado>()
             .GetFirstOrDefaultAsync(x => x.Interno == request.Id && x.DeletedAt == null);
 
-        if (records == null)
+        if (record == null)
             throw new NotFoundException("No se encuentra Asociado");
 
-        var data = _mapper.Map<SRTComercializadorAsociadoResponse>(records);
+        var data = _mapper.Map<SRTComercializadorAsociadoResponse>(record);
 
         switch (data.Tipo)
         {
