@@ -5,9 +5,9 @@ namespace core.Features.SRTComercializadorAsociados.Queries.GetByComercializador
 
 public class SRTComercializadorAsociadosGetByComercializadorQuery : IRequest<IReadOnlyList<SRTComercializadorAsociadoResponse>>
 {
-    public int SRTComercializadorInterno { get; set; }
+    public int? SRTComercializadorInterno { get; set; }
 
-    public bool IncluirInactivos { get; set; } = false;
+    public bool? IncluirInactivos { get; set; } = false;
 
     public long? CUIL { get; set; }
 }
