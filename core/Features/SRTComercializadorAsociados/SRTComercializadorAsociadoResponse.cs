@@ -10,5 +10,11 @@ public class SRTComercializadorAsociadoResponse
 
     public int AsociadoId { get; set; }
 
+    public string? Descripcion { get; set; }
+
+    public long CUIL { get; set; }
+
+    public string? RazonSocial { get; set; }
+
     public DateTime? FechaBaja { get; set; }
 }

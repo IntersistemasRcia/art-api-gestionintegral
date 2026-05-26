@@ -8,4 +8,6 @@ public class SRTComercializadorAsociadosGetByComercializadorQuery : IRequest<IRe
     public int SRTComercializadorInterno { get; set; }
 
     public bool IncluirInactivos { get; set; } = false;
+
+    public long? CUIL { get; set; }
 }

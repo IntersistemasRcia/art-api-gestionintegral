@@ -42,9 +42,13 @@ public class SRTComercializadoresGetAllHandler : IRequestHandler<SRTComercializa
                             var comercializadorOrganizador = await unitOfWork.Repository<SRTComercializadorOrganizador>().GetFirstOrDefaultAsync(comercializadorAsociado.AsociadoId);
                             if (comercializadorOrganizador != null)
                             {
+                                var referenteDatos = await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == comercializadorOrganizador.CUIL);
+
                                 comercializadorOrganizador.TrimAllStrings();
                                 comercializadorAsociado.Descripcion = comercializadorOrganizador.Observaciones;
                                 comercializadorAsociado.Interno = comercializadorOrganizador.Interno;
+                                comercializadorAsociado.CUIL = comercializadorOrganizador?.CUIL ?? 0;
+                                comercializadorAsociado.RazonSocial = referenteDatos?.RazonSocial ?? string.Empty;
                             }
 
                             break;
@@ -54,9 +58,13 @@ public class SRTComercializadoresGetAllHandler : IRequestHandler<SRTComercializa
                             var comercializadorGrupo = await unitOfWork.Repository<SRTComercializadorGOrganizador>().GetFirstOrDefaultAsync(comercializadorAsociado.AsociadoId);
                             if (comercializadorGrupo != null)
                             {
+                                var referenteDatos = await unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == comercializadorGrupo.CUIL);
+
                                 comercializadorGrupo.TrimAllStrings();
                                 comercializadorAsociado.Descripcion = comercializadorGrupo.Descripcion;
                                 comercializadorAsociado.Interno = comercializadorGrupo.Interno;
+                                comercializadorAsociado.CUIL = comercializadorGrupo?.CUIL ?? 0;
+                                comercializadorAsociado.RazonSocial = referenteDatos?.RazonSocial ?? string.Empty;
                             }
                             break;
                     }
@@ -64,7 +72,7 @@ public class SRTComercializadoresGetAllHandler : IRequestHandler<SRTComercializa
                 }
                 else
                 {
-                    
+
                 }
             }
 
