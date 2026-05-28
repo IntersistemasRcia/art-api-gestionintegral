@@ -2,14 +2,9 @@
 using core.Exceptions;
 using core.Models;
 using core.Vms;
-using core.Models.SRT;
-using ArtApiGestionIntegral.core.Vms;
 using core.Features.ComercializadoresPeriodosPagos.Specs;
-using core.Features.SRTPolizas.Specs;
 using AutoMapper;
 using MediatR;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace core.Features.ComercializadoresPeriodosPagos.Queries.GetAll;
 
