@@ -145,6 +145,8 @@ public class MappingProfile : Profile
 
         CreateMap<AfiliadoDato, AfiliadoVm>();
 
+        CreateMap<AfiliadoCuentaCorriente, AfiliadoCuentaCorrienteVm>();
+
         CreateMap<RefLocalidad, LocalidadVm>()
             .ForMember(s => s.ProvinciaDescripcion, d => d.MapFrom(x => x.SRTProvincia != null ? x.SRTProvincia.Nombre.Trim() : string.Empty));
 
