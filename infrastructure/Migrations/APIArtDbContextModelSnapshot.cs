@@ -73,7 +73,8 @@ namespace core.Migrations
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("Interno");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
 
@@ -205,6 +206,9 @@ namespace core.Migrations
 
                     b.HasKey("Interno")
                         .HasName("AfiCta_PorInterno");
+
+                    b.HasIndex("CuitAportante")
+                        .IsUnique();
 
                     b.ToTable("AfiliadoCuentaCorriente", (string)null);
                 });
@@ -354,7 +358,7 @@ namespace core.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
 
-                    b.Property<double?>("CUIL")
+                    b.Property<double>("CUIL")
                         .HasColumnType("float");
 
                     b.Property<int?>("CodLocalidadPostal")
@@ -371,10 +375,11 @@ namespace core.Migrations
                         .HasColumnType("nchar(500)")
                         .IsFixedLength();
 
-                    b.Property<double?>("DocNumero")
+                    b.Property<double>("DocNumero")
                         .HasColumnType("float");
 
                     b.Property<string>("DocTipo")
+                        .IsRequired()
                         .HasMaxLength(5)
                         .HasColumnType("nchar(5)")
                         .IsFixedLength();
@@ -427,7 +432,6 @@ namespace core.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Nombre")
-                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nchar(100)")
                         .IsFixedLength();
@@ -451,8 +455,7 @@ namespace core.Migrations
                     b.HasIndex("Nacionalidad");
 
                     b.HasIndex(new[] { "CUIL" }, "Afi_PorCUIL")
-                        .IsUnique()
-                        .HasFilter("[CUIL] IS NOT NULL");
+                        .IsUnique();
 
                     b.ToTable("AfiliadoDatos", t =>
                         {
@@ -32283,6 +32286,16 @@ namespace core.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("core.Models.AfiliadoCuentaCorriente", b =>
+                {
+                    b.HasOne("core.Models.AfiliadoDato", "AfiliadoDatos")
+                        .WithOne()
+                        .HasForeignKey("core.Models.AfiliadoCuentaCorriente", "CuitAportante")
+                        .HasPrincipalKey("core.Models.AfiliadoDato", "CUIL");
+
+                    b.Navigation("AfiliadoDatos");
                 });
 
             modelBuilder.Entity("core.Models.AfiliadoDato", b =>
