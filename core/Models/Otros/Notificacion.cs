@@ -1,13 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using core.Models.Common;
+using System.Reflection;
 
 namespace core.Models;
 
-public partial class Notificacione
+public class Notificacion : BaseModel
 {
-    public int Interno { get; set; }
-
     public int? ModuloInterno { get; set; }
+
+    public Modulo? Modulos { get; set; }
 
     public string? Titulo { get; set; }
 
