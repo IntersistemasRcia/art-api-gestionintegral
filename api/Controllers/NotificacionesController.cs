@@ -35,7 +35,7 @@ public class NotificacionesController : BaseApiController
         var ret = await _unitOfWork.Repository<Notificacion>().GetFirstOrDefaultAsync(spec);
         if (ret == null)
         {
-            throw new BadRequestException("Notificación no encontrada");
+            throw new NotFoundException("Notificación no encontrada");
         }
 
         return Ok(ret);
