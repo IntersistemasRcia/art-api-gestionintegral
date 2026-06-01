@@ -255,7 +255,7 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<Modulo> Modulos { get; set; }
 
-    public virtual DbSet<Notificacione> Notificaciones { get; set; }
+    public virtual DbSet<Notificacion> Notificaciones { get; set; }
 
     public virtual DbSet<ObjetoReclamo> ObjetoReclamos { get; set; }
 
@@ -1027,21 +1027,11 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<VDenunciaInvestigacionesAt> VDenunciaInvestigacionesAts { get; set; }
 
-    public virtual DbSet<VEmpleador> VEmpleadors { get; set; }
+    public virtual DbSet<VEmpleador> VEmpleadores { get; set; }
 
-    public virtual DbSet<VEmpleadorDdjj> VEmpleadorDdjjs { get; set; }
+    public virtual DbSet<VEmpleadorDdjj> VEmpleadoresDdjjs { get; set; }
 
-    public virtual DbSet<VEmpleadorDdjj202409231744> VEmpleadorDdjj202409231744s { get; set; }
-
-    public virtual DbSet<VEmpleadorDdjj20241210> VEmpleadorDdjj20241210s { get; set; }
-
-    public virtual DbSet<VEmpleadorDdjj240715> VEmpleadorDdjj240715s { get; set; }
-
-    public virtual DbSet<VEmpleadorDdjj250204> VEmpleadorDdjj250204s { get; set; }
-
-    public virtual DbSet<VEmpleadorDdjj250205> VEmpleadorDdjj250205s { get; set; }
-
-    public virtual DbSet<VEmpleadorPagosComercializador> VEmpleadorPagosComercializadors { get; set; }
+    public virtual DbSet<VEmpleadorPagosComercializador> VEmpleadorPagosComercializadores { get; set; }
 
     public virtual DbSet<VExamenesPeriodico> VExamenesPeriodicos { get; set; }
 
@@ -3291,7 +3281,7 @@ public partial class APIArtDbContext : DbContext
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity<Notificacione>(entity =>
+        modelBuilder.Entity<Notificacion>(entity =>
         {
             entity.HasKey(e => e.Interno).HasName("Not_PorInterno");
 

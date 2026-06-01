@@ -1,6 +1,4 @@
 ﻿using core.Models.Common;
-using System;
-using System.Collections.Generic;
 
 namespace core.Models;
 
