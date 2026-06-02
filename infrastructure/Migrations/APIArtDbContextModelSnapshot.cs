@@ -7531,11 +7531,12 @@ namespace core.Migrations
                     b.ToTable("Modulos");
                 });
 
-            modelBuilder.Entity("core.Models.Notificacione", b =>
+            modelBuilder.Entity("core.Models.Notificacion", b =>
                 {
                     b.Property<int>("Interno")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("Interno");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
 
@@ -32505,6 +32506,15 @@ namespace core.Migrations
                         .HasForeignKey("InternoFormulario");
 
                     b.Navigation("Formulario");
+                });
+
+            modelBuilder.Entity("core.Models.Notificacion", b =>
+                {
+                    b.HasOne("core.Models.Modulo", "Modulos")
+                        .WithMany()
+                        .HasForeignKey("ModuloInterno");
+
+                    b.Navigation("Modulos");
                 });
 
             modelBuilder.Entity("core.Models.RefEstablecimiento", b =>
