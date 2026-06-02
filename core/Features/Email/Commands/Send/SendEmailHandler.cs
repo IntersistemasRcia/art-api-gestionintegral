@@ -1,7 +1,7 @@
 ﻿using ArtApiGestionIntegral.core.Contracts;
+using core.Models.Email;
 using MediatR;
 using Microsoft.Extensions.Configuration;
-using static core.Models.Email.EmailModels;
 
 namespace core.Features.Email.Commands.Send;
 

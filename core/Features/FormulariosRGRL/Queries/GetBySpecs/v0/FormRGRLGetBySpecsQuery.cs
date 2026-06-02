@@ -12,6 +12,8 @@ public class FormRGRLGetBySpecsQuery : IRequest<Pagination<FormularioRGRLVm>>, I
 
     public double? CUIT { get; set; }
 
+    public bool? SoloCompletados { get; set; } = false;
+
     // Paginación
     public int PageIndex { get; set; } = IPagination.DefaultPageIndex;
     public int PageSize { get; set; } = IPagination.DefaultPageSize;

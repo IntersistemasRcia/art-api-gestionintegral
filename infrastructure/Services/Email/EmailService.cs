@@ -5,7 +5,7 @@ using Microsoft.Extensions.Configuration;
 using MimeKit;
 using MimeKit.Utils;
 using System.Net;
-using static core.Models.Email.EmailModels;
+using core.Models.Email;
 
 namespace ArtApiGestionIntegral.logic.Services.Email;
 

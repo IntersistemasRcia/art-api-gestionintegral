@@ -14,6 +14,8 @@ public class FormRGRLGetBySpecsV1Query : IRequest<Pagination<FormularioRGRLVm>>,
 
     public List<int>? EmpresasId { get; set; }
 
+    public bool? SoloCompletados { get; set; } = false;
+
     // Paginación
     public int PageIndex { get; set; } = IPagination.DefaultPageIndex;
     public int PageSize { get; set; } = IPagination.DefaultPageSize;

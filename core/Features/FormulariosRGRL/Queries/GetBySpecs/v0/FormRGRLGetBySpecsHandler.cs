@@ -1,11 +1,12 @@
-﻿using core.Contracts;
+﻿using AutoMapper;
+using core.Contracts;
 using core.Exceptions;
+using core.Features.FormulariosRGRL.Specs.v0;
 using core.Models.FormulariosRAR;
 using core.Models.FormulariosRGRL;
 using core.Vms;
-using core.Features.FormulariosRGRL.Specs.v0;
-using AutoMapper;
 using MediatR;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace core.Features.FormulariosRGRL.Queries.GetBySpecs.v0;
 
@@ -23,7 +24,8 @@ public class FormRGRLGetBySpecsHandler : IRequestHandler<FormRGRLGetBySpecsQuery
     public async Task<Pagination<FormularioRGRLVm>> Handle(FormRGRLGetBySpecsQuery request, CancellationToken cancellationToken)
     {
         var totalRecords = await unitOfWork.Repository<RespuestaFormulario>().CountAsync(x =>
-            !request.CUIT.HasValue || x.RefEstablecimiento!.ReferenteDatos!.CUIT == request.CUIT);
+            !request.CUIT.HasValue || x.RefEstablecimiento!.ReferenteDatos!.CUIT == request.CUIT &&
+            (!request.SoloCompletados.HasValue || request.SoloCompletados == false || x.CompletadoFechaHora != null));
 
         // Implementación de paginación
         request.PageIndex = Math.Max(1, request.PageIndex);

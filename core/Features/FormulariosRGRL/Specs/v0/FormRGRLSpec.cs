@@ -12,7 +12,8 @@ namespace core.Features.FormulariosRGRL.Specs.v0;
 public class FormRGRLSpec : BaseSpecification<RespuestaFormulario>
 {
     public FormRGRLSpec(FormRGRLGetBySpecsQuery query) : base (x =>
-        !query.CUIT.HasValue || x.RefEstablecimiento!.ReferenteDatos!.CUIT == query.CUIT)
+        (!query.CUIT.HasValue || x.RefEstablecimiento!.ReferenteDatos!.CUIT == query.CUIT) &&
+        (!query.SoloCompletados.HasValue || query.SoloCompletados == false || x.CompletadoFechaHora != null))
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);

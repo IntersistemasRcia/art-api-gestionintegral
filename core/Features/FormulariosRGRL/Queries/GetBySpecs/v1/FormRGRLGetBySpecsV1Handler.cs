@@ -8,6 +8,7 @@ using core.Models.FormulariosRGRL;
 using core.Vms;
 using Dapper;
 using MediatR;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 
 namespace core.Features.FormulariosRGRL.Queries.GetByCUIT.v1;
@@ -39,7 +40,8 @@ public class FormRGRLGetBySpecsV1Handler : IRequestHandler<FormRGRLGetBySpecsV1Q
         }
 
         var totalRecords = await unitOfWork.Repository<RespuestaFormulario>().CountAsync(x =>
-            (request.RolName == "Administrador" && (request.EmpresasId == null || !request.EmpresasId.Any())) || request.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno));
+            (request.RolName == "Administrador" && (request.EmpresasId == null || !request.EmpresasId.Any())) || request.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno) &&
+            (!request.SoloCompletados.HasValue || request.SoloCompletados == false || x.CompletadoFechaHora != null));
         
 
         // Implementación de paginación

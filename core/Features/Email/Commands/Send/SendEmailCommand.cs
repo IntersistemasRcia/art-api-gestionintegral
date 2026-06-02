@@ -1,5 +1,5 @@
-﻿using MediatR;
-using static core.Models.Email.EmailModels;
+﻿using core.Models.Email;
+using MediatR;
 
 namespace core.Features.Email.Commands.Send;
 

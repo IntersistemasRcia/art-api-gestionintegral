@@ -1,4 +1,4 @@
-﻿using static core.Models.Email.EmailModels;
+﻿using core.Models.Email;
 
 namespace ArtApiGestionIntegral.core.Contracts;
 
