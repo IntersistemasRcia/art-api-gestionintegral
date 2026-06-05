@@ -8,6 +8,7 @@ using core.Models.FormulariosRGRL;
 using core.Vms;
 using Dapper;
 using MediatR;
+using System.Linq.Expressions;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 
@@ -39,15 +40,16 @@ public class FormRGRLGetBySpecsV1Handler : IRequestHandler<FormRGRLGetBySpecsV1Q
             }            
         }
 
-        var totalRecords = await unitOfWork.Repository<RespuestaFormulario>().CountAsync(x =>
-            (request.RolName == "Administrador" && (request.EmpresasId == null || !request.EmpresasId.Any())) || request.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno) &&
-            (!request.SoloCompletados.HasValue || request.SoloCompletados == false || x.CompletadoFechaHora != null));
+        Expression<Func<RespuestaFormulario, bool>> criteria = x => 
+            (request.RolName == "Administrador" && (request.EmpresasId == null || !request.EmpresasId.Any()) || request.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno)) &&
+            (!request.SoloCompletados.HasValue || request.SoloCompletados == false || x.CompletadoFechaHora != null);
+        var totalRecords = await unitOfWork.Repository<RespuestaFormulario>().CountAsync(criteria);
         
 
         // Implementación de paginación
         request.PageIndex = Math.Max(1, request.PageIndex);
         request.PageSize = Math.Max(1, request.PageSize);
-        var list = await unitOfWork.Repository<RespuestaFormulario>().GetAllAsync(new FormRGRLSpecV1(request));
+        var list = await unitOfWork.Repository<RespuestaFormulario>().GetAllAsync(new FormRGRLSpecV1(request) { Criteria = criteria });
 
         var data = mapper.Map<List<FormularioRGRLVm>>(list);
 

@@ -9,9 +9,7 @@ namespace core.Features.FormulariosRGRL.Specs.v1;
 
 public class FormRGRLSpecV1 : BaseSpecification<RespuestaFormulario>
 {
-    public FormRGRLSpecV1(FormRGRLGetBySpecsV1Query query) : base (x =>
-        (query.RolName == "Administrador" && (query.EmpresasId == null || !query.EmpresasId.Any())) || query.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno) &&
-        (!query.SoloCompletados.HasValue || query.SoloCompletados == false || x.CompletadoFechaHora != null))
+    public FormRGRLSpecV1(FormRGRLGetBySpecsV1Query query) : base ()
     {
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.ReferenteDatos)!);
         AddInclude(x => x.Include(x => x.RefEstablecimiento)!.ThenInclude(x => x.SRTLocalidad)!);
