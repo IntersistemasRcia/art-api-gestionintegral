@@ -12,7 +12,7 @@ public class SRTPolizaHistoralCfg : IEntityTypeConfiguration<SRTPolizaHistorial>
 
         builder.HasIndex(e => e.SRTPolizaInterno);
 
-        //builder.ToTable("SRTPolizasHistorial");        
+        builder.ToTable("SRTPolizasHistorial", t => t.ExcludeFromMigrations());
 
         builder.Property(e => e.AlicuotaCuotaVariable).HasColumnName("Alicuota_CuotaVariable");
         builder.Property(e => e.AlicuotaFfe).HasColumnName("Alicuota_FFE");

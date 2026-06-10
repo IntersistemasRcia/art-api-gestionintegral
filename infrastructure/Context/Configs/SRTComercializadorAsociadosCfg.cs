@@ -7,6 +7,7 @@ internal class SRTComercializadorAsociadosCfg : IEntityTypeConfiguration<SRTCome
 {
     public void Configure(EntityTypeBuilder<SRTComercializadorAsociado> builder)
     {
+        builder.ToTable("SRTComercializadorAsociados", t => t.ExcludeFromMigrations());
         builder.Property(e => e.Interno).HasColumnName("SRTComercializadorAsociadoInterno");
         builder.Property(e => e.SRTComercializadorInterno).HasColumnName("SRTComercializadorInterno");
 

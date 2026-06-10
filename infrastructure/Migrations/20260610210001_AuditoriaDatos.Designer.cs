@@ -12,8 +12,8 @@ using core.Models;
 namespace core.Migrations
 {
     [DbContext(typeof(APIArtDbContext))]
-    [Migration("20260610201637_AjustesAuditoria")]
-    partial class AjustesAuditoria
+    [Migration("20260610210001_AuditoriaDatos")]
+    partial class AuditoriaDatos
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -12486,7 +12486,10 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "ReferenteDatosInterno" }, "SRTCom_PorReferenteDatosInterno");
 
-                    b.ToTable("SRTComercializador", (string)null);
+                    b.ToTable("SRTComercializador", null, t =>
+                        {
+                            t.ExcludeFromMigrations();
+                        });
                 });
 
             modelBuilder.Entity("core.Models.SRT.SRTComercializadorAsociado", b =>
@@ -12539,7 +12542,10 @@ namespace core.Migrations
 
                     b.HasIndex("SRTComercializadorInterno");
 
-                    b.ToTable("SRTComercializadorAsociados");
+                    b.ToTable("SRTComercializadorAsociados", null, t =>
+                        {
+                            t.ExcludeFromMigrations();
+                        });
                 });
 
             modelBuilder.Entity("core.Models.SRT.SRTComercializadorGOrganizador", b =>
@@ -12591,7 +12597,10 @@ namespace core.Migrations
 
                     b.HasKey("Interno");
 
-                    b.ToTable("SRTComercializadoresGOrganizadores");
+                    b.ToTable("SRTComercializadoresGOrganizadores", null, t =>
+                        {
+                            t.ExcludeFromMigrations();
+                        });
                 });
 
             modelBuilder.Entity("core.Models.SRT.SRTComercializadorOrganizador", b =>
@@ -12648,7 +12657,10 @@ namespace core.Migrations
 
                     b.HasIndex("SRTComercializadorGOrganizadorInterno");
 
-                    b.ToTable("SRTComercializadoresOrganizadores");
+                    b.ToTable("SRTComercializadoresOrganizadores", null, t =>
+                        {
+                            t.ExcludeFromMigrations();
+                        });
                 });
 
             modelBuilder.Entity("core.Models.SRT.SRTComunicacionesLog", b =>
@@ -12960,7 +12972,10 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "SRTComercializadorInterno" }, "SRTPol_PorSRTComercializadorInterno");
 
-                    b.ToTable("SRTPoliza", (string)null);
+                    b.ToTable("SRTPoliza", null, t =>
+                        {
+                            t.ExcludeFromMigrations();
+                        });
                 });
 
             modelBuilder.Entity("core.Models.SRT.SRTPolizaHistorial", b =>
@@ -13193,7 +13208,10 @@ namespace core.Migrations
 
                     b.HasIndex("SRTPolizaInterno");
 
-                    b.ToTable("SRTPolizasHistorial");
+                    b.ToTable("SRTPolizasHistorial", null, t =>
+                        {
+                            t.ExcludeFromMigrations();
+                        });
                 });
 
             modelBuilder.Entity("core.Models.SRTLocalidad", b =>
