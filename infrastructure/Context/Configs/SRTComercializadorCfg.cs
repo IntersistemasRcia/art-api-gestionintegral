@@ -10,7 +10,7 @@ public class SRTComercializadorCfg : IEntityTypeConfiguration<SRTComercializador
     {
         builder.HasKey(e => e.Interno).HasName("SRTCom_PorSRTComercializadorInterno");
 
-        builder.ToTable("SRTComercializador");
+        builder.ToTable("SRTComercializador", t => t.ExcludeFromMigrations());
 
         builder.HasIndex(e => e.Cuil, "SRTCom_PorCUIL");
 

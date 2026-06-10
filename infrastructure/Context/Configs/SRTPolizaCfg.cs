@@ -12,7 +12,7 @@ public class SRTPolizaCfg : IEntityTypeConfiguration<SRTPoliza>
 
         builder.HasKey(e => e.Interno).HasName("SRTPol_PorSRTPolizaInterno");
 
-        builder.ToTable("SRTPoliza");
+        builder.ToTable("SRTPoliza", t => t.ExcludeFromMigrations());
 
         builder.HasIndex(e => e.Cuit, "SRTPol_PorCUIT");
 

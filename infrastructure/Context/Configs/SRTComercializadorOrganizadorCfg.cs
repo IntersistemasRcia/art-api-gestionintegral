@@ -8,6 +8,7 @@ public class SRTComercializadorOrganizadorCfg : IEntityTypeConfiguration<SRTCome
 {
     public void Configure(EntityTypeBuilder<SRTComercializadorOrganizador> builder)
     {
+        builder.ToTable("SRTComercializadoresOrganizadores", t => t.ExcludeFromMigrations());
         //builder.HasOne(x => x.ReferenteDatos)
         //    .WithMany()
         //    .HasForeignKey(x => x.ReferenteDatosInterno)
