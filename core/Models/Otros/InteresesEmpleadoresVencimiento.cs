@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using core.Models.Common;
 
 namespace core.Models;
 
-public partial class InteresesEmpleadoresVencimiento
+public class InteresesEmpleadoresVencimiento : AuditableModel
 {
-    public int Interno { get; set; }
-
     public int? Periodo { get; set; }
 
     public DateOnly? Vencimiento0a3 { get; set; }

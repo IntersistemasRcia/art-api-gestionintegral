@@ -3,22 +3,32 @@ using core.Models.Common;
 using core.Models.Denuncias;
 using core.Models.FormulariosRAR;
 using core.Models.FormulariosRGRL;
+using core.Models.Otros;
 using core.Models.SRT;
 using core.Models.SVCC;
+using Dapper;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.Extensions.Configuration;
 using System.Reflection;
+using System.Text;
 
 namespace core.Models;
 
 public partial class APIArtDbContext : DbContext
 {
     private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly IConfiguration _configuration;
+    private List<Dictionary<string, object>> cambioDatos;
 
-    public APIArtDbContext(DbContextOptions<APIArtDbContext> options, IHttpContextAccessor httpContextAccessor)
+    public APIArtDbContext(DbContextOptions<APIArtDbContext> options, IHttpContextAccessor httpContextAccessor, IConfiguration configuration)
         : base(options)
     {
         _httpContextAccessor = httpContextAccessor;
+        _configuration = configuration;
     }
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
@@ -35,20 +45,20 @@ public partial class APIArtDbContext : DbContext
                     entry.Entity.CreatedBy = userId;
                     entry.Entity.UpdatedAt = null;
                     //entry.Entity.GUID = Guid.NewGuid();
-                    //RegistrarAuditoriaDatos(entry, userId, EntityState.Added);
+                    RegistrarAuditoriaDatos(entry, userId, EntityState.Added);
 
                     break;
                 case EntityState.Modified:
                     entry.Entity.UpdatedAt = DateTime.Now;
                     entry.Entity.UpdatedBy = userId;
-                    //RegistrarAuditoriaDatos(entry, userId, EntityState.Modified);
+                    RegistrarAuditoriaDatos(entry, userId, EntityState.Modified);
 
                     break;
                 case EntityState.Deleted:
                     entry.State = EntityState.Modified;
                     entry.Entity.DeletedAt = DateTime.Now;
                     entry.Entity.DeletedBy = userId;
-                    //RegistrarAuditoriaDatos(entry, userId, EntityState.Modified);
+                    RegistrarAuditoriaDatos(entry, userId, EntityState.Modified);
 
                     break;
             }
@@ -58,7 +68,7 @@ public partial class APIArtDbContext : DbContext
 
         //Envio las auditorias
         //if (!Debugger.IsAttached)
-        //    await GrabarAuditorias();
+        await GrabarAuditorias();
 
         return ret;
     }
@@ -1184,6 +1194,8 @@ public partial class APIArtDbContext : DbContext
     public virtual DbSet<SVCCDenunciaDetalle> SVCCDenunciaDetalles { get; set; }
 
     public virtual DbSet<SVCCDenunciasLog> SVCCDenunciasLog { get; set; }
+
+    public virtual DbSet<InteresPorMora> InteresesPorMora { get; set; }
 
     #endregion
 
@@ -14570,4 +14582,122 @@ public partial class APIArtDbContext : DbContext
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+
+    private void RegistrarAuditoriaDatos(EntityEntry entity, string userId, EntityState entityState)
+    {
+        cambioDatos.Clear();
+
+        IProperty idProp;
+        object idValue;
+        idProp = entity.OriginalValues.Properties.FirstOrDefault(x => x.Name == "GUID");
+
+        if (entityState == EntityState.Modified)
+        {
+            idValue = entity.OriginalValues[idProp];
+        }
+        else
+        {
+            idValue = entity.CurrentValues[idProp];
+        }
+
+        var entityType = entity.Entity.GetType();
+        var mapping = entity.Context.Model.FindEntityType(entityType);
+        var auditoriaCambioDatos = new Dictionary<string, object>
+        {
+            { "Usuario", userId },
+            { "Tabla", mapping!.GetTableName()! },
+            { "TablaIdentificador", (Guid)idValue },
+            { "Accion", GetAccion(entity.State.ToString()) },
+            { "Timestamp", DateTime.Now },
+            { "Cambios", GetChanges(entity, entityState) }
+        };
+
+        cambioDatos.Add(auditoriaCambioDatos);
+    }
+
+    private static string GetChanges(EntityEntry entity, EntityState entityState)
+    {
+        var ignoreCols = new List<string>() { "Id", "GUID", "CreatedBy", "LasModifiedBy", "CreatedDate", "LastModifiedDate", "LastModifiedBy" };
+        if (entityState == EntityState.Added)
+        {
+            ignoreCols.AddRange(new List<string>() { "DeletedDate", "DeletedObs" });
+        }
+        var changes = new StringBuilder();
+
+        if (entityState == EntityState.Modified)
+        {
+            foreach (var property in entity.OriginalValues.Properties)
+            {
+                if (!ignoreCols.Contains(property.Name))
+                {
+                    var originalValue = entity.OriginalValues[property];
+                    var currentValue = entity.CurrentValues[property];
+                    if (!Equals(originalValue, currentValue))
+                    {
+                        changes.AppendLine($"{property.Name}: De '{originalValue}' a '{currentValue}'");
+                    }
+                }
+            }
+        }
+        else
+        {
+            foreach (var property in entity.OriginalValues.Properties)
+            {
+                if (!ignoreCols.Contains(property.Name))
+                {
+                    var currentValue = entity.CurrentValues[property];
+                    changes.AppendLine($"{property.Name}: '{currentValue}'");
+                }
+            }
+            ;
+        }
+        return changes.ToString();
+    }
+
+    private static string GetAccion(string entityState)
+    {
+        switch (entityState)
+        {
+            case "Added":
+                return "Agrega";
+
+            case "Modified":
+                return "Modifica";
+            default:
+                return string.Empty;
+        }
+    }
+
+    private async Task GrabarAuditorias()
+    {
+        if (cambioDatos.Count == 0)
+            return;
+
+        var connectionString = _configuration.GetConnectionString("AuditoriaConnection");
+        if (string.IsNullOrWhiteSpace(connectionString))
+            return;
+
+        const string sql = @"
+            INSERT INTO [AuditoriaCambiosDatos]
+                ([Usuario], [Tabla], [TablaIdentificador], [Accion], [Cambios])
+            VALUES
+                (@Usuario, @Tabla, @TablaIdentificador, @Accion, @Cambios);";
+
+        await using var connection = new SqlConnection(connectionString);
+        await connection.OpenAsync();
+
+        try
+        {
+            foreach (var cambio in cambioDatos)
+            {
+                await connection.ExecuteAsync(sql, cambio);
+            }
+        }
+        finally
+        {
+            connection.Close();
+            connection.Dispose();
+            cambioDatos.Clear();
+        }
+    }
 }

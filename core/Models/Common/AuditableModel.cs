@@ -15,4 +15,6 @@ public class AuditableModel : BaseModel
     public string? DeletedBy { get; set; }
 
     public string? DeletedObs { get; set; }
+
+    public Guid GUID { get; set; } = Guid.NewGuid();
 }

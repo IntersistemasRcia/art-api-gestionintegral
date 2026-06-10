@@ -2772,6 +2772,9 @@ namespace core.Migrations
                     b.Property<DateTime>("FechaHora")
                         .HasColumnType("datetime2");
 
+                    b.Property<Guid>("GUID")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<long>("Poliza")
                         .HasColumnType("bigint");
 
@@ -3988,6 +3991,9 @@ namespace core.Migrations
                         .HasColumnType("nchar(50)")
                         .IsFixedLength();
 
+                    b.Property<Guid>("GUID")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int>("NroPreDenuncia")
                         .HasColumnType("int");
 
@@ -4052,6 +4058,9 @@ namespace core.Migrations
 
                     b.Property<string>("Descripcion")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("GUID")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -4121,6 +4130,9 @@ namespace core.Migrations
                     b.Property<string>("DomicilioYCalle")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<Guid>("GUID")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("InternoDenuncia")
                         .HasColumnType("int");
@@ -4192,6 +4204,9 @@ namespace core.Migrations
                     b.Property<string>("EstaConsciente")
                         .HasMaxLength(2)
                         .HasColumnType("nvarchar(2)");
+
+                    b.Property<Guid>("GUID")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Gravedad")
                         .HasMaxLength(100)
@@ -4277,6 +4292,9 @@ namespace core.Migrations
 
                     b.Property<byte[]>("Formulario")
                         .HasColumnType("image");
+
+                    b.Property<Guid>("GUID")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int?>("OperadorInterno")
                         .HasColumnType("int");
@@ -4920,6 +4938,9 @@ namespace core.Migrations
                         .HasMaxLength(2)
                         .IsUnicode(false)
                         .HasColumnType("varchar(2)");
+
+                    b.Property<Guid>("GUID")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("GranInvalidez")
                         .HasMaxLength(1)
@@ -6742,8 +6763,32 @@ namespace core.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DeletedObs")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("GUID")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int?>("Periodo")
                         .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateOnly?>("Vencimiento0a3")
                         .HasColumnType("date");
@@ -7542,6 +7587,60 @@ namespace core.Migrations
                         .HasFilter("[Codigo] IS NOT NULL");
 
                     b.ToTable("ObjetoReclamo", (string)null);
+                });
+
+            modelBuilder.Entity("core.Models.Otros.InteresPorMora", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DeletedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DeletedObs")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("FechaDesde")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaHasta")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("GUID")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal?>("InteresDiario")
+                        .HasPrecision(10, 6)
+                        .HasColumnType("decimal(10,6)");
+
+                    b.Property<decimal?>("InteresMensual")
+                        .HasPrecision(10, 6)
+                        .HasColumnType("decimal(10,6)");
+
+                    b.Property<string>("Norma")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Interno");
+
+                    b.ToTable("InteresesPorMora");
                 });
 
             modelBuilder.Entity("core.Models.Pesecaratula", b =>
@@ -12344,6 +12443,9 @@ namespace core.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(63)");
 
+                    b.Property<Guid>("GUID")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateOnly?>("InicioFecha")
                         .HasColumnType("date");
 
@@ -12414,6 +12516,9 @@ namespace core.Migrations
                     b.Property<DateTime?>("FechaBaja")
                         .HasColumnType("datetime2");
 
+                    b.Property<Guid>("GUID")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int>("SRTComercializadorInterno")
                         .HasColumnType("int")
                         .HasColumnName("SRTComercializadorInterno");
@@ -12466,6 +12571,9 @@ namespace core.Migrations
                     b.Property<string>("Email")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<Guid>("GUID")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int>("ReferenteDatosInterno")
                         .HasColumnType("int");
 
@@ -12511,6 +12619,9 @@ namespace core.Migrations
 
                     b.Property<string>("Email")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("GUID")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Observaciones")
                         .HasColumnType("nvarchar(max)");
@@ -12772,6 +12883,9 @@ namespace core.Migrations
                     b.Property<int?>("FirmanteEmpleadorInterno")
                         .HasColumnType("int");
 
+                    b.Property<Guid>("GUID")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<double?>("MasaSalarial")
                         .HasColumnType("float");
 
@@ -13012,6 +13126,9 @@ namespace core.Migrations
                     b.Property<int?>("FirmanteEmpleadorInterno")
                         .HasColumnType("int");
 
+                    b.Property<Guid>("GUID")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<double?>("MasaSalarial")
                         .HasColumnType("float");
 
@@ -13190,6 +13307,9 @@ namespace core.Migrations
                     b.Property<DateTime?>("FechaDenuncia")
                         .HasColumnType("datetime2");
 
+                    b.Property<Guid>("GUID")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int?>("MotivoBaja")
                         .HasColumnType("int");
 
@@ -13266,6 +13386,9 @@ namespace core.Migrations
 
                     b.Property<DateTime?>("FechaRegularizacion")
                         .HasColumnType("datetime2");
+
+                    b.Property<Guid>("GUID")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("NotificacionRegularizacion")
                         .HasColumnType("datetime2");
