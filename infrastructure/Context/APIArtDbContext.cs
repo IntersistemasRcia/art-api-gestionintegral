@@ -22,7 +22,7 @@ public partial class APIArtDbContext : DbContext
 {
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IConfiguration _configuration;
-    private List<Dictionary<string, object>> cambioDatos;
+    private List<Dictionary<string, object>> cambioDatos = new();
 
     public APIArtDbContext(DbContextOptions<APIArtDbContext> options, IHttpContextAccessor httpContextAccessor, IConfiguration configuration)
         : base(options)
