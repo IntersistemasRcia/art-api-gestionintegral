@@ -22,10 +22,12 @@ public class PresentacionGetLatestHandler
         _usuarioService = usuarioService;
     }
 
+    private string[] rolesAdmin = new[] { "Administrador", "AdministradorArt" };
+
     public async Task<Pagination<PresentacionVm>> Handle(PresentacionGetLatestQuery request, CancellationToken cancellationToken)
     {
         request.Rol = _usuarioService.GetRolName();
-        if (request.Rol != "Administrador")
+        if (!rolesAdmin.Contains(request.Rol))
         {
             if (request.EmpleadorCuit == null || request.EmpleadorCuit.Count == 0)
             {
@@ -33,7 +35,7 @@ public class PresentacionGetLatestHandler
             }
         }
 
-        var totalRecords = await _unitOfWork.Repository<SvccPresentacion>().CountAsync(x => (request.Rol == "Administrador" && (request.EmpleadorCuit == null || !request.EmpleadorCuit.Any())) || request.EmpleadorCuit.Contains(x.EmpleadorCuit.Value));
+        var totalRecords = await _unitOfWork.Repository<SvccPresentacion>().CountAsync(x => (rolesAdmin.Contains(request.Rol) && (request.EmpleadorCuit == null || !request.EmpleadorCuit.Any())) || request.EmpleadorCuit.Contains(x.EmpleadorCuit.Value));
         var list = await _unitOfWork.Repository<SvccPresentacion>().GetAllAsync(new PresentacionesSpecs(request));
 
         var data = _mapper.Map<List<PresentacionVm>>(list);

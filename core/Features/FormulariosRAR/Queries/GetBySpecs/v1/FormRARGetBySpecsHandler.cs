@@ -18,6 +18,8 @@ public class ForRARGetBySpecsV1Handler : IRequestHandler<FormRARGetBySpecsV1Quer
     private readonly IMapper mapper;
     private readonly IUsuarioService usuarioService;
 
+
+
     public ForRARGetBySpecsV1Handler(IUnitOfWork unitOfWork, IMapper mapper, IUsuarioService usuarioService)
     {
         this.unitOfWork = unitOfWork;

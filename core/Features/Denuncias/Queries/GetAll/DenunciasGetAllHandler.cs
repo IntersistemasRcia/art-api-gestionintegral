@@ -17,6 +17,8 @@ public class DenunciasGetAllHandler : IRequestHandler<DenunciasGetAllQuery, Pagi
     private readonly IMapper mapper;
     private readonly IUsuarioService usuarioService;
 
+    private string[] rolesAdmin = new[] { "Administrador", "AdministradorArt" };
+
     public DenunciasGetAllHandler(IUnitOfWork unitOfWork, IMapper mapper, IUsuarioService usuarioService)
     {
         this.unitOfWork = unitOfWork;
@@ -33,7 +35,7 @@ public class DenunciasGetAllHandler : IRequestHandler<DenunciasGetAllQuery, Pagi
         var rolName = usuarioService.GetRolName();
         request.RolName = rolName;
 
-        if (rolName != "Administrador")
+        if (!rolesAdmin.Contains(rolName))
         {
             if (request.EmpCuit == null || !request.EmpCuit.Any())
             {

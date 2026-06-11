@@ -22,12 +22,14 @@ public class VEmpleadorDDJJGetAllHandler : IRequestHandler<VEmpleadorDDJJGetAllQ
         _usuarioService = usuarioService;
     }
 
+    private string[] rolesAdmin = new[] { "Administrador", "AdministradorArt" };
+
     public async Task<Pagination<VEmpleadorDDJJVm>> Handle(VEmpleadorDDJJGetAllQuery request, CancellationToken cancellationToken)
     {
         var rolName = _usuarioService.GetRolName();
         request.RolName = rolName;
 
-        if (rolName != "Administrador")
+        if (!rolesAdmin.Contains(rolName))
         {
             if (request.CUIT == null || !request.CUIT.Any())
             {
@@ -36,7 +38,7 @@ public class VEmpleadorDDJJGetAllHandler : IRequestHandler<VEmpleadorDDJJGetAllQ
         }
 
         var count = await _unitOfWork.Repository<VEmpleadorDdjj>().CountAsync(x =>
-            (request.RolName == "Administrador" && (request.CUIT == null || !request.CUIT.Any())) || request.CUIT.Contains((long)x.Cuit));
+            (rolesAdmin.Contains(request.RolName) && (request.CUIT == null || !request.CUIT.Any())) || request.CUIT.Contains((long)x.Cuit));
 
         var list = await _unitOfWork.Repository<VEmpleadorDdjj>().GetAllAsync(new VEmpleadorDDJJSpec(request));
 

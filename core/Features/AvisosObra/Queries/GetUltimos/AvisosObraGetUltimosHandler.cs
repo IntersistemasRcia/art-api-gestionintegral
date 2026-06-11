@@ -18,6 +18,7 @@ public class AvisosObraGetUltimosHandler : IRequestHandler<AvisosObraGetUltimosQ
     private readonly IMapper _mapper;
     private readonly IUsuarioService _usuarioService;
 
+    private string[] rolesAdmin = new[] { "Administrador", "AdministradorArt" };
     public AvisosObraGetUltimosHandler(IUnitOfWork unitOfWork, IMapper mapper, IUsuarioService usuarioService)
     {
         _unitOfWork = unitOfWork;
@@ -32,7 +33,7 @@ public class AvisosObraGetUltimosHandler : IRequestHandler<AvisosObraGetUltimosQ
         if (cuits.Length == 0)
         {
             var role = _usuarioService.GetRolName();
-            if (role != "Administrador")
+            if (!rolesAdmin.Contains(role))
             {
                 throw new BadRequestException("El campo Cuits es requerido para usuarios no administradores.");
             }

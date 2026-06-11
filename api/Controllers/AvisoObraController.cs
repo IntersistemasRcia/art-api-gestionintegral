@@ -24,13 +24,9 @@ public class AvisoObraController : BaseApiController
     }
 
     [HttpGet]
-    [Authorize(Roles = ROLES_ADMITIDOS)]
     [ProducesResponseType(typeof(IReadOnlyList<AvisoObraVm>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAllAsync([FromQuery] AvisosObraGetAllQuery query)
-    {
-        if (query.Cuit <= 0)
-            query.Cuit = GetCuitFromClaims();
-
+    {        
         var result = await _mediator.Send(query);
         return Ok(result);
     }
@@ -61,10 +57,7 @@ public class AvisoObraController : BaseApiController
     [ProducesResponseType(typeof(AvisoObraVm), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<AvisoObraVm>> CreateAsync([FromBody] AvisoObraCreateCommand command)
-    {
-        if (command.EmpleadorCUIT <= 0)
-            command.EmpleadorCUIT = GetCuitFromClaims();
-
+    {        
         command.EmpleadorRazonSocial ??= HttpContext.User?.Claims?.FirstOrDefault(x => x.Type == "name")?.Value;
 
         var result = await _mediator.Send(command);
@@ -72,7 +65,6 @@ public class AvisoObraController : BaseApiController
     }
 
     [HttpPut("{id}")]
-    [Authorize(Roles = ROLES_ADMITIDOS)]
     [ProducesResponseType(typeof(AvisoObraVm), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -83,7 +75,6 @@ public class AvisoObraController : BaseApiController
     }
 
     [HttpDelete("{id}")]
-    [Authorize(Roles = ROLES_ADMITIDOS)]
     [ProducesResponseType(typeof(AvisoObraVm), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
