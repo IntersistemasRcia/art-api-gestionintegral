@@ -6,6 +6,7 @@ using core.Models;
 using core.Models.FormulariosRGRL;
 using core.Vms;
 using MediatR;
+using System.Linq.Expressions;
 
 namespace core.Features.VEmpleadorDDJJ.Queries.GetAll;
 
@@ -37,10 +38,11 @@ public class VEmpleadorDDJJGetAllHandler : IRequestHandler<VEmpleadorDDJJGetAllQ
             }
         }
 
-        var count = await _unitOfWork.Repository<VEmpleadorDdjj>().CountAsync(x =>
-            (rolesAdmin.Contains(request.RolName) && (request.CUIT == null || !request.CUIT.Any())) || request.CUIT.Contains((long)x.Cuit));
+        Expression<Func<VEmpleadorDdjj, bool>> filter = x =>
+            (rolesAdmin.Contains(request.RolName) && (request.CUIT == null || !request.CUIT.Any())) || request.CUIT.Contains((long)x.Cuit);
+        var count = await _unitOfWork.Repository<VEmpleadorDdjj>().CountAsync(filter);
 
-        var list = await _unitOfWork.Repository<VEmpleadorDdjj>().GetAllAsync(new VEmpleadorDDJJSpec(request));
+        var list = await _unitOfWork.Repository<VEmpleadorDdjj>().GetAllAsync(new VEmpleadorDDJJSpec(request) { Criteria = filter });
 
         var pagesize = Convert.ToDecimal(request.PageSize);
         if (pagesize == 0 || pagesize == null) { pagesize = 1; }

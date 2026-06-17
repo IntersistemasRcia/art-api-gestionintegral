@@ -8,8 +8,7 @@ namespace core.Features.VEmpleadorDDJJ.Specs;
 
 public class VEmpleadorDDJJSpec : BaseSpecification<VEmpleadorDdjj>
 {
-    public VEmpleadorDDJJSpec(VEmpleadorDDJJGetAllQuery query) : base(x =>
-        (query.RolName == "Administrador" && (query.CUIT == null || !query.CUIT.Any())) || query.CUIT.Contains((long)x.Cuit))     
+    public VEmpleadorDDJJSpec(VEmpleadorDDJJGetAllQuery query) : base()     
     {
         // Ordenamiento múltiple
         if (!string.IsNullOrWhiteSpace(query.OrderBy))

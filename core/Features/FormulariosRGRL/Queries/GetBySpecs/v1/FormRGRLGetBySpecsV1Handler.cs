@@ -20,6 +20,8 @@ public class FormRGRLGetBySpecsV1Handler : IRequestHandler<FormRGRLGetBySpecsV1Q
     private readonly IMapper mapper;
     private readonly IUsuarioService usuarioService;
 
+    private string[] rolesAdmin = new[] { "Administrador", "AdministradorArt" };
+
     public FormRGRLGetBySpecsV1Handler(IUnitOfWork unitOfWork, IMapper mapper, IUsuarioService usuarioService)
     {
         this.unitOfWork = unitOfWork;
@@ -32,7 +34,7 @@ public class FormRGRLGetBySpecsV1Handler : IRequestHandler<FormRGRLGetBySpecsV1Q
         var rolName = usuarioService.GetRolName();
         request.RolName = rolName;
 
-        if (rolName != "Administrador")
+        if (!rolesAdmin.Contains(rolName))
         {
             if (request.EmpresasId == null || !request.EmpresasId.Any())
             {
@@ -41,7 +43,7 @@ public class FormRGRLGetBySpecsV1Handler : IRequestHandler<FormRGRLGetBySpecsV1Q
         }
 
         Expression<Func<RespuestaFormulario, bool>> criteria = x => 
-            (request.RolName == "Administrador" && (request.EmpresasId == null || !request.EmpresasId.Any()) || request.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno)) &&
+            (rolesAdmin.Contains(request.RolName) && (request.EmpresasId == null || !request.EmpresasId.Any()) || request.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno)) &&
             (!request.SoloCompletados.HasValue || request.SoloCompletados == false || x.CompletadoFechaHora != null);
         var totalRecords = await unitOfWork.Repository<RespuestaFormulario>().CountAsync(criteria);
         

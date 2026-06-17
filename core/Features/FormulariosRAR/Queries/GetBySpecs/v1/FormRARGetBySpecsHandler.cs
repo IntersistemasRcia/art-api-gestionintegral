@@ -18,7 +18,7 @@ public class ForRARGetBySpecsV1Handler : IRequestHandler<FormRARGetBySpecsV1Quer
     private readonly IMapper mapper;
     private readonly IUsuarioService usuarioService;
 
-
+    private string[] rolesAdmin = new[] { "Administrador", "AdministradorArt" };
 
     public ForRARGetBySpecsV1Handler(IUnitOfWork unitOfWork, IMapper mapper, IUsuarioService usuarioService)
     {
@@ -31,7 +31,7 @@ public class ForRARGetBySpecsV1Handler : IRequestHandler<FormRARGetBySpecsV1Quer
     {
         var rolName = usuarioService.GetRolName();
         request.RolName = rolName;
-        if (rolName != "Administrador")
+        if (!rolesAdmin.Contains(rolName))
         {
             if (request.EmpresasId == null || !request.EmpresasId.Any())
             {
@@ -45,19 +45,18 @@ public class ForRARGetBySpecsV1Handler : IRequestHandler<FormRARGetBySpecsV1Quer
             //}
         }
 
-        Expression<Func<FormularioRAR, bool>> filter = null;
-
-            
-        var totalRecords = await unitOfWork.Repository<FormularioRAR>().CountAsync(x =>
-            (request.RolName == "Administrador" && (request.EmpresasId == null || !request.EmpresasId.Any())) || request.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno)
+        Expression<Func<FormularioRAR, bool>> filter = x =>
+            (rolesAdmin.Contains(request.RolName) && (request.EmpresasId == null || !request.EmpresasId.Any())) || request.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno)
             && (!request.FechaPresentacion.HasValue || x.FechaPresentacion == request.FechaPresentacion.Value)
-            && (!request.RefEstablecimientoId.HasValue || x.InternoEstablecimiento == request.RefEstablecimientoId.Value));
+            && (!request.RefEstablecimientoId.HasValue || x.InternoEstablecimiento == request.RefEstablecimientoId.Value);
+            
+        var totalRecords = await unitOfWork.Repository<FormularioRAR>().CountAsync(filter);
 
         // Implementación de paginación
         request.PageIndex = Math.Max(1, request.PageIndex);
         request.PageSize = Math.Max(1, request.PageSize);
 
-        var list = await unitOfWork.Repository<FormularioRAR>().GetAllAsync(new FormRARSpecV1(request));
+        var list = await unitOfWork.Repository<FormularioRAR>().GetAllAsync(new FormRARSpecV1(request) { Criteria = filter });
 
         var data = mapper.Map<List<FormularioRARVm>>(list);
 
