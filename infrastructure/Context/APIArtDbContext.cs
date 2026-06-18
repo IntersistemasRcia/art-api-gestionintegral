@@ -6762,9 +6762,8 @@ public partial class APIArtDbContext : DbContext
 
         modelBuilder.Entity<VSiniestrosEmpleador>(entity =>
         {
-            entity
-                .HasKey(e => e.Interno)
-                .ToView("vSiniestrosEmpleador");
+            entity.HasKey(e => e.Interno);
+            entity.ToView("vSiniestrosEmpleador");
 
             entity.Property(e => e.Diagnostico)
                 .HasMaxLength(100)
