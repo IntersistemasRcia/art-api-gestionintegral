@@ -5,6 +5,7 @@ using core.Models.FormulariosRAR;
 using core.Vms;
 using AutoMapper;
 using MediatR;
+using Dapper;
 
 namespace core.Features.FormulariosRAR.Commands.Create;
 
@@ -27,7 +28,7 @@ public class FormRARCreateHandler : IRequestHandler<FormRARCreateCommand, Formul
         if (establecimiento == null)
             throw new BadRequestException("No existe Establecimiento");
 
-        establecimiento.SRTLocalidad = await unitOfWork.Repository<SRTLocalidad>().GetFirstOrDefaultAsync(establecimiento.SRTLocalidadInterno.Value);
+        establecimiento.SRTLocalidad = await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<SRTLocalidad>("SELECT * FROM SRTLocalidad WHERE Interno = @Interno", new { Interno = establecimiento.SRTLocalidadInterno.Value });
 
         var entity = mapper.Map<FormularioRAR>(request);
         entity.RefEstablecimiento = establecimiento;        

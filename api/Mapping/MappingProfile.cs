@@ -11,22 +11,12 @@ using core.Features.FormulariosRAR.Commands.Update;
 using core.Features.FormulariosRGRL.Commands.Create;
 using core.Features.FormulariosRGRL.Commands.Patch;
 using core.Features.FormulariosRGRL.Commands.Update;
-using core.Features.SRTAsociados;
-using core.Features.SRTAsociados.Commands.Create;
-using core.Features.SRTAsociados.Commands.Update;
-using core.Features.SRTComercializadores.Commands.Create;
-using core.Features.SRTComercializadores.Commands.Update;
-using core.Features.SRTGruposOrganizadores.Commands.Create;
-using core.Features.SRTGruposOrganizadores.Commands.Update;
-using core.Features.SRTOrganizadoresComercializadores.Commands.Create;
-using core.Features.SRTOrganizadoresComercializadores.Commands.Update;
 using core.Helpers;
 using core.Models;
 using core.Models.CertificadosCoberturaLog;
 using core.Models.Denuncias;
 using core.Models.FormulariosRAR;
 using core.Models.FormulariosRGRL;
-using core.Models.SRT;
 using core.Vms;
 
 namespace api.Mapping;
@@ -141,7 +131,6 @@ public class MappingProfile : Profile
         CreateMap<RefPais, PaisVm>()
             .ForMember(s => s.Codigo, d => d.MapFrom(x => x.Interno));
 
-        CreateMap<SRTProvincia, SRTProvinciaVm>();
 
         CreateMap<AfiliadoDato, AfiliadoVm>();
 
@@ -164,69 +153,13 @@ public class MappingProfile : Profile
         CreateMap<DenunciaInstancia, DenunciaInstanciaVm>();
 
         CreateMap<DenunciaInstanciaImagen, DenunciaInstanciaImagenVm>()
-            .ForMember(s => s.Imagen, d => d.MapFrom(x => Convert.ToBase64String(x.Imagen)));
+            .ForMember(s => s.Imagen, d => d.MapFrom(x => Convert.ToBase64String(x.Imagen)));                
 
-        CreateMap<SRTPoliza, SRTPolizaHistorial>()
-            .ForMember(s => s.SRTPolizaInterno, x => x.MapFrom(s => s.Interno))
-            .ForMember(s => s.Interno, x => x.Ignore());
-
-        CreateMap<SRTPoliza, SRTPolizaVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno))
-            .ForMember(d => d.SrtcomercializadorInterno, x => x.MapFrom(s => s.SRTComercializadorInterno))
-            .ForMember(d => d.ArchivoBase64, x => x.MapFrom(s => s.Archivo != null ? Convert.ToBase64String(s.Archivo) : null))
-            .ForMember(d => d.DiasParaVencimiento, x => x.MapFrom(s => s.VigenciaHasta.HasValue ? (int?)(s.VigenciaHasta.Value.ToDateTime(TimeOnly.MinValue) - DateTime.Today).Days : null))
-            .ForMember(d => d.ComercializadorCuil, x => x.MapFrom(s => s.SRTComercializador != null ? s.SRTComercializador.Cuil : null))
-            .ForMember(d => d.ComercializadorMatricula, x => x.MapFrom(s => s.SRTComercializador != null ? s.SRTComercializador.Matricula : null))
-            .ForMember(d => d.ComercializadorEmail, x => x.MapFrom(s => s.SRTComercializador != null ? s.SRTComercializador.Email : null))
-            .ForMember(d => d.ComercializadorTelefono, x => x.MapFrom(s => s.SRTComercializador != null ? s.SRTComercializador.Telefono : null))
-            .ForMember(d => d.ComercializadorMovil, x => x.MapFrom(s => s.SRTComercializador != null ? s.SRTComercializador.Movil : null))
-            .ForMember(d => d.ComercializadorReferenteRazonSocial, x => x.MapFrom(s => s.SRTComercializador != null && s.SRTComercializador.ReferenteDatos != null ? s.SRTComercializador.ReferenteDatos.RazonSocial : null))
-            .ForMember(d => d.FirmanteArtCuil, x => x.MapFrom(s => s.FirmanteArt != null ? s.FirmanteArt.Cuil : null))
-            .ForMember(d => d.FirmanteArtDenominacion, x => x.MapFrom(s => s.FirmanteArt != null ? s.FirmanteArt.Denominacion : null))
-            .ForMember(d => d.FirmanteEmpleadorCuil, x => x.MapFrom(s => s.FirmanteEmpleador != null ? s.FirmanteEmpleador.Cuil : null))
-            .ForMember(d => d.FirmanteEmpleadorDenominacion, x => x.MapFrom(s => s.FirmanteEmpleador != null ? s.FirmanteEmpleador.Denominacion : null))
-            .ForMember(d => d.SRTComercializadorDenominacion, x => x.Ignore());
-
-        CreateMap<SRTPoliza, SRTPolizaAcotadoVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno))
-            .ForMember(d => d.SrtcomercializadorInterno, x => x.MapFrom(s => s.SRTComercializadorInterno))
-            .ForMember(d => d.ComercializadorCuil, x => x.MapFrom(s => s.SRTComercializador != null ? s.SRTComercializador.Cuil : null))
-            .ForMember(d => d.ComercializadorMatricula, x => x.MapFrom(s => s.SRTComercializador != null ? s.SRTComercializador.Matricula : null))
-            .ForMember(d => d.ComercializadorEmail, x => x.MapFrom(s => s.SRTComercializador != null ? s.SRTComercializador.Email : null))
-            .ForMember(d => d.ComercializadorTelefono, x => x.MapFrom(s => s.SRTComercializador != null ? s.SRTComercializador.Telefono : null))
-            .ForMember(d => d.ComercializadorMovil, x => x.MapFrom(s => s.SRTComercializador != null ? s.SRTComercializador.Movil : null))
-            .ForMember(d => d.ComercializadorReferenteRazonSocial, x => x.MapFrom(s => s.SRTComercializador != null && s.SRTComercializador.ReferenteDatos != null ? s.SRTComercializador.ReferenteDatos.RazonSocial : null))
-            .ForMember(d => d.SRTComercializadorDenominacion, x => x.Ignore());
-
-        CreateMap<VComercializador, SRTComercializadorVm>()            ;
-
-        CreateMap<SRTComercializador, SRTComercializadorVm>()
-            .ForMember(n => n.ReferenteRazonSocial, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.RazonSocial : null))
-            .ForMember(n => n.ReferenteDomicilioCalle, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.DomicilioCalle : null))
-            .ForMember(n => n.ReferenteDomicilioNro, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.DomicilioNro : null))
-            .ForMember(n => n.ReferenteDomicilioPiso, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.DomicilioPiso : null))
-            .ForMember(n => n.ReferenteDomicilioDpto, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.DomicilioDpto : null))
-            .ForMember(n => n.ReferenteDomicilioEntreCalle1, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.DomicilioEntreCalle1 : null))
-            .ForMember(n => n.ReferenteDomicilioEntreCalle2, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.DomicilioEntreCalle2 : null))
-            .ForMember(n => n.ReferenteCodLocalidadSrt, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.CodLocalidadSrt : null))
-            .ForMember(n => n.ReferenteCodLocalidadPostal, x => x.MapFrom(s => s.ReferenteDatos != null ? s.ReferenteDatos.CodLocalidadPostal : null))
-            .ForMember(n => n.ReferenteFechaNacimiento, x => x.MapFrom(s => s.ReferenteDatos != null ? DateTimeHelper.FromClarionDate(s.ReferenteDatos.FechaNacimiento) : null));
-
-        CreateMap<SRTComercializadorGOrganizador, SRTComercializadorGOrganizadorVm>();
-
-        CreateMap<SRTComercializadorOrganizador, SRTComercializadorOrganizadorVm>()
-            .ForMember(s => s.SRTComercializadorGOrganizadorInterno, x => x.MapFrom(s => s.SRTComercializadorGOrganizador.Interno))
-            .ForMember(s => s.SRTComercializadorGOrganizadorDescripcion, x => x.MapFrom(s => s.SRTComercializadorGOrganizador.Descripcion));
+        //CreateMap<VComercializador, SRTComercializadorVm>()            ;
 
         CreateMap<AfipTransferencia, AfipTransferenciaVm>()
             .ForMember(n => n.FechProc, x => x.MapFrom(s => DateTimeHelper.FromClarionDate(s.FechProc.Value)))
-            .ForMember(n => n.FechRecaudacion, x => x.MapFrom(s => DateTimeHelper.FromClarionDate(s.FechRecaudacion.Value)));
-
-        CreateMap<SRTComercializadorAsociado, SRTComercializadorAsociadoResponse>();
-
-        CreateMap<SRTComercializadorAsociado, SRTComercializadorAsociadoVm>();
-
-        CreateMap<SRTLocalidad, SRTLocalidadVm>();
+            .ForMember(n => n.FechRecaudacion, x => x.MapFrom(s => DateTimeHelper.FromClarionDate(s.FechRecaudacion.Value)));       
 
         CreateMap<VEmpleadorDdjj, VEmpleadorDDJJVm>();
 
@@ -277,26 +210,10 @@ public class MappingProfile : Profile
         CreateMap<DenunciaInstanciaImagenUpdateCommand, DenunciaInstanciaImagen>()
             .ForMember(s => s.Imagen, opt => opt.Ignore());
 
-        CreateMap<DenunciaInstanciaImagenUpdateCommand, DenunciaInstanciaImagenVm>();
-
-        CreateMap<SRTComercializadorCreateCommand, SRTComercializador>();
-
-        CreateMap<SRTComercializadorUpdateCommand, SRTComercializador>();
-
-        CreateMap<SRTComercializadorGOrganizadorCreateCommand, SRTComercializadorGOrganizador>();
-
-        CreateMap<SRTComercializadorGOrganizadorUpdateCommand, SRTComercializadorGOrganizador>();
-
-        CreateMap<SRTComercializadorOrganizadorCreateCommand, SRTComercializadorOrganizador>();
-
-        CreateMap<SRTComercializadorOrganizadorUpdateCommand, SRTComercializadorOrganizador>();
+        CreateMap<DenunciaInstanciaImagenUpdateCommand, DenunciaInstanciaImagenVm>();        
 
         CreateMap<CertificadoCoberturaLog, CertificadoCoberturaLogVm>();
-
-        CreateMap<SRTComercializadorAsociadosCreateCommand, SRTComercializadorAsociado>();
-
-        CreateMap<SRTComercializadorAsociadosUpdateCommand, SRTComercializadorAsociado>();
-
+        
         CreateMap<AvisoObra, AvisoObraVm>()
             .ForMember(d => d.EmpleadorCUIT, x => x.MapFrom(s => s.EmpleadorCuit));
 
@@ -309,84 +226,13 @@ public class MappingProfile : Profile
 
         CreateMap<core.Features.AvisosObra.Commands.Update.AvisoObraUpdateCommand, AvisoObra>()
             .ForMember(d => d.Interno, x => x.Ignore())
-            .ForMember(d => d.EmpleadorCuit, x => x.MapFrom(s => s.EmpleadorCUIT));
-
-        CreateMap<SvccEmpresaTercerizadum, EmpresaTercerizadaVm>()
-            .ForMember(d => d.EmpleadorCUIT, x => x.MapFrom(s => s.EmpleadorCuit))
-            .ForMember(d => d.CUIT, x => x.MapFrom(s => s.Cuit))
-            .ForMember(d => d.CIIU, x => x.MapFrom(s => s.Ciiu));
-
-        CreateMap<SvccEstablecimientoDeclarado, EstablecimientoDeclaradoVm>()
-            .ForMember(d => d.EmpleadorCUIT, x => x.MapFrom(s => s.EmpleadorCuit));
-
-        CreateMap<SvccPuesto, PuestoVm>();
-
-        CreateMap<SvccSector, SectorVm>();
-
-        CreateMap<SvccResponsable, ResponsableVm>();
-
-        CreateMap<SvccContratistum, ContratistaVm>()
-            .ForMember(d => d.CUIT, x => x.MapFrom(s => s.Cuit))
-            .ForMember(d => d.CIIU, x => x.MapFrom(s => s.Ciiu));
-
-        CreateMap<SvccPresentacion, PresentacionVm>();
-
-        CreateMap<SvccSustancium, SustanciaVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
-
-        CreateMap<SvccUtilizacion, UtilizacionVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
-
-        CreateMap<SvccPuestoAfectado, PuestoAfectadoVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
-
-        CreateMap<SvccMedidaPreventiva, MedidaPreventivaVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
-
-        CreateMap<SvccElementoProteccion, ElementoProteccionVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
-
-        CreateMap<SvccEquipoRadiologico, EquipoRadiologicoVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
-
-        CreateMap<SvccDosimetrium, DosimetriaVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
-
-        CreateMap<SvccResponsableUso, ResponsableUsoVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
-
-        CreateMap<SvccResponsableInstalacion, ResponsableInstalacionVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
-
-        CreateMap<SvccEncargadoProteccion, EncargadoProteccionVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
-
-        CreateMap<SvccProveedor, ProveedorVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
-
-        CreateMap<SvccComprador, CompradorVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
-
-        CreateMap<SvccEstudioAmbiental, EstudioAmbientalVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
-
-        CreateMap<SvccEstudioBiologico, EstudioBiologicoVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
-
-        CreateMap<SvccTrabajador, TrabajadorVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
-
-        CreateMap<SvccActividad, ActividadVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
-
-        CreateMap<SvccExamenMedico, ExamenMedicoVm>()
-            .ForMember(d => d.Interno, x => x.MapFrom(s => s.Interno));
+            .ForMember(d => d.EmpleadorCuit, x => x.MapFrom(s => s.EmpleadorCUIT));        
 
         #endregion
 
         CreateMap<EstablecimientoUpdateVms, RefEstablecimiento>()
         .ForMember(d => d.Interno, x => x.Ignore())
-        .ForMember(d => d.SRTLocalidad, x => x.Ignore()) 
+        //.ForMember(d => d.SRTLocalidad, x => x.Ignore()) 
         .ForMember(d => d.SRTLocalidadInterno, x => x.Ignore()) 
         .ForMember(d => d.FechaBaja, x => x.Ignore()); 
     }

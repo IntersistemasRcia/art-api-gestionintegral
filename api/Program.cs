@@ -166,7 +166,6 @@ builder.Services.AddScoped<GetPersonaService>();
 
 builder.Services.AddScoped<IUsuarioService, UsuarioService>();
 builder.Services.AddSingleton<IConverter>(new SynchronizedConverter(new PdfTools()));
-builder.Services.AddScoped<IWkHtmlToPdfService, WkHtmlToPdfService>();
 
 var app = builder.Build();
 

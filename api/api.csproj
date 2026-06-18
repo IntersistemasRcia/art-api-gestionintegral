@@ -7,31 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Remove="wwwroot\images\ARTLogo.svg" />
-    <Content Remove="wwwroot\images\SRTLogo.svg" />
-    <Content Remove="wwwroot\images\SRTPagina.svg" />
-    <Content Remove="wwwroot\images\SRTTelefono.svg" />
     <Content Remove="wwwroot\README.md" />
-    <Content Remove="wwwroot\templates\ModeloConstanciaSVCC.html" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="wwwroot\images\ARTLogo.svg">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="wwwroot\images\SRTLogo.svg">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="wwwroot\images\SRTPagina.svg">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="wwwroot\images\SRTTelefono.svg">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Include="wwwroot\README.md" />
-    <None Include="wwwroot\templates\ModeloConstanciaSVCC.html">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
   </ItemGroup>
 
   <ItemGroup>

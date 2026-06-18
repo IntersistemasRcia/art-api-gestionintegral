@@ -6,6 +6,7 @@ using core.Specification;
 using core.Vms;
 using AutoMapper;
 using MediatR;
+using Dapper;
 
 namespace core.Features.Establecimientos.Queries.GetById;
 
@@ -34,7 +35,7 @@ public class EstablecimientosGetByIdHandler : IRequestHandler<EstablecimientosGe
         if (entity == null)
             throw new NotFoundException("No se encontró el Establecimiento");
 
-        var SRTLocalidad = await _unitOfWork.Repository<SRTLocalidad>().GetFirstOrDefaultAsync(entity.SRTLocalidadInterno.Value);
+        var SRTLocalidad = await _unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<SRTLocalidad>("SELECT * FROM SRTLocalidad WHERE Interno = @Interno", new { Interno = entity.SRTLocalidadInterno.Value });
         if (entity.SRTLocalidad == null)
             SRTLocalidad = new();
 

@@ -7,6 +7,7 @@ using core.Features.Formularios.Specs;
 using core.Helpers;
 using AutoMapper;
 using MediatR;
+using Dapper;
 
 namespace core.Features.FormulariosRGRL.Commands.Create;
 
@@ -39,7 +40,7 @@ public class FormRGRLCreateHandler : IRequestHandler<FormRGRLCreateCommand, Form
         if (establecimiento == null)
             throw new BadRequestException("No existe Establecimiento");
 
-        establecimiento.SRTLocalidad = await unitOfWork.Repository<SRTLocalidad>().GetFirstOrDefaultAsync(establecimiento.SRTLocalidadInterno.Value);
+        establecimiento.SRTLocalidad = await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<SRTLocalidad>("SELECT * FROM SRTLocalidad WHERE Interno = @Interno", new { Interno = establecimiento.SRTLocalidadInterno.Value });
 
         formularioRet.RefEstablecimiento = establecimiento;
         formularioRet.Formulario = tipoFormulario;        
