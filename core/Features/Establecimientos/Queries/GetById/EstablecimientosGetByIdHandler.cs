@@ -37,7 +37,7 @@ public class EstablecimientosGetByIdHandler : IRequestHandler<EstablecimientosGe
 
         var SRTLocalidad = await _unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<SRTLocalidad>("SELECT * FROM SRTLocalidad WHERE Interno = @Interno", new { Interno = entity.SRTLocalidadInterno.Value });
         if (entity.SRTLocalidad == null)
-            SRTLocalidad = new();
+            entity.SRTLocalidad = new();
 
         entity.SRTLocalidad = SRTLocalidad;
         //if (entity.Ciiu.HasValue)

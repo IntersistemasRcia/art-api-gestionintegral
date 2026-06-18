@@ -4537,29 +4537,34 @@ public partial class APIArtDbContext : DbContext
                 .IsUnicode(false);
         });
 
-        modelBuilder.Entity("core.Models.TasasUniforme", b =>
+        modelBuilder.Entity<TasasUniforme>(entity =>
         {
-            b.Property<int>("Interno")
-                .ValueGeneratedOnAdd()
-                .HasColumnType("int");
+            entity.HasKey(e => e.Interno).HasName("TasUni_x_Interno");
 
-            SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+            entity.ToTable("TasasUniforme");
 
-            b.Property<int?>("CoberturaPeriodoDesde")
-                .HasColumnType("int");
+            entity.HasIndex(e => e.CoberturaPeriodoDesde, "TasUni_x_CoberturaPeriodoDesde");
 
-            b.Property<int?>("CoberturaPeriodoHasta")
-                .HasColumnType("int");
+            entity.Property(e => e.Porcentaje).HasColumnType("decimal(5, 2)");
+        });
 
-            b.Property<decimal?>("Porcentaje")
-                .HasColumnType("decimal(5, 2)");
+        modelBuilder.Entity<Usuario>(entity =>
+        {
+            entity.HasKey(e => e.UsuariosId);
 
-            b.HasKey("Interno")
-                .HasName("TasUni_x_Interno");
-
-            b.HasIndex(new[] { "CoberturaPeriodoDesde" }, "TasUni_x_CoberturaPeriodoDesde");
-
-            b.ToTable("TasasUniforme", (string)null);
+            entity.Property(e => e.Email)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.Nombre)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.Password)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.Usuario1)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("Usuario");
         });
 
         modelBuilder.Entity<UsuariosWeb>(entity =>
