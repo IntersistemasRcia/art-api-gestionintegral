@@ -1,12 +1,11 @@
-﻿using System;
+﻿using core.Models.Common;
+using System;
 using System.Collections.Generic;
 
 namespace core.Models;
 
-public partial class AfiliadoCuentaCorriente
+public partial class AfiliadoCuentaCorriente : BaseModel
 {
-    public int Interno { get; set; }
-
     public int? IdArchivo { get; set; }
 
     public double CuitAportante { get; set; }
@@ -88,4 +87,6 @@ public partial class AfiliadoCuentaCorriente
     public int? Version { get; set; }
 
     public int? Release { get; set; }
+
+    public AfiliadoDato? AfiliadoDatos { get; set; }
 }

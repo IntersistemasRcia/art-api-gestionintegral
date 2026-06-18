@@ -4,13 +4,13 @@ namespace core.Models;
 
 public partial class AfiliadoDato : BaseModel
 {
-    public double? CUIL { get; set; }
+    public double CUIL { get; set; }
 
-    public string? DocTipo { get; set; }
+    public string DocTipo { get; set; } = string.Empty;
 
-    public double? DocNumero { get; set; }
+    public double DocNumero { get; set; }
 
-    public string Nombre { get; set; } = null!;
+    public string? Nombre { get; set; } = null!;
 
     public DateOnly? FechaNacimiento { get; set; }
 

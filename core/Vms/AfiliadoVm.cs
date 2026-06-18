@@ -43,4 +43,16 @@ public class AfiliadoVm
     public int? ObraSocial { get; set; }
 
     public string? Comentario { get; set; }
+
+    public string? CodLocalidadSRT { get; set; }
+
+    public string? Localidad { get; set; }
+
+    public string? Pais { get; set; }
+
+    public string? Empresa { get; set; }
+
+    public double? CUITEmpresa { get; set; }
+
+    public int? NroContrato { get; set; }
 }

@@ -31,6 +31,7 @@
     <Folder Include="Features\Secciones\" />
     <Folder Include="Features\TiposFormulariosRGRL\Commands\" />
     <Folder Include="Features\TiposFormulariosRGRL\Queries\GetById\" />
+    <Folder Include="Services\" />
   </ItemGroup>
 
 </Project>
