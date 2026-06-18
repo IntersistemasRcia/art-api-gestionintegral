@@ -4535,7 +4535,32 @@ public partial class APIArtDbContext : DbContext
             entity.Property(e => e.Nombre)
                 .HasMaxLength(100)
                 .IsUnicode(false);
-        });        
+        });
+
+        modelBuilder.Entity("core.Models.TasasUniforme", b =>
+        {
+            b.Property<int>("Interno")
+                .ValueGeneratedOnAdd()
+                .HasColumnType("int");
+
+            SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+            b.Property<int?>("CoberturaPeriodoDesde")
+                .HasColumnType("int");
+
+            b.Property<int?>("CoberturaPeriodoHasta")
+                .HasColumnType("int");
+
+            b.Property<decimal?>("Porcentaje")
+                .HasColumnType("decimal(5, 2)");
+
+            b.HasKey("Interno")
+                .HasName("TasUni_x_Interno");
+
+            b.HasIndex(new[] { "CoberturaPeriodoDesde" }, "TasUni_x_CoberturaPeriodoDesde");
+
+            b.ToTable("TasasUniforme", (string)null);
+        });
 
         modelBuilder.Entity<UsuariosWeb>(entity =>
         {
