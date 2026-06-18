@@ -76,6 +76,10 @@ namespace core.Migrations
                 table: "AfiliadoCuentaCorriente",
                 column: "CuitAportante");
 
+            migrationBuilder.Sql(@"SELECT * INTO [ARTHistorico].[dbo].[AfiliadoCuentaCoriente] FROM [ART].[dbo].[AfiliadoCuentaCorriente] WHERE CuitAportante NOT IN (SELECT CUIL FROM AfiliadoDatos)");
+
+            migrationBuilder.Sql(@"DELETE FROM AfiliadoCuentaCorriente WHERE CuitAportante NOT IN (SELECT CUIL FROM AfiliadoDatos)");
+
             migrationBuilder.AddForeignKey(
                 name: "FK_AfiliadoCuentaCorriente_AfiliadoDatos_CuitAportante",
                 table: "AfiliadoCuentaCorriente",
