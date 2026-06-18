@@ -1,9 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using core.Models.Common;
 
 namespace core.Models;
 
-public partial class VSiniestrosEmpleador
+public partial class VSiniestrosEmpleador : BaseModel
 {
     public int? DenunciaNro { get; set; }
 

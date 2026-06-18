@@ -5903,9 +5903,8 @@ public partial class APIArtDbContext : DbContext
 
         modelBuilder.Entity<VEmpleadorDdjj>(entity =>
         {
-            entity
-                .HasNoKey()
-                .ToView("vEmpleadorDDJJ");
+            entity.HasKey(e => e.Interno);
+            entity.ToView("vEmpleadorDDJJ");
 
             entity.Property(e => e.Cuit).HasColumnName("CUIT");
             entity.Property(e => e.Ffep).HasColumnName("FFEP");
@@ -6764,7 +6763,7 @@ public partial class APIArtDbContext : DbContext
         modelBuilder.Entity<VSiniestrosEmpleador>(entity =>
         {
             entity
-                .HasNoKey()
+                .HasKey(e => e.Interno)
                 .ToView("vSiniestrosEmpleador");
 
             entity.Property(e => e.Diagnostico)
@@ -6789,9 +6788,8 @@ public partial class APIArtDbContext : DbContext
         
         modelBuilder.Entity<VSiniestrosEmpleadorInstancia>(entity =>
         {
-            entity
-                .HasNoKey()
-                .ToView("vSiniestrosEmpleadorInstancias");
+            entity.HasKey(e => e.Interno);
+            entity.ToView("vSiniestrosEmpleadorInstancias");
 
             entity.Property(e => e.ComentarioInstancia)
                 .HasMaxLength(2000)
@@ -6801,7 +6799,7 @@ public partial class APIArtDbContext : DbContext
                 .IsUnicode(false)
                 .IsFixedLength();
             entity.Property(e => e.FechaHoraInstancia).HasColumnType("datetime");
-            entity.Property(e => e.Id).ValueGeneratedOnAdd();
+            entity.Property(e => e.Interno).ValueGeneratedOnAdd();
             entity.Property(e => e.ProximoControlMedicoFechaHora).HasColumnType("datetime");
             entity.Property(e => e.TipoInstancia)
                 .HasMaxLength(50)

@@ -220,6 +220,10 @@ public class MappingProfile : Profile
         CreateMap<VAvisoObraUltimo, AvisoObraVm>()
             .ForMember(d => d.EmpleadorCUIT, x => x.MapFrom(s => s.EmpleadorCuit));
 
+        CreateMap<VSiniestrosEmpleador, VSiniestrosEmpleadorVm>();
+
+        CreateMap<VSiniestrosEmpleadorInstancia, VSiniestrosEmpleadorInstanciaVm>();
+
         CreateMap<core.Features.AvisosObra.Commands.Create.AvisoObraCreateCommand, AvisoObra>()
             .ForMember(d => d.Interno, x => x.Ignore())
             .ForMember(d => d.EmpleadorCuit, x => x.MapFrom(s => s.EmpleadorCUIT));

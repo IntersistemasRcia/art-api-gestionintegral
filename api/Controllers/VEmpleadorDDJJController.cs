@@ -10,7 +10,6 @@ namespace api.Controllers;
 public class VEmpleadorDDJJController : BaseApiController
 {
     private readonly IMediator _mediator;
-    public const string RolesAdmitidos = "Administrador,Empleador";
 
     public VEmpleadorDDJJController(IMediator mediator)
     {
@@ -25,7 +24,6 @@ public class VEmpleadorDDJJController : BaseApiController
         return Ok(result);
     }
 
-    [Authorize(Roles = RolesAdmitidos)]
     [HttpGet("{id}")]
     public async Task<ActionResult<VEmpleadorDDJJVm>> ObtenerPorId(int id)
     {

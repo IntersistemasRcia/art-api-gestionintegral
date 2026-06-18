@@ -320,7 +320,7 @@ namespace core.Migrations
                     b.HasIndex(new[] { "CUIL" }, "Afi_PorCUIL")
                         .IsUnique();
 
-                    b.ToTable("AfiliadoDatos", t =>
+                    b.ToTable("AfiliadoDatos", null, t =>
                         {
                             t.HasTrigger("T_UsuariosWeb_AfiDat");
                         });
@@ -563,7 +563,7 @@ namespace core.Migrations
                     b.HasKey("Interno")
                         .HasName("PorInternoAfipTransferencias");
 
-                    b.ToTable("AfipTransferencias");
+                    b.ToTable("AfipTransferencias", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.AfipTransferenciasFecha", b =>
@@ -714,7 +714,7 @@ namespace core.Migrations
                         .IsUnique()
                         .HasFilter("([NormalizedName] IS NOT NULL)");
 
-                    b.ToTable("AspNetRoles");
+                    b.ToTable("AspNetRoles", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.AspNetRoleClaim", b =>
@@ -739,7 +739,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "RoleId" }, "IX_AspNetRoleClaims_RoleId");
 
-                    b.ToTable("AspNetRoleClaims");
+                    b.ToTable("AspNetRoleClaims", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.AspNetUser", b =>
@@ -811,7 +811,7 @@ namespace core.Migrations
                         .IsUnique()
                         .HasFilter("([NormalizedUserName] IS NOT NULL)");
 
-                    b.ToTable("AspNetUsers");
+                    b.ToTable("AspNetUsers", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.AspNetUserClaim", b =>
@@ -836,7 +836,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "UserId" }, "IX_AspNetUserClaims_UserId");
 
-                    b.ToTable("AspNetUserClaims");
+                    b.ToTable("AspNetUserClaims", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.AspNetUserLogin", b =>
@@ -858,7 +858,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "UserId" }, "IX_AspNetUserLogins_UserId");
 
-                    b.ToTable("AspNetUserLogins");
+                    b.ToTable("AspNetUserLogins", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.AspNetUserToken", b =>
@@ -877,7 +877,7 @@ namespace core.Migrations
 
                     b.HasKey("UserId", "LoginProvider", "Name");
 
-                    b.ToTable("AspNetUserTokens");
+                    b.ToTable("AspNetUserTokens", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.AuditoriaArchivo", b =>
@@ -962,7 +962,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "UsuarioNombre" }, "AudArc_PorUsuarioNombre");
 
-                    b.ToTable("AuditoriaArchivos");
+                    b.ToTable("AuditoriaArchivos", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.AuditoriaArchivosDetalle", b =>
@@ -1076,7 +1076,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "Proceso", "Interno" }, "Aud_PorProceso");
 
-                    b.ToTable("Auditoria");
+                    b.ToTable("Auditoria", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.AutDocumento", b =>
@@ -1836,7 +1836,7 @@ namespace core.Migrations
                     b.HasKey("Interno")
                         .HasName("CanEstPro_PorInterno");
 
-                    b.ToTable("CantidadesEstablecimientosProvincia");
+                    b.ToTable("CantidadesEstablecimientosProvincia", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.CantidadesMontosPresupuestado", b =>
@@ -1888,7 +1888,7 @@ namespace core.Migrations
                     b.HasKey("Interno")
                         .HasName("CanMonPre_PorInterno");
 
-                    b.ToTable("CantidadesMontosPresupuestados");
+                    b.ToTable("CantidadesMontosPresupuestados", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.Capacitacione", b =>
@@ -1906,7 +1906,7 @@ namespace core.Migrations
 
                     b.HasKey("CapacitacionesId");
 
-                    b.ToTable("Capacitaciones");
+                    b.ToTable("Capacitaciones", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.CapacitacionesEmpleador", b =>
@@ -1958,7 +1958,7 @@ namespace core.Migrations
                     b.HasKey("CapacitacionesPreguntasId")
                         .HasName("PK_CapacitacionesCuestionarios");
 
-                    b.ToTable("CapacitacionesPreguntas");
+                    b.ToTable("CapacitacionesPreguntas", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.CapacitacionesUsuario", b =>
@@ -1990,7 +1990,7 @@ namespace core.Migrations
 
                     b.HasKey("CapacitacionesUsuariosId");
 
-                    b.ToTable("CapacitacionesUsuarios");
+                    b.ToTable("CapacitacionesUsuarios", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.Ccmmcaso", b =>
@@ -2632,7 +2632,7 @@ namespace core.Migrations
                         .IsUnique()
                         .HasFilter("[Codigo] IS NOT NULL");
 
-                    b.ToTable("Conciliadores");
+                    b.ToTable("Conciliadores", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.CtaCtePago", b =>
@@ -2658,7 +2658,7 @@ namespace core.Migrations
 
                     b.HasKey("Interno");
 
-                    b.ToTable("CtaCtePagos");
+                    b.ToTable("CtaCtePagos", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.CtaCteRetencione", b =>
@@ -2684,7 +2684,7 @@ namespace core.Migrations
 
                     b.HasKey("Interno");
 
-                    b.ToTable("CtaCteRetenciones");
+                    b.ToTable("CtaCteRetenciones", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.CtaCteTiposPago", b =>
@@ -2927,7 +2927,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "DenunciaInterno" }, "DemJud_PorDenunciaInterno");
 
-                    b.ToTable("DemandasJudiciales");
+                    b.ToTable("DemandasJudiciales", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.DemandasJudicialesActuacionesJudiciale", b =>
@@ -3193,7 +3193,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "DemandasJudicialesInterno" }, "DemJudActJud_PorDemandasJudicialesInterno");
 
-                    b.ToTable("DemandasJudicialesActuacionesJudiciales");
+                    b.ToTable("DemandasJudicialesActuacionesJudiciales", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.DemandasJudicialesActuacionesProfesionale", b =>
@@ -3274,7 +3274,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "DemandasJudicialesInterno" }, "DemActPro_PorDemandasJudicialesInterno");
 
-                    b.ToTable("DemandasJudicialesActuacionesProfesionales");
+                    b.ToTable("DemandasJudicialesActuacionesProfesionales", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.DemandasJudicialesConciliacion", b =>
@@ -3775,7 +3775,7 @@ namespace core.Migrations
 
                     b.HasIndex("DenunciaCanalIngresoInterno");
 
-                    b.ToTable("Denuncia");
+                    b.ToTable("Denuncia", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.Denuncias.DenunciaCanalIngreso", b =>
@@ -3815,7 +3815,7 @@ namespace core.Migrations
 
                     b.HasKey("Interno");
 
-                    b.ToTable("DenunciaCanalIngreso");
+                    b.ToTable("DenunciaCanalIngreso", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.Denuncias.DenunciaContactoInicial", b =>
@@ -3913,7 +3913,7 @@ namespace core.Migrations
                     b.HasIndex("InternoDenuncia")
                         .IsUnique();
 
-                    b.ToTable("DenunciaContactoInicial");
+                    b.ToTable("DenunciaContactoInicial", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.Denuncias.DenunciaEstadoTrabajador", b =>
@@ -3992,7 +3992,7 @@ namespace core.Migrations
                     b.HasIndex("InternoDenuncia")
                         .IsUnique();
 
-                    b.ToTable("DenunciaEstadoTrabajador");
+                    b.ToTable("DenunciaEstadoTrabajador", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.Denuncias.DenunciaInstancia", b =>
@@ -4193,7 +4193,7 @@ namespace core.Migrations
 
                     b.HasIndex("Denuncia");
 
-                    b.ToTable("DenunciaInstancia");
+                    b.ToTable("DenunciaInstancia", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.Denuncias.DenunciaInstanciaAuditorium", b =>
@@ -4235,7 +4235,7 @@ namespace core.Migrations
                     b.HasKey("Interno")
                         .HasName("DenInstAud_PorInterno");
 
-                    b.ToTable("DenunciaInstanciaAuditoria");
+                    b.ToTable("DenunciaInstanciaAuditoria", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.Denuncias.DenunciaInstanciaImagen", b =>
@@ -4268,7 +4268,7 @@ namespace core.Migrations
 
                     b.HasIndex("InternoDenInst");
 
-                    b.ToTable("DenunciaInstanciaImagenes");
+                    b.ToTable("DenunciaInstanciaImagenes", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.Denuncias.DenunciaInstanciaReingreso", b =>
@@ -5394,7 +5394,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "PresuntaInterno" }, "EmpCtaCom_PorPresuntaInterno");
 
-                    b.ToTable("EmpleadorCuentaCorrienteCompleta");
+                    b.ToTable("EmpleadorCuentaCorrienteCompleta", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.EmpleadorCuentaCorrientePresuntum", b =>
@@ -5505,7 +5505,7 @@ namespace core.Migrations
                         .IsUnique()
                         .HasFilter("[CUIT] IS NOT NULL AND [Periodo] IS NOT NULL");
 
-                    b.ToTable("EmpleadorCuentaCorrientePresunta");
+                    b.ToTable("EmpleadorCuentaCorrientePresunta", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.EmpleadorTrabajador", b =>
@@ -5556,7 +5556,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "Periodo" }, "EmpTra_x_Periodo");
 
-                    b.ToTable("EmpleadorTrabajadores");
+                    b.ToTable("EmpleadorTrabajadores", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.EnfermedadReclamadum", b =>
@@ -5582,7 +5582,7 @@ namespace core.Migrations
                         .IsUnique()
                         .HasFilter("[Codigo] IS NOT NULL");
 
-                    b.ToTable("EnfermedadReclamada");
+                    b.ToTable("EnfermedadReclamada", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.ExamenesPeriodico", b =>
@@ -5643,7 +5643,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "RefPrestadorInterno" }, "ExaPer_PorRefPrestadorInterno");
 
-                    b.ToTable("ExamenesPeriodicos");
+                    b.ToTable("ExamenesPeriodicos", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.ExamenesPeriodicosTrabajadore", b =>
@@ -5706,7 +5706,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "Operador" }, "ExaPerTra_PorOperador");
 
-                    b.ToTable("ExamenesPeriodicosTrabajadores");
+                    b.ToTable("ExamenesPeriodicosTrabajadores", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.ExamenesPeriodicosTrabajadoresAdjunto", b =>
@@ -5735,7 +5735,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "ExamenesPeriodicosTrabajadoresInterno" }, "ExaPerTraAdj_PorExamenesPeriodicosTrabajadoresInterno");
 
-                    b.ToTable("ExamenesPeriodicosTrabajadoresAdjuntos");
+                    b.ToTable("ExamenesPeriodicosTrabajadoresAdjuntos", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.ExamenesPeriodicosTrabajadoresExamene", b =>
@@ -5800,7 +5800,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "RefExamenesPeriodicosTiposInterno" }, "ExaPerTraExa_PorRefExamenesPeriodicosTiposInterno");
 
-                    b.ToTable("ExamenesPeriodicosTrabajadoresExamenes");
+                    b.ToTable("ExamenesPeriodicosTrabajadoresExamenes", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.Formularios2", b =>
@@ -5979,7 +5979,7 @@ namespace core.Migrations
 
                     b.HasIndex("InternoSeccion");
 
-                    b.ToTable("Cuestionarios");
+                    b.ToTable("Cuestionarios", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.FormulariosRGRL.Formulario", b =>
@@ -6009,7 +6009,7 @@ namespace core.Migrations
 
                     b.HasKey("Interno");
 
-                    b.ToTable("Formularios");
+                    b.ToTable("Formularios", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.FormulariosRGRL.RespuestaContratista", b =>
@@ -6057,7 +6057,7 @@ namespace core.Migrations
 
                     b.HasIndex("InternoRespuestaFormulario");
 
-                    b.ToTable("RespuestasContratista");
+                    b.ToTable("RespuestasContratista", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.FormulariosRGRL.RespuestaCuestionario", b =>
@@ -6320,7 +6320,7 @@ namespace core.Migrations
 
                     b.HasIndex("InternoFormulario");
 
-                    b.ToTable("Secciones");
+                    b.ToTable("Secciones", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.GestionCabecera", b =>
@@ -6497,7 +6497,7 @@ namespace core.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(50)");
 
-                    b.ToTable("GregarTrabajadores");
+                    b.ToTable("GregarTrabajadores", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.InteresesEmpleadoresVencimiento", b =>
@@ -6553,7 +6553,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "Vencimiento0a3" }, "IntEmpVen_PorVencimiento0a3");
 
-                    b.ToTable("InteresesEmpleadoresVencimientos");
+                    b.ToTable("InteresesEmpleadoresVencimientos", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.InvestigacionAt", b =>
@@ -7246,7 +7246,7 @@ namespace core.Migrations
                         .IsUnique()
                         .HasFilter("[Codigo] IS NOT NULL");
 
-                    b.ToTable("Juzgados");
+                    b.ToTable("Juzgados", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.Modulo", b =>
@@ -7270,7 +7270,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "SistemaInterno" }, "Mod_PorSistemaInterno");
 
-                    b.ToTable("Modulos");
+                    b.ToTable("Modulos", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.Notificacion", b =>
@@ -7306,7 +7306,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "ModuloInterno" }, "Not_PorModuloInterno");
 
-                    b.ToTable("Notificaciones");
+                    b.ToTable("Notificaciones", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.ObjetoReclamo", b =>
@@ -7386,7 +7386,7 @@ namespace core.Migrations
 
                     b.HasKey("Interno");
 
-                    b.ToTable("InteresesPorMora");
+                    b.ToTable("InteresesPorMora", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.Pesecaratula", b =>
@@ -7989,7 +7989,7 @@ namespace core.Migrations
                     b.HasKey("Interno")
                         .HasName("PorPolizaInterno");
 
-                    b.ToTable("PolizaDatos");
+                    b.ToTable("PolizaDatos", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.PosiblesVisita", b =>
@@ -8098,7 +8098,7 @@ namespace core.Migrations
                     b.HasKey("Interno")
                         .HasName("PosVis_PorInterno");
 
-                    b.ToTable("PosiblesVisitas");
+                    b.ToTable("PosiblesVisitas", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.Pregunta", b =>
@@ -8122,7 +8122,7 @@ namespace core.Migrations
 
                     b.HasKey("PreguntasId");
 
-                    b.ToTable("Preguntas");
+                    b.ToTable("Preguntas", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.Presentacion", b =>
@@ -8163,7 +8163,7 @@ namespace core.Migrations
                     b.HasKey("Interno")
                         .HasName("Present_PorInterno");
 
-                    b.ToTable("Presentaciones");
+                    b.ToTable("Presentaciones", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.ProvCajaMovimiento", b =>
@@ -8588,7 +8588,7 @@ namespace core.Migrations
 
                     b.HasKey("Interno");
 
-                    b.ToTable("ProvRetenciones");
+                    b.ToTable("ProvRetenciones", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.ProveedorCuentaCorriente", b =>
@@ -8842,7 +8842,7 @@ namespace core.Migrations
 
                     b.HasKey("Interno");
 
-                    b.ToTable("ReclamoConsulta");
+                    b.ToTable("ReclamoConsulta", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.RefAgenteMaterialAsociado", b =>
@@ -9103,7 +9103,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "Codigo" }, "RefConTip_PorCodigo");
 
-                    b.ToTable("RefContratosTipos");
+                    b.ToTable("RefContratosTipos", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.RefCronogramaVisita", b =>
@@ -9124,7 +9124,7 @@ namespace core.Migrations
                     b.HasKey("Interno")
                         .HasName("RefCroVis_PorInterno");
 
-                    b.ToTable("RefCronogramaVisitas");
+                    b.ToTable("RefCronogramaVisitas", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.RefDenunciaImagenTipo", b =>
@@ -9335,7 +9335,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "TipoRegimen" }, "RefEmpReg_PorTipoRegimen");
 
-                    b.ToTable("RefEmpleadorRegimenes");
+                    b.ToTable("RefEmpleadorRegimenes", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.RefEspecialidad", b =>
@@ -9601,7 +9601,7 @@ namespace core.Migrations
                     b.HasKey("Interno")
                         .HasName("RefExaPerTip_PorInterno");
 
-                    b.ToTable("RefExamenesPeriodicosTipos");
+                    b.ToTable("RefExamenesPeriodicosTipos", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.RefInvAtagenteCausante", b =>
@@ -9969,7 +9969,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "TrabajadorCuil" }, "RefNomTra_PorTrabajadorCUIL");
 
-                    b.ToTable("RefNominaTrabajadores");
+                    b.ToTable("RefNominaTrabajadores", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.RefObraSocial", b =>
@@ -10080,7 +10080,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "Codigo" }, "RefObrTip_PorCodigo");
 
-                    b.ToTable("RefObrasTipos");
+                    b.ToTable("RefObrasTipos", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.RefPais", b =>
@@ -10104,7 +10104,7 @@ namespace core.Migrations
 
                     b.HasKey("Interno");
 
-                    b.ToTable("RefPais");
+                    b.ToTable("RefPais", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.RefPrestador", b =>
@@ -10452,7 +10452,7 @@ namespace core.Migrations
 
                     b.HasKey("Interno");
 
-                    b.ToTable("RefProvConceptos");
+                    b.ToTable("RefProvConceptos", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.RefProvEntidadFinanciera", b =>
@@ -10523,7 +10523,7 @@ namespace core.Migrations
 
                     b.HasKey("Interno");
 
-                    b.ToTable("RefProvMoneda");
+                    b.ToTable("RefProvMoneda", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.RefProvMovimientosTipo", b =>
@@ -10552,7 +10552,7 @@ namespace core.Migrations
 
                     b.HasKey("Interno");
 
-                    b.ToTable("RefProvMovimientosTipos");
+                    b.ToTable("RefProvMovimientosTipos", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.RefProvSituacionIva", b =>
@@ -10825,7 +10825,7 @@ namespace core.Migrations
                     b.HasKey("Interno")
                         .HasName("PorInternoReclamoConsultaTemaCategoria");
 
-                    b.ToTable("RefReclamoConsultaTemaCategoria");
+                    b.ToTable("RefReclamoConsultaTemaCategoria", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.RefReclamoConsultaTemaSector", b =>
@@ -10895,7 +10895,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "Descripcion" }, "RefRelLabMov_PorDescripcion");
 
-                    b.ToTable("RefRelacionesLaboralesMovimientos");
+                    b.ToTable("RefRelacionesLaboralesMovimientos", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.RefRelacionesLaboralesSituacionesBaja", b =>
@@ -11007,7 +11007,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "Descripcion" }, "RefVisIncMot_PorDescripcion");
 
-                    b.ToTable("RefVisitasIncumplimientosMotivos");
+                    b.ToTable("RefVisitasIncumplimientosMotivos", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.RefZonaCuerpoAfectadum", b =>
@@ -11025,7 +11025,7 @@ namespace core.Migrations
 
                     b.HasKey("Interno");
 
-                    b.ToTable("RefZonaCuerpoAfectada");
+                    b.ToTable("RefZonaCuerpoAfectada", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.RefZonaPreventor", b =>
@@ -11188,7 +11188,7 @@ namespace core.Migrations
                     b.HasIndex(new[] { "CUIT" }, "RefDat_x_CUIT")
                         .IsUnique();
 
-                    b.ToTable("ReferenteDatos");
+                    b.ToTable("ReferenteDatos", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.ReferenteDomicilio", b =>
@@ -11393,7 +11393,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "TrabajadorCuil" }, "RelLab_PorTrabajadorCUIL");
 
-                    b.ToTable("RelacionesLaborales");
+                    b.ToTable("RelacionesLaborales", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.RespuestasFormularioRel", b =>
@@ -11448,7 +11448,7 @@ namespace core.Migrations
 
                     b.HasKey("Interno");
 
-                    b.ToTable("SRTLocalidad");
+                    b.ToTable("SRTLocalidad", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.SRTProvincia", b =>
@@ -11468,7 +11468,7 @@ namespace core.Migrations
 
                     b.HasKey("Interno");
 
-                    b.ToTable("SRTProvincia");
+                    b.ToTable("SRTProvincia", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.Sistema", b =>
@@ -11487,7 +11487,7 @@ namespace core.Migrations
                     b.HasKey("Interno")
                         .HasName("Sis_PorInterno");
 
-                    b.ToTable("Sistemas");
+                    b.ToTable("Sistemas", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.TasasUniforme", b =>
@@ -11557,7 +11557,7 @@ namespace core.Migrations
 
                     b.HasKey("UsuariosId");
 
-                    b.ToTable("Usuarios");
+                    b.ToTable("Usuarios", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.UsuariosWeb", b =>
@@ -16820,7 +16820,7 @@ namespace core.Migrations
                     b.HasKey("Interno")
                         .HasName("Vis_PorInterno");
 
-                    b.ToTable("Visitas");
+                    b.ToTable("Visitas", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.VisitasIncumplimiento", b =>
@@ -16868,7 +16868,7 @@ namespace core.Migrations
 
                     b.HasIndex(new[] { "VisitasInterno" }, "VisInc_PorVisitasInterno");
 
-                    b.ToTable("VisitasIncumplimientos");
+                    b.ToTable("VisitasIncumplimientos", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.VwAtencionAlPublico", b =>
