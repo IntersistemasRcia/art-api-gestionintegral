@@ -1,33 +1,29 @@
-﻿using AutoMapper;
+﻿using core.Features.VEmpleadorSiniestrosInstancias.Queries.GetByDenuncia;
+using core.Vms;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace api.Controllers;
 
 public class VEmpleadorSiniestrosInstanciasController : BaseApiController
 {
-    private readonly IGenericRepository<VSiniestrosEmpleadorInstancias> _vEmpleadorSiniestrosInstanciasRepository;
-    private readonly IMapper _mapper;
+    private readonly IMediator _mediator;
     public const string RolesAdmitidos = "Administrador,Empleador";
 
-    public VEmpleadorSiniestrosInstanciasController(IGenericRepository<VSiniestrosEmpleadorInstancias> vEmpleadorSiniestrosInstanciasRepository, IMapper mapper)
+    public VEmpleadorSiniestrosInstanciasController(IMediator mediator)
     {
-        _vEmpleadorSiniestrosInstanciasRepository = vEmpleadorSiniestrosInstanciasRepository;
-        _mapper = mapper;
+        _mediator = mediator;
     }
 
     [HttpGet]
-    public async Task<ActionResult<IReadOnlyList<VSiniestrosEmpleadorInstanciasDTO>>> ObtenerInstanciasPorDenunciaNro([FromQuery] VEmpleadorSiniestrosInstanciasParameters par)
+    [ProducesResponseType(typeof(IReadOnlyList<VSiniestrosEmpleadorInstanciaVm>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<IReadOnlyList<VSiniestrosEmpleadorInstanciaVm>>> ObtenerInstanciasPorDenunciaNro([FromQuery] double denunciaNro)
     {
+        var query = new VEmpleadorSiniestrosInstanciasGetByDenunciaQuery { DenunciaNro = denunciaNro };
+        var result = await _mediator.Send(query);
 
-        VEmpleadorSiniestrosInstanciasParameters parameters = new VEmpleadorSiniestrosInstanciasParameters
-        {
-            Denuncia = par.Denuncia,
-        };
-
-        var spec = new VEmpleadorSiniestrosInstanciasConSpecs(parameters);
-        var list = await _vEmpleadorSiniestrosInstanciasRepository.ListarTodosConSpec(spec);
-
-        return Ok(_mapper.Map<IReadOnlyList<VSiniestrosEmpleadorInstancias>, IReadOnlyList<VSiniestrosEmpleadorInstanciasDTO>>(list));
+        return Ok(result);
     }
 
 }

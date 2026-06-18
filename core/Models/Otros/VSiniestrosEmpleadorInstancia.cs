@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using core.Models.Common;
 
 namespace core.Models;
 
-public partial class VSiniestrosEmpleadorInstancia
+public partial class VSiniestrosEmpleadorInstancia : BaseModel
 {
-    public int Id { get; set; }
-
     public double? DenunciaNro { get; set; }
 
     public DateTime? FechaHoraInstancia { get; set; }
