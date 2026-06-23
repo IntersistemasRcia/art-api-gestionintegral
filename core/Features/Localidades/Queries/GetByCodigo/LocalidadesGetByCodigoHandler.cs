@@ -1,10 +1,12 @@
-﻿using core.Contracts;
+﻿using AutoMapper;
+using core.Contracts;
+using core.Exceptions;
+using core.Features.Localidades.Queries.GetByCodigo;
+using core.Features.Localidades.Specs;
 using core.Helpers;
 using core.Models;
 using core.Vms;
-using core.Features.Localidades.Specs;
-using core.Features.Localidades.Queries.GetByCodigo;
-using AutoMapper;
+using Dapper;
 using MediatR;
 
 namespace core.Features.Localidades.Queries.GetByCodigo;
@@ -24,9 +26,10 @@ public class LocalidadesGetByCodigoHandler : IRequestHandler<LocalidadesGetByCod
         var record = await _unitOfWork.Repository<RefLocalidad>().GetFirstOrDefaultAsync(new LocalidadesSpecs(request));
         if (record == null)
         {
-            throw new KeyNotFoundException($"No se encontró localidad para el código {request.Codigo}.");
+            throw new NotFoundException($"No se encontró localidad para el código {request.Codigo}.");
         }
 
+        record.SRTProvincia = await _unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<SRTProvincia>("SELECT * FROM SRTProvincias WHERE Interno = @Id", new { Id = record.Provincia });
         record.TrimAllStrings();
 
         return _mapper.Map<LocalidadVm>(record);

@@ -5,6 +5,7 @@ using core.Vms;
 using core.Features.Localidades.Specs;
 using AutoMapper;
 using MediatR;
+using Dapper;
 
 namespace core.Features.Localidades.Queries.GetByCodPostal;
 
@@ -28,6 +29,11 @@ public class LocalidadesGetByCodPostalHandler : IRequestHandler<LocalidadesGetBy
 
         foreach (var item in list)
         {
+            if (item.Provincia.HasValue)
+            {
+                item.SRTProvincia = await _unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<SRTProvincia>("SELECT * FROM SRTProvincias WHERE Interno = @Id", new { Id = item.Provincia });
+            }
+            
             item.TrimAllStrings();
         }
 

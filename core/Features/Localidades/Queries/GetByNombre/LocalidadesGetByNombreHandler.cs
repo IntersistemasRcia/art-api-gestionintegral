@@ -1,9 +1,10 @@
-﻿using core.Contracts;
+﻿using AutoMapper;
+using core.Contracts;
+using core.Features.Localidades.Specs;
 using core.Helpers;
 using core.Models;
 using core.Vms;
-using core.Features.Localidades.Specs;
-using AutoMapper;
+using Dapper;
 using MediatR;
 
 namespace core.Features.Localidades.Queries.GetByNombre;
@@ -29,6 +30,7 @@ public class LocalidadesGetByNombreHandler : IRequestHandler<LocalidadesGetByNom
 
         foreach (var item in list)
         {
+            item.SRTProvincia = await _unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<SRTProvincia>("SELECT * FROM SRTProvincias WHERE Interno = @Id", new { Id = item.Provincia });
             item.TrimAllStrings();
         }
 

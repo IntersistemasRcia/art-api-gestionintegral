@@ -17,4 +17,8 @@ public partial class SRTLocalidad : BaseModel
     public string? NombreCompleto { get; set; }
 
     public int? CodPostal { get; set; }
+
+    public int? SRTProvinciaInterno { get; set; }
+
+    public SRTProvincia? SRTProvincia { get; set; }
 }

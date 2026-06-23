@@ -36,9 +36,16 @@ public class EstablecimientosGetByIdHandler : IRequestHandler<EstablecimientosGe
             throw new NotFoundException("No se encontró el Establecimiento");
 
         var SRTLocalidad = await _unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<SRTLocalidad>("SELECT * FROM SRTLocalidad WHERE Interno = @Interno", new { Interno = entity.SRTLocalidadInterno.Value });
+
+        if (SRTLocalidad != null && SRTLocalidad?.ProvinciaId > 0)
+        {
+            var SRTProvincia = await _unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<SRTProvincia>("SELECT * FROM SRTProvincias WHERE Interno = @Interno", new { Interno = SRTLocalidad.ProvinciaId });
+            SRTLocalidad.SRTProvincia = SRTProvincia;
+        }
+
         if (entity.SRTLocalidad == null)
             entity.SRTLocalidad = new();
-
+        
         entity.SRTLocalidad = SRTLocalidad;
         //if (entity.Ciiu.HasValue)
         //{
