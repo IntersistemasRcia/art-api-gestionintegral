@@ -11446,14 +11446,14 @@ namespace core.Migrations
                     b.Property<int>("ProvinciaId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("SRTProvinciaInterno")
-                        .HasColumnType("int");
-
                     b.HasKey("Interno");
 
-                    b.HasIndex("SRTProvinciaInterno");
+                    b.HasIndex("ProvinciaId");
 
-                    b.ToTable("SRTLocalidad");
+                    b.ToTable("SRTLocalidad", null, t =>
+                        {
+                            t.ExcludeFromMigrations();
+                        });
                 });
 
             modelBuilder.Entity("core.Models.SRTProvincia", b =>
@@ -17307,7 +17307,9 @@ namespace core.Migrations
                 {
                     b.HasOne("core.Models.SRTProvincia", "SRTProvincia")
                         .WithMany()
-                        .HasForeignKey("SRTProvinciaInterno");
+                        .HasForeignKey("ProvinciaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("SRTProvincia");
                 });
