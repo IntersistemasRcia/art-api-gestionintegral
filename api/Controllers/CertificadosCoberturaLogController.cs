@@ -18,9 +18,9 @@ public class CertificadosCoberturaLogController : BaseApiController
 
     [HttpGet]
     [ProducesResponseType(typeof(IReadOnlyList<CertificadoCoberturaLogVm>), StatusCodes.Status200OK)]
-    public async Task<IActionResult> GetAllAsync([FromQuery] long? cuit)
+    public async Task<IActionResult> GetAllAsync([FromQuery] long? cuit, int? pageIndex, int? pageSize, string? orderBy)
     {
-        var query = new CertificadosCoberturaLogGetAllQuery { Cuit = cuit };
+        var query = new CertificadosCoberturaLogGetAllQuery { Cuit = cuit, PageIndex = pageIndex ?? 0, PageSize = pageSize ?? 0, OrderBy = orderBy };
         var result = await _mediator.Send(query);
 
         return Ok(result);

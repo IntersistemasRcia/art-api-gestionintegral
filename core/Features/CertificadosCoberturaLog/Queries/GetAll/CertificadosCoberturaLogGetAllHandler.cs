@@ -1,12 +1,16 @@
-using core.Contracts;
-using core.Models.CertificadosCoberturaLog;
-using core.Vms;
 using AutoMapper;
+using core.Contracts;
+using core.Models;
+using core.Models.CertificadosCoberturaLog;
+using core.Specification;
+using core.Vms;
 using MediatR;
+using System.Linq.Expressions;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace core.Features.CertificadosCoberturaLog.Queries.GetAll;
 
-public class CertificadosCoberturaLogGetAllHandler : IRequestHandler<CertificadosCoberturaLogGetAllQuery, IReadOnlyCollection<CertificadoCoberturaLogVm>>
+public class CertificadosCoberturaLogGetAllHandler : IRequestHandler<CertificadosCoberturaLogGetAllQuery, Pagination<CertificadoCoberturaLogVm>>
 {
     private readonly IUnitOfWork _unitOfWork;
     private readonly IMapper _mapper;
@@ -17,23 +21,65 @@ public class CertificadosCoberturaLogGetAllHandler : IRequestHandler<Certificado
         _mapper = mapper;
     }
 
-    public async Task<IReadOnlyCollection<CertificadoCoberturaLogVm>> Handle(CertificadosCoberturaLogGetAllQuery request, CancellationToken cancellationToken)
+    public async Task<Pagination<CertificadoCoberturaLogVm>> Handle(CertificadosCoberturaLogGetAllQuery request, CancellationToken cancellationToken)
     {
-        IReadOnlyList<CertificadoCoberturaLog> list;
+        request.PageIndex = Math.Max(1, request.PageIndex);
+        var totalRecords = await _unitOfWork.Repository<CertificadoCoberturaLog>().CountAsync(x => (!request.Cuit.HasValue || x.CuitEmpleador == request.Cuit.Value) && x.DeletedAt == null);
+        request.PageSize = Math.Max(1, totalRecords);
 
-        if (request.Cuit.HasValue)
+        //IReadOnlyList<CertificadoCoberturaLog> list;
+        var spec = new BaseSpecification<CertificadoCoberturaLog>(x => (!request.Cuit.HasValue || x.CuitEmpleador == request.Cuit.Value) && x.DeletedAt == null);
+        //Order by
+        if (!string.IsNullOrWhiteSpace(request.OrderBy))
         {
-            list = await _unitOfWork.Repository<CertificadoCoberturaLog>()
-                .GetAllAsync(x => x.CuitEmpleador == request.Cuit.Value && x.DeletedAt == null);
+            var orderSet = new HashSet<ISpecification<CertificadoCoberturaLog>.OrderDetails>();
+            var fields = request.OrderBy.Split(',', StringSplitOptions.RemoveEmptyEntries);
+
+            foreach (var field in fields)
+            {
+                var trimmed = field.Trim();
+                bool descending = trimmed.StartsWith("-");
+                var property = descending ? trimmed.Substring(1) : trimmed;
+
+                // Mapear el nombre del campo a la expresión correspondiente
+                Expression<Func<CertificadoCoberturaLog, object>>? expr = property switch
+                {
+                    "fechaHora" => x => x.FechaHora,                    
+                    _ => x => x.FechaHora,
+                };
+
+                if (expr != null)
+                {
+                    orderSet.Add(new ISpecification<CertificadoCoberturaLog>.OrderDetails
+                    {
+                        By = expr,
+                        Descending = descending
+                    });
+                }
+            }
+
+            if (orderSet.Count > 0)
+                spec.Order = orderSet;
         }
-        else
+
+        // Implementación de paginación
+        spec.Pagination = new ISpecification<CertificadoCoberturaLog>.PaginationDetails
         {
-            list = await _unitOfWork.Repository<CertificadoCoberturaLog>()
-                .GetAllAsync(x => x.DeletedAt == null);
-        }
+            Skip = (request.PageIndex - 1) * request.PageSize,
+            Take = request.PageSize
+        };
 
-        var orderedList = list.OrderByDescending(x => x.FechaHora).ToList();
+        var list = await _unitOfWork.Repository<CertificadoCoberturaLog>().GetAllAsync(spec);
+        
 
-        return _mapper.Map<IReadOnlyCollection<CertificadoCoberturaLogVm>>(orderedList);
+        var data = _mapper.Map<IReadOnlyCollection<CertificadoCoberturaLogVm>>(list);
+
+        return new Pagination<CertificadoCoberturaLogVm>
+        {
+            Count = totalRecords,
+            Index = request.PageIndex,
+            Size = request.PageSize > totalRecords ? totalRecords : request.PageSize,
+            Data = data.ToList()
+        };
     }
 }
