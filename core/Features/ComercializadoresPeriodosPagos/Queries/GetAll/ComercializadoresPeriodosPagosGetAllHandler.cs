@@ -1,0 +1,52 @@
+﻿using core.Contracts;
+using core.Exceptions;
+using core.Models;
+using core.Vms;
+using core.Features.ComercializadoresPeriodosPagos.Specs;
+using AutoMapper;
+using MediatR;
+
+namespace core.Features.ComercializadoresPeriodosPagos.Queries.GetAll;
+
+public class ComercializadoresPeriodosPagosGetAllHandler : IRequestHandler<ComercializadoresPeriodosPagosGetAllQuery, Pagination<VComercializadorPeriodosPago>>
+{
+    private readonly IUnitOfWork unitOfWork;
+    private readonly IMapper mapper;
+
+    public ComercializadoresPeriodosPagosGetAllHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    {
+        this.unitOfWork = unitOfWork;
+        this.mapper = mapper;
+    }
+
+    public async Task<Pagination<VComercializadorPeriodosPago>> Handle(ComercializadoresPeriodosPagosGetAllQuery request, CancellationToken cancellationToken)
+    {
+        var comercializadoresInternos = new List<int>();
+        request.ComercializadoresInternos?.Split(',').ToList().ForEach(x =>
+        {
+            if (int.TryParse(x, out int val))
+            {
+                comercializadoresInternos.Add(val);
+            }
+        });
+
+        var totalRecords = await unitOfWork.Repository<VComercializadorPeriodosPago>().CountAsync(x => 
+            comercializadoresInternos.Count == 0 || comercializadoresInternos.Contains(x.SrtcomercializadorInterno));
+
+        // Implementación de paginación
+        request.PageIndex = Math.Max(1, request.PageIndex);
+        request.PageSize = Math.Max(1, request.PageSize);
+
+        var list = await unitOfWork.Repository<VComercializadorPeriodosPago>().GetAllAsync(new ComercializadoresPeriodosPagosSpec(request));
+        if (list == null || !list.Any())
+            throw new NotFoundException("No se encontraron VComercializadorPeriodosPago");
+            
+        return new Pagination<VComercializadorPeriodosPago>()
+        {
+            Count = totalRecords,
+            Index = request.PageIndex,
+            Size = request.PageSize > totalRecords ? totalRecords : request.PageSize,
+            Data = list
+        };        
+    }
+}
