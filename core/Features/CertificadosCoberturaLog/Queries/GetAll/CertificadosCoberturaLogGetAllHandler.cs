@@ -25,7 +25,7 @@ public class CertificadosCoberturaLogGetAllHandler : IRequestHandler<Certificado
     {
         request.PageIndex = Math.Max(1, request.PageIndex);
         var totalRecords = await _unitOfWork.Repository<CertificadoCoberturaLog>().CountAsync(x => (!request.Cuit.HasValue || x.CuitEmpleador == request.Cuit.Value) && x.DeletedAt == null);
-        request.PageSize = Math.Max(1, totalRecords);
+        request.PageSize = request.PageSize == 0 ? totalRecords : request.PageSize;
 
         //IReadOnlyList<CertificadoCoberturaLog> list;
         var spec = new BaseSpecification<CertificadoCoberturaLog>(x => (!request.Cuit.HasValue || x.CuitEmpleador == request.Cuit.Value) && x.DeletedAt == null);
