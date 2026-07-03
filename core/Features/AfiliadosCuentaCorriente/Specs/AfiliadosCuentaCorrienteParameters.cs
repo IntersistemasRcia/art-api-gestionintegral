@@ -12,7 +12,7 @@ public class AfiliadosCuentaCorrienteParameters : BaseSpecificationParameters<Af
 
     public override Expression<Func<AfiliadoCuentaCorriente, bool>> GetCriteria()
     {
-        return r => r.CuitContribuyente == CUIT && r.Periodo > Periodo;
+        return r => r.CuitContribuyente == CUIT && r.Periodo == Periodo;
     }
 
     public override ISpecification<AfiliadoCuentaCorriente>.OrderDetails StringToOrderDetails(string str)

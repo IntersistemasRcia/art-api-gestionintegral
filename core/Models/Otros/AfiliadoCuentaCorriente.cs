@@ -88,5 +88,5 @@ public partial class AfiliadoCuentaCorriente : BaseModel
 
     public int? Release { get; set; }
 
-    public AfiliadoDato? AfiliadoDatos { get; set; }
+    //public AfiliadoDato? AfiliadoDatos { get; set; }
 }
