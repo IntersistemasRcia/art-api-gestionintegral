@@ -134,7 +134,12 @@ public class MappingProfile : Profile
 
         CreateMap<AfiliadoDato, AfiliadoVm>();
 
-        CreateMap<AfiliadoCuentaCorriente, AfiliadoCuentaCorrienteVm>();
+        CreateMap<AfiliadoCuentaCorriente, AfiliadoCuentaCorrienteVm>()
+            .ForMember(a => a.Periodo, x => x.MapFrom(b => b.Periodo))
+            .ForMember(a => a.Interno, x => x.MapFrom(b => b.Interno))
+            .ForMember(a => a.CUIL, x => x.MapFrom(b => b.CuitAportante));
+            //.ForMember(a => a.NombreEmpleador, x => x.MapFrom(b => b.AfiliadoDatos.Nombre))
+            //.ForMember(a => a.InternoAfiliadoDatos, x => x.MapFrom(b => b.AfiliadoDatos.Id));
 
         CreateMap<RefLocalidad, LocalidadVm>()
             .ForMember(s => s.ProvinciaDescripcion, d => d.MapFrom(x => x.SRTProvincia != null ? x.SRTProvincia.Nombre.Trim() : string.Empty));

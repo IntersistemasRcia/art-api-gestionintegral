@@ -18,11 +18,11 @@ public class AfiliadoCuentaCorrienteSpecs : BaseSpecification<AfiliadoCuentaCorr
         });
 
         Order = orderSet;
-        AddInclude(p => p.Include(y => y.AfiliadoDatos));
+        //AddInclude(p => p.Include(y => y.AfiliadoDatos));
     }
 
     public AfiliadoCuentaCorrienteSpecs(int pId) : base(x => x.Interno == pId)
     {
-        AddInclude(p => p.Include(y => y.AfiliadoDatos));
+        //AddInclude(p => p.Include(y => y.AfiliadoDatos));
     }
 }

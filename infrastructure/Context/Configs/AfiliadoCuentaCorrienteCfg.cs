@@ -11,10 +11,10 @@ public class AfiliadoCuentaCorrienteCfg : IEntityTypeConfiguration<AfiliadoCuent
         builder.Property(f => f.Interno).HasColumnName("Interno");
 
         //relaciones
-        builder
-            .HasOne(a => a.AfiliadoDatos)
-            .WithOne()
-            .HasForeignKey<AfiliadoCuentaCorriente>(a => a.CuitAportante).HasPrincipalKey<AfiliadoDato>(b => b.CUIL)
-            .IsRequired(false);
+        //builder
+        //    .HasOne(a => a.AfiliadoDatos)
+        //    .WithOne()
+        //    .HasForeignKey<AfiliadoCuentaCorriente>(a => a.CuitAportante).HasPrincipalKey<AfiliadoDato>(b => b.CUIL)
+        //    .IsRequired(false);
     }
 }

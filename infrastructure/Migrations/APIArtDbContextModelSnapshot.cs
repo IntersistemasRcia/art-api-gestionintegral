@@ -207,9 +207,6 @@ namespace core.Migrations
                     b.HasKey("Interno")
                         .HasName("AfiCta_PorInterno");
 
-                    b.HasIndex("CuitAportante")
-                        .IsUnique();
-
                     b.ToTable("AfiliadoCuentaCorriente", (string)null);
                 });
 
@@ -17033,16 +17030,6 @@ namespace core.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-                });
-
-            modelBuilder.Entity("core.Models.AfiliadoCuentaCorriente", b =>
-                {
-                    b.HasOne("core.Models.AfiliadoDato", "AfiliadoDatos")
-                        .WithOne()
-                        .HasForeignKey("core.Models.AfiliadoCuentaCorriente", "CuitAportante")
-                        .HasPrincipalKey("core.Models.AfiliadoDato", "CUIL");
-
-                    b.Navigation("AfiliadoDatos");
                 });
 
             modelBuilder.Entity("core.Models.AfiliadoDato", b =>
