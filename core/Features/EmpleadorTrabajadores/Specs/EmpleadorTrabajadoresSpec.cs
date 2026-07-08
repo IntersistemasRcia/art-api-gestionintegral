@@ -7,7 +7,7 @@ namespace core.Features.EmpleadorTrabajadores.Specs;
 
 public class EmpleadorTrabajadoresSpec : BaseSpecification<EmpleadorTrabajador>
 {
-    public EmpleadorTrabajadoresSpec(EmpleadorTrabajadoresGetByCUITQuery query) : base(x => x.CUIT == query.CUIL && x.Periodo == query.Perido)
+    public EmpleadorTrabajadoresSpec(EmpleadorTrabajadoresGetByCUITQuery query) : base(x => x.CUIT == query.CUIL && query.Periodos.Contains(x.Periodo))
     {
         Pagination = new ISpecification<EmpleadorTrabajador>.PaginationDetails
         {
