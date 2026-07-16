@@ -25,11 +25,12 @@ public class DenunciaCreateHandler : IRequestHandler<DenunciaCreateCommand, Denu
         try
         {
             var record = mapper.Map<Denuncia>(request);
+            var par_Numeracion = await unitOfWork.ARTAuthConnection.QueryFirstOrDefaultAsync<int>("SELECT paraEnt.Valor FROM Parametros par INNER JOIN ParametrosEntidades paraEnt ON par.Id = paraEnt.ParametroId WHERE par.Nombre = 'Numero_Denuncia_Web'");
 
             await unitOfWork.BeginTransactionAsync();
 
             //var last = await unitOfWork.Repository<Denuncia>().GetLastInternoAsync(x => x.DenunciaNro < 9000000);
-            var last = await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<Denuncia>("SELECT TOP 1 * FROM Denuncia WHERE DenunciaNro < 9000000 ORDER BY DenunciaNro DESC", transaction: unitOfWork.DbTransaction);
+            var last = await unitOfWork.SqlConnection.QueryFirstOrDefaultAsync<Denuncia>($"SELECT TOP 1 * FROM Denuncia WHERE DenunciaNro > {par_Numeracion} ORDER BY DenunciaNro DESC", transaction: unitOfWork.DbTransaction);
 
             //var dateTimeNow = DateTime.Now;
             record.DenunciaNro = last.DenunciaNro + 1;
