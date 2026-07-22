@@ -23,13 +23,14 @@ public class EmpleadorTrabajadoresGetByCUITHandler : IRequestHandler<EmpleadorTr
 
     public async Task<Pagination<EmpleadorTrabajadorVm>> Handle(EmpleadorTrabajadoresGetByCUITQuery request, CancellationToken cancellationToken)
     {
-        var totalRecords = await _unitOfWork.Repository<EmpleadorTrabajador>().CountAsync(x => x.CUIT == request.CUIL && x.Periodo == request.Perido);
+        var totalRecords = await _unitOfWork.Repository<EmpleadorTrabajador>().CountAsync(x => x.CUIT == request.CUIL && request.Periodos.Contains(x.Periodo));
 
         var list = await _unitOfWork.Repository<EmpleadorTrabajador>().GetAllAsync(new EmpleadorTrabajadoresSpec(request)) ;
         if (!list.Any())
             throw new NotFoundException("No se encontraron trabajadores");
 
-        var data = _mapper.Map<List<EmpleadorTrabajadorVm>>(list);
+        var distinctList = list.DistinctBy(x => x.CUIL).ToList();
+        var data = _mapper.Map<List<EmpleadorTrabajadorVm>>(distinctList);
 
         foreach (var item in data)
         {

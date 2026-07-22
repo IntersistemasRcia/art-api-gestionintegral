@@ -8,7 +8,7 @@ public class EmpleadorTrabajadoresGetByCUITQuery : IRequest<Pagination<Empleador
 {
     public double CUIL { get; set; }
 
-    public long Perido { get; set; }
+    public List<long> Periodos { get; set; } = [];
 
     // Paginación (implementa IPagination)
     public int PageIndex { get; set; } = IPagination.DefaultPageIndex;
