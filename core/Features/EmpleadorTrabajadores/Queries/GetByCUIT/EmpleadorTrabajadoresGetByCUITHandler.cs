@@ -25,6 +25,13 @@ public class EmpleadorTrabajadoresGetByCUITHandler : IRequestHandler<EmpleadorTr
     {
         var totalRecords = await _unitOfWork.Repository<EmpleadorTrabajador>().CountAsync(x => x.CUIT == request.CUIL && request.Periodos.Contains(x.Periodo));
 
+        if (request.PageSize == 0)
+        {
+            request.PageSize = totalRecords;
+            request.PageIndex = 1;
+        }
+
+
         var list = await _unitOfWork.Repository<EmpleadorTrabajador>().GetAllAsync(new EmpleadorTrabajadoresSpec(request)) ;
         if (!list.Any())
             throw new NotFoundException("No se encontraron trabajadores");
