@@ -43,7 +43,7 @@ public class EmpleadorTrabajadoresGetByCUITHandler : IRequestHandler<EmpleadorTr
                         ROW_NUMBER() OVER
                         (
                             PARTITION BY CUIL
-                            ORDER BY Periodo DESC, OrigenTipo
+                            ORDER BY CUIL, Periodo DESC, OrigenTipo
                         ) AS RN
                 FROM EmpleadorTrabajadores
                 WHERE CUIT = @CUIT
