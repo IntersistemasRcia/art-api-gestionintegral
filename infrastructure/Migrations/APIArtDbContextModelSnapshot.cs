@@ -18,7 +18,7 @@ namespace core.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .UseCollation("Modern_Spanish_CI_AS")
-                .HasAnnotation("ProductVersion", "10.0.8")
+                .HasAnnotation("ProductVersion", "10.0.10")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -4750,6 +4750,10 @@ namespace core.Migrations
                         .HasColumnType("nchar(20)")
                         .IsFixedLength();
 
+                    b.Property<string>("ObservacionPosibleRecupero")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
                     b.Property<string>("Ocasion")
                         .HasMaxLength(50)
                         .HasColumnType("nchar(50)")
@@ -4766,6 +4770,10 @@ namespace core.Migrations
 
                     b.Property<float?>("PorcentajeReservaEstimada")
                         .HasColumnType("real");
+
+                    b.Property<string>("PosibleRecupero")
+                        .HasMaxLength(2)
+                        .HasColumnType("nvarchar(2)");
 
                     b.Property<double?>("PresentacionDenuncianteCuil")
                         .HasColumnType("float")
