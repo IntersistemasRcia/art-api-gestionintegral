@@ -2,6 +2,7 @@
 
 public class CuestionarioVm
 {
+    public int Interno { get; set; }
     public int InternoSeccion { get; set; }
     public int Orden { get; set; }
     public int Codigo { get; set; }

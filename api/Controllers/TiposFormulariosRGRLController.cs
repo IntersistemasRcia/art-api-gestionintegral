@@ -22,12 +22,12 @@ public class TiposFormulariosRGRLController : BaseApiController
         return Ok(ret);
     }
 
-    [HttpGet("{pId}")]
-    public async Task<ActionResult<TipoFormularioRGRLVm>> GetById(int pId)
-    {
-        //var formulario = await _formulariosRepository.ObtenerPorIdAsync(pId);
+    //[HttpGet("{pId}")]
+    //public async Task<ActionResult<TipoFormularioRGRLVm>> GetById(int pId)
+    //{
+    //    //var formulario = await _formulariosRepository.ObtenerPorIdAsync(pId);
 
-        return Ok();
-    }
+    //    return Ok();
+    //}
 
 }

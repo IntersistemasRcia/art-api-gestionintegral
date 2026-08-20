@@ -8,12 +8,12 @@ using MediatR;
 
 namespace core.Features.Formularios.Queries.GetAll;
 
-public class TiposFormulariosRGRLHandler : IRequestHandler<TiposFormulariosRGRLGetAllQuery, IReadOnlyList<TipoFormularioRGRLVm>>
+public class TiposFormulariosRGRLGetAllHandler : IRequestHandler<TiposFormulariosRGRLGetAllQuery, IReadOnlyList<TipoFormularioRGRLVm>>
 {
     private readonly IUnitOfWork unitOfWork;
     private readonly IMapper mapper;
 
-    public TiposFormulariosRGRLHandler(IUnitOfWork unitOfWork, IMapper mapper)
+    public TiposFormulariosRGRLGetAllHandler(IUnitOfWork unitOfWork, IMapper mapper)
     {
         this.unitOfWork = unitOfWork;
         this.mapper = mapper;
@@ -23,7 +23,7 @@ public class TiposFormulariosRGRLHandler : IRequestHandler<TiposFormulariosRGRLG
     {
         var list = await unitOfWork.Repository<Formulario>().GetAllAsync(new TiposFormulariosRGRLSpec());
         if (list == null || !list.Any())
-            throw new NotFoundException("No se encontraron RefEmpleadores");
+            return new List<TipoFormularioRGRLVm>();
 
         return mapper.Map<List<TipoFormularioRGRLVm>>(list);
     }
