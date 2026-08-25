@@ -5,6 +5,7 @@ using core.Features.EmpleadorTrabajadores.Specs;
 using core.Exceptions;
 using AutoMapper;
 using MediatR;
+using Dapper;
 
 namespace core.Features.EmpleadorTrabajadores.Queries.GetByCUIT;
 
@@ -23,15 +24,52 @@ public class EmpleadorTrabajadoresGetByCUITHandler : IRequestHandler<EmpleadorTr
 
     public async Task<Pagination<EmpleadorTrabajadorVm>> Handle(EmpleadorTrabajadoresGetByCUITQuery request, CancellationToken cancellationToken)
     {
-        var totalRecords = await _unitOfWork.Repository<EmpleadorTrabajador>().CountAsync(x => x.CUIT == request.CUIL && request.Periodos.Contains(x.Periodo));
+        //alRecords = await _unitOfWork.Repository<EmpleadorTrabajador>().CountAsync(x => x.CUIT == request.CUIL && request.Periodos.Contains(x.Periodo));       
 
-        var list = await _unitOfWork.Repository<EmpleadorTrabajador>().GetAllAsync(new EmpleadorTrabajadoresSpec(request)) ;
-        if (!list.Any())
+        //var listaCompleta = await _unitOfWork.Repository<EmpleadorTrabajador>().GetAllAsync(x => x.CUIT == request.CUIL && request.Periodos.Contains(x.Periodo)) ;
+        var parameters = new DynamicParameters();
+        parameters.Add("@CUIT", request.CUIL);
+
+        // Construir dinámicamente los parámetros para cada período
+        var periodosPlaceholders = string.Join(",", request.Periodos.Select((_, index) => $"@Periodo{index}"));
+        for (int i = 0; i < request.Periodos.Count; i++)
+        {
+            parameters.Add($"@Periodo{i}", request.Periodos[i]);
+        }
+
+        var query = $@"WITH Trabajadores AS
+            (
+                SELECT *,
+                        ROW_NUMBER() OVER
+                        (
+                            PARTITION BY CUIL
+                            ORDER BY CUIL, Periodo DESC, OrigenTipo
+                        ) AS RN
+                FROM EmpleadorTrabajadores
+                WHERE CUIT = @CUIT
+                    AND Periodo IN ({periodosPlaceholders})
+            )
+            SELECT *
+            FROM Trabajadores
+            WHERE RN = 1";
+
+        var listaCompleta = await _unitOfWork.SqlConnection.QueryAsync<EmpleadorTrabajador>(query, parameters);
+
+        if (!listaCompleta.Any())
             throw new NotFoundException("No se encontraron trabajadores");
 
-        var distinctList = list.DistinctBy(x => x.CUIL).ToList();
-        var data = _mapper.Map<List<EmpleadorTrabajadorVm>>(distinctList);
+        var distinctList = listaCompleta.DistinctBy(x => x.CUIL).ToList();
 
+        if (request.PageSize == 0)
+        {
+            request.PageSize = distinctList.Count;
+            request.PageIndex = 1;
+        }
+        //var list = await _unitOfWork.Repository<EmpleadorTrabajador>().GetAllAsync(new EmpleadorTrabajadoresSpec(request));
+        var totalRecords = distinctList.Count;
+        
+        var data = _mapper.Map<List<EmpleadorTrabajadorVm>>(distinctList);
+        data = data.Skip((request.PageIndex - 1) * request.PageSize).Take(request.PageSize).ToList();
         foreach (var item in data)
         {
             var refDato = _cacheService.Get<ReferenteDato>($"ReferenteDato_{item.CUIT}");
@@ -47,10 +85,7 @@ public class EmpleadorTrabajadoresGetByCUITHandler : IRequestHandler<EmpleadorTr
 
             item.Nombre = (await _unitOfWork.Repository<ReferenteDato>().GetFirstOrDefaultAsync(x => x.CUIT == item.CUIL))?.RazonSocial ?? string.Empty;
 
-        }
-
-        request.PageIndex = Math.Max(1, request.PageIndex);
-        request.PageSize = Math.Max(1, request.PageSize);
+        }                
 
         return new Pagination<EmpleadorTrabajadorVm>()
         {

@@ -1,4 +1,5 @@
 ﻿using core.Models.Common;
+using System.ComponentModel.DataAnnotations;
 
 namespace core.Models.Denuncias;
 
@@ -216,5 +217,11 @@ public partial class DenunciaSiniestro : AuditableModel
 
     public string? UsuarioAnulacion { get; set; }
 
-    public string? MotivoAnulacion { get; set; }    
+    public string? MotivoAnulacion { get; set; }
+
+    [StringLength(2)]
+    public string? PosibleRecupero { get; set; }
+
+    [StringLength(500)]
+    public string? ObservacionPosibleRecupero { get; set; }
 }
