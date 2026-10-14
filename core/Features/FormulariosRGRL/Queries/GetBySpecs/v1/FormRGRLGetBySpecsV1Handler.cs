@@ -3,6 +3,7 @@ using core.Contracts;
 using core.Exceptions;
 using core.Features.FormulariosRGRL.Queries.GetBySpecs.v1;
 using core.Features.FormulariosRGRL.Specs.v1;
+using core.Models;
 using core.Models.ARTAuth;
 using core.Models.FormulariosRGRL;
 using core.Vms;
@@ -42,9 +43,22 @@ public class FormRGRLGetBySpecsV1Handler : IRequestHandler<FormRGRLGetBySpecsV1Q
             }            
         }
 
+        HashSet<double> cuitsVigentes = new();
+        if (request.SoloVigentes == true)
+        {
+            var hoy = DateOnly.FromDateTime(DateTime.Today);
+            var polizasVigentes = await unitOfWork.Repository<VPoliza>().GetAllAsync(p =>
+                p.Cuit.HasValue &&
+                p.VigenciaDesde.HasValue && p.VigenciaHasta.HasValue &&
+                p.VigenciaDesde.Value <= hoy && p.VigenciaHasta.Value >= hoy);
+
+            cuitsVigentes = polizasVigentes.Select(p => p.Cuit!.Value).ToHashSet();
+        }
+
         Expression<Func<RespuestaFormulario, bool>> criteria = x => 
             (rolesAdmin.Contains(request.RolName) && (request.EmpresasId == null || !request.EmpresasId.Any()) || request.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno)) &&
-            (!request.SoloCompletados.HasValue || request.SoloCompletados == false || x.CompletadoFechaHora != null);
+            (!request.SoloCompletados.HasValue || request.SoloCompletados == false || x.CompletadoFechaHora != null) &&
+            (request.SoloVigentes != true || (x.RefEstablecimiento!.ReferenteDatos!.CUIT.HasValue && cuitsVigentes.Contains(x.RefEstablecimiento.ReferenteDatos.CUIT.Value)));
         var totalRecords = await unitOfWork.Repository<RespuestaFormulario>().CountAsync(criteria);
         
 
