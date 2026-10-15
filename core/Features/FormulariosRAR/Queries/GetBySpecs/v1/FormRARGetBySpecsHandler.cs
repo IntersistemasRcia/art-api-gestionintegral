@@ -59,7 +59,7 @@ public class ForRARGetBySpecsV1Handler : IRequestHandler<FormRARGetBySpecsV1Quer
         }
 
         Expression<Func<FormularioRAR, bool>> filter = x =>
-            (rolesAdmin.Contains(request.RolName) && (request.EmpresasId == null || !request.EmpresasId.Any())) || request.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno)
+            ((rolesAdmin.Contains(request.RolName) && (request.EmpresasId == null || !request.EmpresasId.Any())) || request.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno))
             && (!request.FechaPresentacion.HasValue || x.FechaPresentacion == request.FechaPresentacion.Value)
             && (!request.RefEstablecimientoId.HasValue || x.InternoEstablecimiento == request.RefEstablecimientoId.Value)
             && (request.SoloVigentes != true || (x.RefEstablecimiento!.ReferenteDatos!.CUIT.HasValue && cuitsVigentes.Contains(x.RefEstablecimiento.ReferenteDatos.CUIT.Value)));
