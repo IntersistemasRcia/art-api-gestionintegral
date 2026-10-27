@@ -18,7 +18,7 @@ namespace core.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .UseCollation("Modern_Spanish_CI_AS")
-                .HasAnnotation("ProductVersion", "10.0.10")
+                .HasAnnotation("ProductVersion", "10.0.14")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -201,8 +201,9 @@ namespace core.Migrations
                     b.Property<double?>("ZonaDesfavorable")
                         .HasColumnType("float");
 
-                    b.Property<int?>("ZonaGeografica")
-                        .HasColumnType("int");
+                    b.Property<string>("ZonaGeografica")
+                        .HasMaxLength(2)
+                        .HasColumnType("nvarchar(2)");
 
                     b.HasKey("Interno")
                         .HasName("AfiCta_PorInterno");
@@ -14900,12 +14901,6 @@ namespace core.Migrations
                         .HasColumnType("varchar(63)")
                         .HasColumnName("Comercializador_Email");
 
-                    b.Property<string>("ComercializadorGOrganizadorDescripcion")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("ComercializadorGOrganizadorInterno")
-                        .HasColumnType("int");
-
                     b.Property<string>("ComercializadorMatricula")
                         .HasMaxLength(31)
                         .IsUnicode(false)
@@ -14917,12 +14912,6 @@ namespace core.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(31)")
                         .HasColumnName("Comercializador_Movil");
-
-                    b.Property<string>("ComercializadorOrganizadorDescripcion")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("ComercializadorOrganizadorInterno")
-                        .HasColumnType("int");
 
                     b.Property<string>("ComercializadorReferenteRazonSocial")
                         .HasMaxLength(100)

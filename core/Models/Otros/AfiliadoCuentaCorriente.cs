@@ -1,6 +1,7 @@
 ﻿using core.Models.Common;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace core.Models;
 
@@ -26,7 +27,8 @@ public partial class AfiliadoCuentaCorriente : BaseModel
 
     public int? ModalidadContratacion { get; set; }
 
-    public int? ZonaGeografica { get; set; }
+    [StringLength(2)]
+    public string? ZonaGeografica { get; set; }
 
     public int? ActividadDesempeñada { get; set; }
 
