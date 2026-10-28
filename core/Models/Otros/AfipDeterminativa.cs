@@ -42,4 +42,8 @@ public partial class AfipDeterminativa
     public short? ReleaseVersion { get; set; }
 
     public int? CantR3 { get; set; }
+
+    public decimal CuotaFijaVigente { get; set; } = 0;
+
+    public int AFIPArchivoDeterminativasInterno { get; set; } = 0;
 }

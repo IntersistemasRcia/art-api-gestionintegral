@@ -364,6 +364,11 @@ namespace core.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
 
+                    b.Property<int>("AFIPArchivoDeterminativasInterno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
+
                     b.Property<double?>("Alicuota")
                         .HasColumnType("float");
 
@@ -391,6 +396,11 @@ namespace core.Migrations
 
                     b.Property<double?>("CuotaFija")
                         .HasColumnType("float");
+
+                    b.Property<decimal>("CuotaFijaVigente")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("decimal(9, 2)")
+                        .HasDefaultValue(0m);
 
                     b.Property<byte?>("EmpPersTemp")
                         .HasColumnType("tinyint");

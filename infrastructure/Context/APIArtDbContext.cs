@@ -870,6 +870,13 @@ public partial class APIArtDbContext : DbContext
                 .HasMaxLength(1)
                 .IsUnicode(false)
                 .IsFixedLength();
+
+            entity.Property(e => e.CuotaFijaVigente)
+                .HasColumnType("decimal(9, 2)")
+                .HasDefaultValue(0);
+
+            entity.Property(e => e.AFIPArchivoDeterminativasInterno)
+                .HasDefaultValue(0);
         });
 
         modelBuilder.Entity<AfipDeterminativaOr>(entity =>
