@@ -742,6 +742,9 @@ namespace core.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
 
+                    b.Property<int?>("AFIPArchivoTransferenciasInterno")
+                        .HasColumnType("int");
+
                     b.Property<string>("Banco")
                         .HasMaxLength(3)
                         .IsUnicode(false)
