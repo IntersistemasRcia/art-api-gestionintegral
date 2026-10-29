@@ -33,4 +33,6 @@ public class AfipTransferenciaVm
     public double? ImporteSigno { get; set; }
 
     public int? PeriodoPago { get; set; }
+
+    public int? AFIPArchivoTransferenciasInterno { get; set; }
 }
