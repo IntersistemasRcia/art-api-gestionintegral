@@ -83,6 +83,14 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<AfipArchivo> AfipArchivos { get; set; }
 
+    public virtual DbSet<AfipArchivoNomina> AfipArchivoNominas { get; set; }
+
+    public virtual DbSet<AfipArchivoDeterminativa> AfipArchivoDeterminativas { get; set; }
+
+    public virtual DbSet<AfipArchivoTransferencia> AfipArchivoTransferencias { get; set; }
+
+    public virtual DbSet<AfipNomina> AfipNominas { get; set; }
+
     public virtual DbSet<AfipDeterminativa> AfipDeterminativas { get; set; }
 
     public virtual DbSet<AfipDeterminativaOr> AfipDeterminativaOrs { get; set; }

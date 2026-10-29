@@ -356,6 +356,78 @@ namespace core.Migrations
                     b.ToTable("AfipArchivo", (string)null);
                 });
 
+            modelBuilder.Entity("core.Models.AfipArchivoDeterminativa", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("Interno");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<int?>("AfipArchivoInterno")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Registro")
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(max)");
+
+                    b.HasKey("Interno")
+                        .HasName("AFIPArcDet_PorInterno");
+
+                    b.HasIndex(new[] { "AfipArchivoInterno" }, "AFIPArcDet_PorAfipArchivoInterno");
+
+                    b.ToTable("AFIPArchivoDeterminativas", (string)null);
+                });
+
+            modelBuilder.Entity("core.Models.AfipArchivoNomina", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("Interno");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<int?>("AfipArchivoInterno")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Registro")
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(max)");
+
+                    b.HasKey("Interno")
+                        .HasName("AFIPArcNom_PorInterno");
+
+                    b.HasIndex(new[] { "AfipArchivoInterno" }, "AFIPArcNom_PorAfipArchivoInterno");
+
+                    b.ToTable("AFIPArchivoNominas", (string)null);
+                });
+
+            modelBuilder.Entity("core.Models.AfipArchivoTransferencia", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("Interno");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<int?>("AfipArchivoInterno")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Registro")
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(max)");
+
+                    b.HasKey("Interno")
+                        .HasName("AFIPArcTra_PorInterno");
+
+                    b.HasIndex(new[] { "AfipArchivoInterno" }, "AFIPArcTra_PorAfipArchivoInterno");
+
+                    b.ToTable("AFIPArchivoTransferencias", (string)null);
+                });
+
             modelBuilder.Entity("core.Models.AfipDeterminativa", b =>
                 {
                     b.Property<int>("Interno")
@@ -502,6 +574,164 @@ namespace core.Migrations
                         .HasColumnType("smallint");
 
                     b.ToTable("AfipDeterminativaOR", (string)null);
+                });
+
+            modelBuilder.Entity("core.Models.AfipNomina", b =>
+                {
+                    b.Property<int>("Interno")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("Interno");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Interno"));
+
+                    b.Property<int?>("AFIPArchivoNominasInterno")
+                        .HasColumnType("int")
+                        .HasColumnName("AFIPArchivoNominasInterno");
+
+                    b.Property<short?>("Actividad")
+                        .HasColumnType("smallint");
+
+                    b.Property<decimal?>("Adicionales")
+                        .HasColumnType("decimal(14, 2)");
+
+                    b.Property<int?>("AfipArchivoInterno")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("AporteObligatorioSS")
+                        .HasColumnType("decimal(11, 2)");
+
+                    b.Property<decimal?>("AporteVoluntarioSS")
+                        .HasColumnType("decimal(11, 2)");
+
+                    b.Property<short?>("Banco")
+                        .HasColumnType("smallint");
+
+                    b.Property<decimal?>("BaseImponibleAportes")
+                        .HasColumnType("decimal(14, 2)");
+
+                    b.Property<byte?>("CantidadDiasTrabajados")
+                        .HasColumnType("tinyint");
+
+                    b.Property<int?>("CodigoART")
+                        .HasColumnType("int");
+
+                    b.Property<bool?>("CodigoRectificativa")
+                        .HasColumnType("bit");
+
+                    b.Property<byte?>("CodigoSiniestrado")
+                        .HasColumnType("tinyint");
+
+                    b.Property<decimal?>("ConceptosNoRemunerativos")
+                        .HasColumnType("decimal(14, 2)");
+
+                    b.Property<byte?>("CondicionCuil")
+                        .HasColumnType("tinyint");
+
+                    b.Property<decimal?>("CuitAportante")
+                        .HasColumnType("decimal(11, 0)");
+
+                    b.Property<decimal?>("CuitContribuyente")
+                        .HasColumnType("decimal(11, 0)");
+
+                    b.Property<DateTime?>("FechaPresentacion")
+                        .HasColumnType("date");
+
+                    b.Property<DateTime?>("FechaProceso")
+                        .HasColumnType("date");
+
+                    b.Property<decimal?>("ImporteHorasExtras")
+                        .HasColumnType("decimal(14, 2)");
+
+                    b.Property<decimal?>("ImporteVacaciones")
+                        .HasColumnType("decimal(14, 2)");
+
+                    b.Property<decimal?>("ImporteZonaDesfavorable")
+                        .HasColumnType("decimal(14, 2)");
+
+                    b.Property<short?>("ModalidadContratacion")
+                        .HasColumnType("smallint");
+
+                    b.Property<decimal?>("ObligacionNumero")
+                        .HasColumnType("decimal(12, 0)");
+
+                    b.Property<short?>("ObligacionSecuencia")
+                        .HasColumnType("smallint");
+
+                    b.Property<int?>("Periodo")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("PorcentajeAdicionalTareaRiesgosa")
+                        .HasColumnType("decimal(4, 2)");
+
+                    b.Property<decimal?>("PorcentajeReduccion")
+                        .HasColumnType("decimal(4, 2)");
+
+                    b.Property<decimal?>("Premios")
+                        .HasColumnType("decimal(14, 2)");
+
+                    b.Property<byte?>("ReleaseVersion")
+                        .HasColumnType("tinyint");
+
+                    b.Property<decimal?>("RemuneracionImponible")
+                        .HasColumnType("decimal(14, 2)");
+
+                    b.Property<decimal?>("RemuneracionTotal")
+                        .HasColumnType("decimal(14, 2)");
+
+                    b.Property<byte?>("Situacion1")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte?>("Situacion1DiaDesde")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte?>("Situacion2")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte?>("Situacion2DiaDesde")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte?>("Situacion3")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte?>("Situacion3DiaDesde")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte?>("SituacionCuil")
+                        .HasColumnType("tinyint");
+
+                    b.Property<decimal?>("Sueldo")
+                        .HasColumnType("decimal(14, 2)");
+
+                    b.Property<decimal?>("SueldoAnualComplementario")
+                        .HasColumnType("decimal(14, 2)");
+
+                    b.Property<byte?>("VersionAplicativo")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("ZonaGeografica")
+                        .HasMaxLength(2)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(2)");
+
+                    b.HasKey("Interno")
+                        .HasName("AFIPNom_PorInterno");
+
+                    b.HasIndex(new[] { "AFIPArchivoNominasInterno" }, "AFIPNom_PorAFIPArchivoNominasInterno");
+
+                    b.HasIndex(new[] { "AfipArchivoInterno" }, "AFIPNom_PorAfipArchivoInterno");
+
+                    b.HasIndex(new[] { "CuitAportante", "Periodo", "CuitContribuyente" }, "AFIPNom_PorCuitAportante");
+
+                    b.HasIndex(new[] { "CuitContribuyente", "Periodo", "CuitAportante" }, "AFIPNom_PorCuitContribuyente");
+
+                    b.HasIndex(new[] { "ObligacionNumero", "ObligacionSecuencia" }, "AFIPNom_PorObligacionNumero");
+
+                    b.HasIndex(new[] { "ObligacionSecuencia", "ObligacionNumero" }, "AFIPNom_PorObligacionSecuencia");
+
+                    b.HasIndex(new[] { "Periodo", "CuitContribuyente", "CuitAportante" }, "AFIPNom_PorPeriodo");
+
+                    b.ToTable("AFIPNominas", (string)null);
                 });
 
             modelBuilder.Entity("core.Models.AfipTransferencia", b =>
