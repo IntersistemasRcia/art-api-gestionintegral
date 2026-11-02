@@ -4768,6 +4768,9 @@ namespace core.Migrations
                         .HasColumnType("char(1)")
                         .IsFixedLength();
 
+                    b.Property<float?>("PorcentajeReservaActuarial")
+                        .HasColumnType("real");
+
                     b.Property<float?>("PorcentajeReservaEstimada")
                         .HasColumnType("real");
 

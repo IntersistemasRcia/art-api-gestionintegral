@@ -224,4 +224,6 @@ public partial class DenunciaSiniestro : AuditableModel
 
     [StringLength(500)]
     public string? ObservacionPosibleRecupero { get; set; }
+
+    public float? PorcentajeReservaActuarial { get; set; }
 }

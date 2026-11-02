@@ -6,6 +6,7 @@ namespace core.Vms;
 public class DenunciaVm
 {
     public int Interno { get; set; }
+
     public int? DenunciaNro { get; set; }
 
     public double? SiniestroNro { get; set; }
