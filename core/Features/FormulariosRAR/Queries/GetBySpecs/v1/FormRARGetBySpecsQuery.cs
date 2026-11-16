@@ -18,6 +18,8 @@ public class FormRARGetBySpecsV1Query : IRequest<Pagination<FormularioRARVm>>, I
 
     public int? RefEstablecimientoId { get; set; }
 
+    public bool? SoloVigentes { get; set; }
+
     // Paginación (implementa IPagination)
     public int PageIndex { get; set; } = IPagination.DefaultPageIndex;
     public int PageSize { get; set; } = IPagination.DefaultPageSize;

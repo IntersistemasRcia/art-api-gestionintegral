@@ -2,6 +2,7 @@
 using core.Contracts;
 using core.Exceptions;
 using core.Features.FormulariosRAR.Specs.v1;
+using core.Models;
 using core.Models.FormulariosRAR;
 using core.Models.FormulariosRGRL;
 using core.Vms;
@@ -45,11 +46,24 @@ public class ForRARGetBySpecsV1Handler : IRequestHandler<FormRARGetBySpecsV1Quer
             //}
         }
 
+        HashSet<double> cuitsVigentes = new();
+        if (request.SoloVigentes == true)
+        {
+            var hoy = DateOnly.FromDateTime(DateTime.Today);
+            var polizasVigentes = await unitOfWork.Repository<VPoliza>().GetAllAsync(p =>
+                p.Cuit.HasValue &&
+                p.VigenciaDesde.HasValue && p.VigenciaHasta.HasValue &&
+                p.VigenciaDesde.Value <= hoy && p.VigenciaHasta.Value >= hoy);
+
+            cuitsVigentes = polizasVigentes.Select(p => p.Cuit!.Value).ToHashSet();
+        }
+
         Expression<Func<FormularioRAR, bool>> filter = x =>
-            (rolesAdmin.Contains(request.RolName) && (request.EmpresasId == null || !request.EmpresasId.Any())) || request.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno)
+            ((rolesAdmin.Contains(request.RolName) && (request.EmpresasId == null || !request.EmpresasId.Any())) || request.EmpresasId.Contains(x.RefEstablecimiento!.ReferenteDatos!.Interno))
             && (!request.FechaPresentacion.HasValue || x.FechaPresentacion == request.FechaPresentacion.Value)
-            && (!request.RefEstablecimientoId.HasValue || x.InternoEstablecimiento == request.RefEstablecimientoId.Value);
-            
+            && (!request.RefEstablecimientoId.HasValue || x.InternoEstablecimiento == request.RefEstablecimientoId.Value)
+            && (request.SoloVigentes != true || (x.RefEstablecimiento!.ReferenteDatos!.CUIT.HasValue && cuitsVigentes.Contains(x.RefEstablecimiento.ReferenteDatos.CUIT.Value)));
+
         var totalRecords = await unitOfWork.Repository<FormularioRAR>().CountAsync(filter);
 
         // Implementación de paginación

@@ -115,12 +115,4 @@ public partial class VPoliza : BaseModel
     public double? FirmanteEmpleadorCuil { get; set; }
 
     public string? FirmanteEmpleadorDenominacion { get; set; }
-
-    public int ComercializadorOrganizadorInterno { get; set; }
-
-    public string? ComercializadorOrganizadorDescripcion { get; set; }
-
-    public int ComercializadorGOrganizadorInterno { get; set; }
-
-    public string? ComercializadorGOrganizadorDescripcion { get; set; }
 }

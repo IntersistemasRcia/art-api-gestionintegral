@@ -83,6 +83,14 @@ public partial class APIArtDbContext : DbContext
 
     public virtual DbSet<AfipArchivo> AfipArchivos { get; set; }
 
+    public virtual DbSet<AfipArchivoNomina> AfipArchivoNominas { get; set; }
+
+    public virtual DbSet<AfipArchivoDeterminativa> AfipArchivoDeterminativas { get; set; }
+
+    public virtual DbSet<AfipArchivoTransferencia> AfipArchivoTransferencias { get; set; }
+
+    public virtual DbSet<AfipNomina> AfipNominas { get; set; }
+
     public virtual DbSet<AfipDeterminativa> AfipDeterminativas { get; set; }
 
     public virtual DbSet<AfipDeterminativaOr> AfipDeterminativaOrs { get; set; }
@@ -870,6 +878,13 @@ public partial class APIArtDbContext : DbContext
                 .HasMaxLength(1)
                 .IsUnicode(false)
                 .IsFixedLength();
+
+            entity.Property(e => e.CuotaFijaVigente)
+                .HasColumnType("decimal(9, 2)")
+                .HasDefaultValue(0);
+
+            entity.Property(e => e.AFIPArchivoDeterminativasInterno)
+                .HasDefaultValue(0);
         });
 
         modelBuilder.Entity<AfipDeterminativaOr>(entity =>
